@@ -1,0 +1,1055 @@
+{
+  "run": {
+    "role": "re-judge, cross-family",
+    "model": "GPT-6.2 Sol",
+    "date": "2026-12-09"
+  },
+  "findings": [
+    {
+      "rule": "AC-2-C",
+      "field": "statement",
+      "reading1": "wrong",
+      "ruling": "fixed",
+      "reason": "The statement preserves the membership requirement, identifies ac-02_odp.01 as unencoded, and drops the unsupported description of its content.",
+      "quote": "Require {{ insert: param, ac-02_odp.01 }} for group and role membership"
+    },
+    {
+      "rule": "AC-2-C",
+      "field": "conditions",
+      "reading1": "contestable",
+      "ruling": "fixed",
+      "reason": "The unsupported content gloss is gone. The statement carries the parameter as the direct object of the duty and names the membership it concerns.",
+      "quote": "{{ insert: param, ac-02_odp.01 }} for group and role membership"
+    },
+    {
+      "rule": "AC-2-E",
+      "field": "statement",
+      "reading1": "wrong",
+      "ruling": "fixed",
+      "reason": "The statement names ac-02_odp.03 as the unencoded value for who approves creation requests without categorizing the approvers.",
+      "quote": "Require approvals by {{ insert: param, ac-02_odp.03 }} for requests to create accounts"
+    },
+    {
+      "rule": "AC-2-E",
+      "field": "conditions",
+      "reading1": "contestable",
+      "ruling": "fixed",
+      "reason": "The unsupported classification is gone. The field retains the creation-request qualifier and the statement carries the unencoded approver parameter.",
+      "quote": "approvals by {{ insert: param, ac-02_odp.03 }}"
+    },
+    {
+      "rule": "AC-2-F",
+      "field": "statement",
+      "reading1": "wrong",
+      "ruling": "fixed",
+      "reason": "The statement retains all five actions and the conformity requirement and names ac-02_odp.04 as unencoded without guessing its contents.",
+      "quote": "Create, enable, modify, disable, and remove accounts in accordance with {{ insert: param, ac-02_odp.04 }}"
+    },
+    {
+      "rule": "AC-2-F",
+      "field": "conditions",
+      "reading1": "contestable",
+      "ruling": "fixed",
+      "reason": "The unsupported list of parameter contents is gone. The correction also removed the conformity constraint from the conditions field, a separate defect recorded below.",
+      "quote": "in accordance with {{ insert: param, ac-02_odp.04 }}"
+    },
+    {
+      "rule": "AC-2-J",
+      "field": "statement",
+      "reading1": "wrong",
+      "ruling": "fixed",
+      "reason": "The statement names ac-02_odp.10 as unencoded and retains it as a qualifier without assigning a frequency.",
+      "quote": "Review accounts for compliance with account management requirements {{ insert: param, ac-02_odp.10 }}"
+    },
+    {
+      "rule": "AC-2-J",
+      "field": "conditions",
+      "reading1": "contestable",
+      "ruling": "fixed",
+      "reason": "The unsupported frequency gloss is gone. The packet gives no independently identifiable trigger, deadline, or scope for the trailing marker.",
+      "quote": "account management requirements {{ insert: param, ac-02_odp.10 }}"
+    },
+    {
+      "rule": "AC-2-K",
+      "field": "conditions",
+      "reading1": "contestable",
+      "ruling": "fixed",
+      "reason": "The conditions now distinguish deployment from the removal event that triggers an authenticator change within the process.",
+      "quote": "a process for changing shared or group account authenticators (if deployed) when individuals are removed from the group"
+    },
+    {
+      "rule": "AC-2-1",
+      "field": "statement",
+      "reading1": "wrong",
+      "ruling": "fixed",
+      "reason": "The statement keeps the required means of support and marks ac-02.01_odp as unencoded without calling the means automated.",
+      "quote": "Support the management of system accounts using {{ insert: param, ac-02.01_odp }}"
+    },
+    {
+      "rule": "AC-2-1",
+      "field": "conditions",
+      "reading1": "contestable",
+      "ruling": "fixed",
+      "reason": "The unsupported automation gloss is gone. The required means remains in the statement as the instrument of support.",
+      "quote": "using {{ insert: param, ac-02.01_odp }}"
+    },
+    {
+      "rule": "AC-2-3",
+      "field": "statement",
+      "reading1": "wrong",
+      "ruling": "fixed",
+      "reason": "The statement now identifies both unencoded parameter values and preserves the disabling deadline and the four alternative triggers.",
+      "quote": "Disable accounts within {{ insert: param, ac-02.03_odp.01 }} when the accounts: (a) Have expired; (b) Are no longer associated with a user or individual; (c) Are in violation of organizational policy; or (d) Have been inactive for {{ insert: param, ac-02.03_odp.02 }}."
+    },
+    {
+      "rule": "AC-2-D",
+      "field": "coverage",
+      "reading1": "Missing coverage and gap marker for ac-2_smt.d. The omitted text is “Specify: 1. Authorized users of the system; 2. Group and role membership; and 3. Access authorizations (i.e., privileges) and {{ insert: param, ac-02_odp.02 }} for each account”. There is no statement or other contract-recognized gap marker accounting for those specification duties, their per-account scope, or the parameter.",
+      "ruling": "fixed",
+      "reason": "The new statement encodes all three specifications, retains the per-account scope, and names ac-02_odp.02 as an unencoded value. Placement of the scope in the record is judged separately.",
+      "quote": "d. Specify: 1. Authorized users of the system; 2. Group and role membership; and 3. Access authorizations (i.e., privileges) and {{ insert: param, ac-02_odp.02 }} for each account;"
+    },
+    {
+      "rule": "AC-2-H",
+      "field": "coverage",
+      "reading1": "Missing coverage and gap marker for ac-2_smt.h. The omitted text is “Notify account managers and {{ insert: param, ac-02_odp.05 }} within: 1. {{ insert: param, ac-02_odp.06 }} when accounts are no longer required; 2. {{ insert: param, ac-02_odp.07 }} when users are terminated or transferred; and 3. {{ insert: param, ac-02_odp.08 }} when system usage or need-to-know changes for an individual”. There is no contract-recognized gap marker for the notice duty, its recipients, its three triggers, or the corresponding deadlines.",
+      "ruling": "fixed",
+      "reason": "The new statement covers the notice, both recipients, and all three deadline-trigger pairs. It identifies all four unencoded values. The conditions field is judged separately.",
+      "quote": "h. Notify account managers and {{ insert: param, ac-02_odp.05 }} within: 1. {{ insert: param, ac-02_odp.06 }} when accounts are no longer required; 2. {{ insert: param, ac-02_odp.07 }} when users are terminated or transferred; and 3. {{ insert: param, ac-02_odp.08 }} when system usage or need-to-know changes for an individual;"
+    },
+    {
+      "rule": "AC-2-I",
+      "field": "coverage",
+      "reading1": "Missing coverage and gap marker for ac-2_smt.i. The omitted text is “Authorize access to the system based on: 1. A valid access authorization; 2. Intended system usage; and 3. {{ insert: param, ac-02_odp.09 }}”. There is no contract-recognized gap marker for the authorization duty, its two stated criteria, or the organization-defined criterion.",
+      "ruling": "fixed",
+      "reason": "The new statement encodes the authorization duty and all three criteria and names the unencoded value of ac-02_odp.09. The conditions field is judged separately.",
+      "quote": "i. Authorize access to the system based on: 1. A valid access authorization; 2. Intended system usage; and 3. {{ insert: param, ac-02_odp.09 }};"
+    },
+    {
+      "rule": "BLOCK",
+      "field": "parameter gaps",
+      "reading1": "Seven organization-defined values across six encoded rules are marked as unencoded in conditions. The contract requires the gap marker in the statement.",
+      "ruling": "fixed",
+      "reason": "All seven values identified in the first reading are now marked as unencoded in the affected statements.",
+      "quote": "Require {{ insert: param, ac-02_odp.01 }} for group and role membership;"
+    },
+    {
+      "rule": "BLOCK",
+      "field": "id",
+      "reading1": "The 11 IDs are unique, but the block uses shorthand control labels as rule IDs. The base items drop the smt component of their own provision designations (for example, AC-2-A for ac-2_smt.a), and the IDs have no separate document prefix preceding the flattened provision.",
+      "ruling": "dismissal rejected",
+      "reason": "Uniqueness and ID form are separate requirements. Even accepting AC-2 as a document prefix, the IDs do not append the flattened form of the cited provision. AC-2-A lacks the flattened ac-2_smt.a designation. The block docstring cannot override the contract.",
+      "quote": "a. Define and document the types of accounts allowed and specifically prohibited for use within the system;"
+    },
+    {
+      "rule": "BLOCK",
+      "field": "overrides",
+      "reading1": "No override edge is missing on the supplied evidence. The qualifier “(if deployed)” and the disabling triggers are internal to their respective provisions.",
+      "ruling": "dismissal upheld",
+      "reason": "This is a reaffirmation of Reading 1's no-defect observation. Deployment, timing, and the new items' qualifiers govern their own duties. None changes the effect of a different provision.",
+      "quote": "Establish and implement a process for changing shared or group account authenticators (if deployed) when individuals are removed from the group;"
+    },
+    {
+      "rule": "BLOCK",
+      "field": "defLinks",
+      "reading1": "No definition link is missing on the supplied evidence. The explanation “(i.e., privileges)” occurs in omitted item d, and the encoded rules do not rely on that term.",
+      "ruling": "dismissal upheld",
+      "reason": "This is a reaffirmation of Reading 1's no-defect observation. Item d now carries the local gloss privileges in its statement. The parenthetical explains access authorizations in the list and supplies no distinct normative definition on which another rule depends.",
+      "quote": "Access authorizations (i.e., privileges)"
+    }
+  ],
+  "changedFields": [
+    {
+      "rule": "AC-2-C",
+      "field": "id",
+      "verdict": "wrong",
+      "reason": "The ID is unique, but omits the flattened form of ac-2_smt.c after a document prefix as required by the contract.",
+      "quote": "c. Require"
+    },
+    {
+      "rule": "AC-2-C",
+      "field": "provision",
+      "verdict": "ok",
+      "reason": "The designation identifies listed item c in section ac-2 and uses the contract's underscore opener.",
+      "quote": "c. Require"
+    },
+    {
+      "rule": "AC-2-C",
+      "field": "section",
+      "verdict": "ok",
+      "reason": "The section matches the packet heading for the quoted text.",
+      "quote": "## Section ac-2"
+    },
+    {
+      "rule": "AC-2-C",
+      "field": "kind",
+      "verdict": "ok",
+      "reason": "Requiring the specified value for membership is an affirmative duty.",
+      "quote": "c. Require {{ insert: param, ac-02_odp.01 }} for group and role membership;"
+    },
+    {
+      "rule": "AC-2-C",
+      "field": "actor",
+      "verdict": "ok",
+      "reason": "The organization is the implied addressee of Require.",
+      "quote": "c. Require {{ insert: param, ac-02_odp.01 }} for group and role membership;"
+    },
+    {
+      "rule": "AC-2-C",
+      "field": "statement",
+      "verdict": "ok",
+      "reason": "The statement preserves the membership requirement, identifies ac-02_odp.01 as unencoded, and drops the unsupported description of its content.",
+      "quote": "c. Require {{ insert: param, ac-02_odp.01 }} for group and role membership;"
+    },
+    {
+      "rule": "AC-2-C",
+      "field": "conditions",
+      "verdict": "ok",
+      "reason": "The organization-defined value is the object of the required action, and the statement retains the membership scope. There is no separate applicability trigger or deadline.",
+      "quote": null
+    },
+    {
+      "rule": "AC-2-C",
+      "field": "overrides",
+      "verdict": "ok",
+      "reason": "The quoted provision does not vary the effect of a different rule.",
+      "quote": "c. Require {{ insert: param, ac-02_odp.01 }} for group and role membership;"
+    },
+    {
+      "rule": "AC-2-C",
+      "field": "quote",
+      "verdict": "ok",
+      "reason": "The encoded quote is a contiguous operative passage in the supplied provision text.",
+      "quote": "Require {{ insert: param, ac-02_odp.01 }} for group and role membership;"
+    },
+    {
+      "rule": "AC-2-C",
+      "field": "formula",
+      "verdict": "ok",
+      "reason": "Omitted. The provision does not compute an amount.",
+      "quote": null
+    },
+    {
+      "rule": "AC-2-C",
+      "field": "amounts",
+      "verdict": "ok",
+      "reason": "Omitted. The provision supplies no quantity constant to record.",
+      "quote": null
+    },
+    {
+      "rule": "AC-2-C",
+      "field": "defLinks",
+      "verdict": "ok",
+      "reason": "Omitted. The packet supplies no separate definition on which the rule relies.",
+      "quote": null
+    },
+    {
+      "rule": "AC-2-D",
+      "field": "id",
+      "verdict": "wrong",
+      "reason": "The ID is unique, but omits the flattened form of ac-2_smt.d after a document prefix as required by the contract.",
+      "quote": "d. Specify:"
+    },
+    {
+      "rule": "AC-2-D",
+      "field": "provision",
+      "verdict": "ok",
+      "reason": "The designation identifies listed item d in section ac-2 and uses the contract's underscore opener.",
+      "quote": "d. Specify:"
+    },
+    {
+      "rule": "AC-2-D",
+      "field": "section",
+      "verdict": "ok",
+      "reason": "The section matches the packet heading for the quoted text.",
+      "quote": "## Section ac-2"
+    },
+    {
+      "rule": "AC-2-D",
+      "field": "kind",
+      "verdict": "ok",
+      "reason": "Specify imposes an affirmative duty covering the enumerated items.",
+      "quote": "d. Specify: 1. Authorized users of the system; 2. Group and role membership; and 3. Access authorizations (i.e., privileges) and {{ insert: param, ac-02_odp.02 }} for each account;"
+    },
+    {
+      "rule": "AC-2-D",
+      "field": "actor",
+      "verdict": "ok",
+      "reason": "The organization is the implied specifier. Authorized users are among the objects to specify.",
+      "quote": "d. Specify: 1. Authorized users of the system; 2. Group and role membership; and 3. Access authorizations (i.e., privileges) and {{ insert: param, ac-02_odp.02 }} for each account;"
+    },
+    {
+      "rule": "AC-2-D",
+      "field": "statement",
+      "verdict": "ok",
+      "reason": "The statement retains the three specifications, the terminal per-account qualifier, and the privileges gloss. It names the unencoded value of ac-02_odp.02.",
+      "quote": "d. Specify: 1. Authorized users of the system; 2. Group and role membership; and 3. Access authorizations (i.e., privileges) and {{ insert: param, ac-02_odp.02 }} for each account;"
+    },
+    {
+      "rule": "AC-2-D",
+      "field": "conditions",
+      "verdict": "missing",
+      "reason": "The conditions list is empty despite the express per-account extent qualifier, which the contract assigns to conditions.",
+      "quote": "and {{ insert: param, ac-02_odp.02 }} for each account"
+    },
+    {
+      "rule": "AC-2-D",
+      "field": "overrides",
+      "verdict": "ok",
+      "reason": "The quoted provision does not vary the effect of a different rule.",
+      "quote": "d. Specify: 1. Authorized users of the system; 2. Group and role membership; and 3. Access authorizations (i.e., privileges) and {{ insert: param, ac-02_odp.02 }} for each account;"
+    },
+    {
+      "rule": "AC-2-D",
+      "field": "quote",
+      "verdict": "ok",
+      "reason": "The encoded quote is a contiguous operative passage in the supplied provision text.",
+      "quote": "d. Specify: 1. Authorized users of the system; 2. Group and role membership; and 3. Access authorizations (i.e., privileges) and {{ insert: param, ac-02_odp.02 }} for each account;"
+    },
+    {
+      "rule": "AC-2-D",
+      "field": "formula",
+      "verdict": "ok",
+      "reason": "Omitted. The provision does not compute an amount.",
+      "quote": null
+    },
+    {
+      "rule": "AC-2-D",
+      "field": "amounts",
+      "verdict": "ok",
+      "reason": "Omitted. The provision supplies no quantity constant to record.",
+      "quote": null
+    },
+    {
+      "rule": "AC-2-D",
+      "field": "defLinks",
+      "verdict": "ok",
+      "reason": "Omitted. The local gloss privileges is preserved in the statement and introduces no separate defined term the rule relies on.",
+      "quote": "Access authorizations (i.e., privileges)"
+    },
+    {
+      "rule": "AC-2-E",
+      "field": "id",
+      "verdict": "wrong",
+      "reason": "The ID is unique, but omits the flattened form of ac-2_smt.e after a document prefix as required by the contract.",
+      "quote": "e. Require"
+    },
+    {
+      "rule": "AC-2-E",
+      "field": "provision",
+      "verdict": "ok",
+      "reason": "The designation identifies listed item e in section ac-2 and uses the contract's underscore opener.",
+      "quote": "e. Require"
+    },
+    {
+      "rule": "AC-2-E",
+      "field": "section",
+      "verdict": "ok",
+      "reason": "The section matches the packet heading for the quoted text.",
+      "quote": "## Section ac-2"
+    },
+    {
+      "rule": "AC-2-E",
+      "field": "kind",
+      "verdict": "ok",
+      "reason": "Requiring approvals for creation requests is an affirmative duty.",
+      "quote": "e. Require approvals by {{ insert: param, ac-02_odp.03 }} for requests to create accounts;"
+    },
+    {
+      "rule": "AC-2-E",
+      "field": "actor",
+      "verdict": "ok",
+      "reason": "The organization bears the duty to require approvals. The parameter occupies the approver position.",
+      "quote": "e. Require approvals by {{ insert: param, ac-02_odp.03 }} for requests to create accounts;"
+    },
+    {
+      "rule": "AC-2-E",
+      "field": "statement",
+      "verdict": "ok",
+      "reason": "The statement names ac-02_odp.03 as the unencoded value for who approves creation requests without categorizing the approvers.",
+      "quote": "e. Require approvals by {{ insert: param, ac-02_odp.03 }} for requests to create accounts;"
+    },
+    {
+      "rule": "AC-2-E",
+      "field": "conditions",
+      "verdict": "ok",
+      "reason": "The condition preserves the limitation to creation requests. The approver parameter belongs to the operative approval requirement carried in the statement.",
+      "quote": null
+    },
+    {
+      "rule": "AC-2-E",
+      "field": "overrides",
+      "verdict": "ok",
+      "reason": "The quoted provision does not vary the effect of a different rule.",
+      "quote": "e. Require approvals by {{ insert: param, ac-02_odp.03 }} for requests to create accounts;"
+    },
+    {
+      "rule": "AC-2-E",
+      "field": "quote",
+      "verdict": "ok",
+      "reason": "The encoded quote is a contiguous operative passage in the supplied provision text.",
+      "quote": "Require approvals by {{ insert: param, ac-02_odp.03 }} for requests to create accounts;"
+    },
+    {
+      "rule": "AC-2-E",
+      "field": "formula",
+      "verdict": "ok",
+      "reason": "Omitted. The provision does not compute an amount.",
+      "quote": null
+    },
+    {
+      "rule": "AC-2-E",
+      "field": "amounts",
+      "verdict": "ok",
+      "reason": "Omitted. The provision supplies no quantity constant to record.",
+      "quote": null
+    },
+    {
+      "rule": "AC-2-E",
+      "field": "defLinks",
+      "verdict": "ok",
+      "reason": "Omitted. The packet supplies no separate definition on which the rule relies.",
+      "quote": null
+    },
+    {
+      "rule": "AC-2-F",
+      "field": "id",
+      "verdict": "wrong",
+      "reason": "The ID is unique, but omits the flattened form of ac-2_smt.f after a document prefix as required by the contract.",
+      "quote": "f. Create,"
+    },
+    {
+      "rule": "AC-2-F",
+      "field": "provision",
+      "verdict": "ok",
+      "reason": "The designation identifies listed item f in section ac-2 and uses the contract's underscore opener.",
+      "quote": "f. Create,"
+    },
+    {
+      "rule": "AC-2-F",
+      "field": "section",
+      "verdict": "ok",
+      "reason": "The section matches the packet heading for the quoted text.",
+      "quote": "## Section ac-2"
+    },
+    {
+      "rule": "AC-2-F",
+      "field": "kind",
+      "verdict": "ok",
+      "reason": "The five lifecycle imperatives impose an affirmative duty.",
+      "quote": "f. Create, enable, modify, disable, and remove accounts in accordance with {{ insert: param, ac-02_odp.04 }};"
+    },
+    {
+      "rule": "AC-2-F",
+      "field": "actor",
+      "verdict": "ok",
+      "reason": "The organization is the implied bearer of the duty to carry out the lifecycle actions.",
+      "quote": "f. Create, enable, modify, disable, and remove accounts in accordance with {{ insert: param, ac-02_odp.04 }};"
+    },
+    {
+      "rule": "AC-2-F",
+      "field": "statement",
+      "verdict": "ok",
+      "reason": "The statement retains all five actions and the conformity requirement and names ac-02_odp.04 as unencoded without guessing its contents.",
+      "quote": "f. Create, enable, modify, disable, and remove accounts in accordance with {{ insert: param, ac-02_odp.04 }};"
+    },
+    {
+      "rule": "AC-2-F",
+      "field": "conditions",
+      "verdict": "missing",
+      "reason": "The empty list loses the express conformity constraint governing the five actions. The conditions can identify the constraint through the parameter without interpreting its value.",
+      "quote": "in accordance with {{ insert: param, ac-02_odp.04 }}"
+    },
+    {
+      "rule": "AC-2-F",
+      "field": "overrides",
+      "verdict": "ok",
+      "reason": "The quoted provision does not vary the effect of a different rule.",
+      "quote": "f. Create, enable, modify, disable, and remove accounts in accordance with {{ insert: param, ac-02_odp.04 }};"
+    },
+    {
+      "rule": "AC-2-F",
+      "field": "quote",
+      "verdict": "ok",
+      "reason": "The encoded quote is a contiguous operative passage in the supplied provision text.",
+      "quote": "Create, enable, modify, disable, and remove accounts in accordance with {{ insert: param, ac-02_odp.04 }};"
+    },
+    {
+      "rule": "AC-2-F",
+      "field": "formula",
+      "verdict": "ok",
+      "reason": "Omitted. The provision does not compute an amount.",
+      "quote": null
+    },
+    {
+      "rule": "AC-2-F",
+      "field": "amounts",
+      "verdict": "ok",
+      "reason": "Omitted. The provision supplies no quantity constant to record.",
+      "quote": null
+    },
+    {
+      "rule": "AC-2-F",
+      "field": "defLinks",
+      "verdict": "ok",
+      "reason": "Omitted. The packet supplies no separate definition on which the rule relies.",
+      "quote": null
+    },
+    {
+      "rule": "AC-2-H",
+      "field": "id",
+      "verdict": "wrong",
+      "reason": "The ID is unique, but omits the flattened form of ac-2_smt.h after a document prefix as required by the contract.",
+      "quote": "h. Notify"
+    },
+    {
+      "rule": "AC-2-H",
+      "field": "provision",
+      "verdict": "ok",
+      "reason": "The designation identifies listed item h in section ac-2 and uses the contract's underscore opener.",
+      "quote": "h. Notify"
+    },
+    {
+      "rule": "AC-2-H",
+      "field": "section",
+      "verdict": "ok",
+      "reason": "The section matches the packet heading for the quoted text.",
+      "quote": "## Section ac-2"
+    },
+    {
+      "rule": "AC-2-H",
+      "field": "kind",
+      "verdict": "ok",
+      "reason": "Notify imposes an affirmative duty.",
+      "quote": "h. Notify account managers and {{ insert: param, ac-02_odp.05 }} within: 1. {{ insert: param, ac-02_odp.06 }} when accounts are no longer required; 2. {{ insert: param, ac-02_odp.07 }} when users are terminated or transferred; and 3. {{ insert: param, ac-02_odp.08 }} when system usage or need-to-know changes for an individual;"
+    },
+    {
+      "rule": "AC-2-H",
+      "field": "actor",
+      "verdict": "ok",
+      "reason": "The organization is the implied notifier. Account managers and the parameter are recipients.",
+      "quote": "h. Notify account managers and {{ insert: param, ac-02_odp.05 }} within: 1. {{ insert: param, ac-02_odp.06 }} when accounts are no longer required; 2. {{ insert: param, ac-02_odp.07 }} when users are terminated or transferred; and 3. {{ insert: param, ac-02_odp.08 }} when system usage or need-to-know changes for an individual;"
+    },
+    {
+      "rule": "AC-2-H",
+      "field": "statement",
+      "verdict": "ok",
+      "reason": "The statement preserves the recipients, the three distinct trigger-deadline pairs, and all four value gaps.",
+      "quote": "h. Notify account managers and {{ insert: param, ac-02_odp.05 }} within: 1. {{ insert: param, ac-02_odp.06 }} when accounts are no longer required; 2. {{ insert: param, ac-02_odp.07 }} when users are terminated or transferred; and 3. {{ insert: param, ac-02_odp.08 }} when system usage or need-to-know changes for an individual;"
+    },
+    {
+      "rule": "AC-2-H",
+      "field": "conditions",
+      "verdict": "missing",
+      "reason": "The three alternative triggers are present. The conditions lack their respective deadline parameters ac-02_odp.06, ac-02_odp.07, and ac-02_odp.08, even though the contract places deadlines in conditions.",
+      "quote": "h. Notify account managers and {{ insert: param, ac-02_odp.05 }} within: 1. {{ insert: param, ac-02_odp.06 }} when accounts are no longer required; 2. {{ insert: param, ac-02_odp.07 }} when users are terminated or transferred; and 3. {{ insert: param, ac-02_odp.08 }} when system usage or need-to-know changes for an individual;"
+    },
+    {
+      "rule": "AC-2-H",
+      "field": "overrides",
+      "verdict": "ok",
+      "reason": "The quoted provision does not vary the effect of a different rule.",
+      "quote": "h. Notify account managers and {{ insert: param, ac-02_odp.05 }} within: 1. {{ insert: param, ac-02_odp.06 }} when accounts are no longer required; 2. {{ insert: param, ac-02_odp.07 }} when users are terminated or transferred; and 3. {{ insert: param, ac-02_odp.08 }} when system usage or need-to-know changes for an individual;"
+    },
+    {
+      "rule": "AC-2-H",
+      "field": "quote",
+      "verdict": "ok",
+      "reason": "The encoded quote is a contiguous operative passage in the supplied provision text.",
+      "quote": "h. Notify account managers and {{ insert: param, ac-02_odp.05 }} within: 1. {{ insert: param, ac-02_odp.06 }} when accounts are no longer required; 2. {{ insert: param, ac-02_odp.07 }} when users are terminated or transferred; and 3. {{ insert: param, ac-02_odp.08 }} when system usage or need-to-know changes for an individual;"
+    },
+    {
+      "rule": "AC-2-H",
+      "field": "formula",
+      "verdict": "ok",
+      "reason": "Omitted. The provision does not compute an amount.",
+      "quote": null
+    },
+    {
+      "rule": "AC-2-H",
+      "field": "amounts",
+      "verdict": "ok",
+      "reason": "Omitted. The provision supplies no quantity constant to record.",
+      "quote": null
+    },
+    {
+      "rule": "AC-2-H",
+      "field": "defLinks",
+      "verdict": "ok",
+      "reason": "Omitted. The packet supplies no separate definition on which the rule relies.",
+      "quote": null
+    },
+    {
+      "rule": "AC-2-I",
+      "field": "id",
+      "verdict": "wrong",
+      "reason": "The ID is unique, but omits the flattened form of ac-2_smt.i after a document prefix as required by the contract.",
+      "quote": "i. Authorize"
+    },
+    {
+      "rule": "AC-2-I",
+      "field": "provision",
+      "verdict": "ok",
+      "reason": "The designation identifies listed item i in section ac-2 and uses the contract's underscore opener.",
+      "quote": "i. Authorize"
+    },
+    {
+      "rule": "AC-2-I",
+      "field": "section",
+      "verdict": "ok",
+      "reason": "The section matches the packet heading for the quoted text.",
+      "quote": "## Section ac-2"
+    },
+    {
+      "rule": "AC-2-I",
+      "field": "kind",
+      "verdict": "ok",
+      "reason": "The imperative to authorize access on specified criteria imposes a duty.",
+      "quote": "i. Authorize access to the system based on: 1. A valid access authorization; 2. Intended system usage; and 3. {{ insert: param, ac-02_odp.09 }};"
+    },
+    {
+      "rule": "AC-2-I",
+      "field": "actor",
+      "verdict": "ok",
+      "reason": "The organization is the implied authorizer.",
+      "quote": "i. Authorize access to the system based on: 1. A valid access authorization; 2. Intended system usage; and 3. {{ insert: param, ac-02_odp.09 }};"
+    },
+    {
+      "rule": "AC-2-I",
+      "field": "statement",
+      "verdict": "ok",
+      "reason": "The statement preserves both explicit criteria and the organization-defined third criterion, whose value it marks as unencoded.",
+      "quote": "i. Authorize access to the system based on: 1. A valid access authorization; 2. Intended system usage; and 3. {{ insert: param, ac-02_odp.09 }};"
+    },
+    {
+      "rule": "AC-2-I",
+      "field": "conditions",
+      "verdict": "missing",
+      "reason": "The conditions list omits all three criteria that the text attaches to authorizing access, including the parameter reference for the third criterion.",
+      "quote": "i. Authorize access to the system based on: 1. A valid access authorization; 2. Intended system usage; and 3. {{ insert: param, ac-02_odp.09 }};"
+    },
+    {
+      "rule": "AC-2-I",
+      "field": "overrides",
+      "verdict": "ok",
+      "reason": "The quoted provision does not vary the effect of a different rule.",
+      "quote": "i. Authorize access to the system based on: 1. A valid access authorization; 2. Intended system usage; and 3. {{ insert: param, ac-02_odp.09 }};"
+    },
+    {
+      "rule": "AC-2-I",
+      "field": "quote",
+      "verdict": "ok",
+      "reason": "The encoded quote is a contiguous operative passage in the supplied provision text.",
+      "quote": "i. Authorize access to the system based on: 1. A valid access authorization; 2. Intended system usage; and 3. {{ insert: param, ac-02_odp.09 }};"
+    },
+    {
+      "rule": "AC-2-I",
+      "field": "formula",
+      "verdict": "ok",
+      "reason": "Omitted. The provision does not compute an amount.",
+      "quote": null
+    },
+    {
+      "rule": "AC-2-I",
+      "field": "amounts",
+      "verdict": "ok",
+      "reason": "Omitted. The provision supplies no quantity constant to record.",
+      "quote": null
+    },
+    {
+      "rule": "AC-2-I",
+      "field": "defLinks",
+      "verdict": "ok",
+      "reason": "Omitted. The packet supplies no separate definition on which the rule relies.",
+      "quote": null
+    },
+    {
+      "rule": "AC-2-J",
+      "field": "id",
+      "verdict": "wrong",
+      "reason": "The ID is unique, but omits the flattened form of ac-2_smt.j after a document prefix as required by the contract.",
+      "quote": "j. Review"
+    },
+    {
+      "rule": "AC-2-J",
+      "field": "provision",
+      "verdict": "ok",
+      "reason": "The designation identifies listed item j in section ac-2 and uses the contract's underscore opener.",
+      "quote": "j. Review"
+    },
+    {
+      "rule": "AC-2-J",
+      "field": "section",
+      "verdict": "ok",
+      "reason": "The section matches the packet heading for the quoted text.",
+      "quote": "## Section ac-2"
+    },
+    {
+      "rule": "AC-2-J",
+      "field": "kind",
+      "verdict": "ok",
+      "reason": "Review imposes an affirmative duty.",
+      "quote": "j. Review accounts for compliance with account management requirements {{ insert: param, ac-02_odp.10 }};"
+    },
+    {
+      "rule": "AC-2-J",
+      "field": "actor",
+      "verdict": "ok",
+      "reason": "The organization is the implied reviewer.",
+      "quote": "j. Review accounts for compliance with account management requirements {{ insert: param, ac-02_odp.10 }};"
+    },
+    {
+      "rule": "AC-2-J",
+      "field": "statement",
+      "verdict": "ok",
+      "reason": "The statement names ac-02_odp.10 as unencoded and retains it as a qualifier without assigning a frequency.",
+      "quote": "j. Review accounts for compliance with account management requirements {{ insert: param, ac-02_odp.10 }};"
+    },
+    {
+      "rule": "AC-2-J",
+      "field": "conditions",
+      "verdict": "ok",
+      "reason": "The statement preserves the trailing parameter as a qualifier. The packet does not identify a separate trigger, extent, or deadline to encode in conditions.",
+      "quote": null
+    },
+    {
+      "rule": "AC-2-J",
+      "field": "overrides",
+      "verdict": "ok",
+      "reason": "The quoted provision does not vary the effect of a different rule.",
+      "quote": "j. Review accounts for compliance with account management requirements {{ insert: param, ac-02_odp.10 }};"
+    },
+    {
+      "rule": "AC-2-J",
+      "field": "quote",
+      "verdict": "ok",
+      "reason": "The encoded quote is a contiguous operative passage in the supplied provision text.",
+      "quote": "Review accounts for compliance with account management requirements {{ insert: param, ac-02_odp.10 }};"
+    },
+    {
+      "rule": "AC-2-J",
+      "field": "formula",
+      "verdict": "ok",
+      "reason": "Omitted. The provision does not compute an amount.",
+      "quote": null
+    },
+    {
+      "rule": "AC-2-J",
+      "field": "amounts",
+      "verdict": "ok",
+      "reason": "Omitted. The provision supplies no quantity constant to record.",
+      "quote": null
+    },
+    {
+      "rule": "AC-2-J",
+      "field": "defLinks",
+      "verdict": "ok",
+      "reason": "Omitted. The packet supplies no separate definition on which the rule relies.",
+      "quote": null
+    },
+    {
+      "rule": "AC-2-K",
+      "field": "id",
+      "verdict": "wrong",
+      "reason": "The ID is unique, but omits the flattened form of ac-2_smt.k after a document prefix as required by the contract.",
+      "quote": "k. Establish"
+    },
+    {
+      "rule": "AC-2-K",
+      "field": "provision",
+      "verdict": "ok",
+      "reason": "The designation identifies listed item k in section ac-2 and uses the contract's underscore opener.",
+      "quote": "k. Establish"
+    },
+    {
+      "rule": "AC-2-K",
+      "field": "section",
+      "verdict": "ok",
+      "reason": "The section matches the packet heading for the quoted text.",
+      "quote": "## Section ac-2"
+    },
+    {
+      "rule": "AC-2-K",
+      "field": "kind",
+      "verdict": "ok",
+      "reason": "Establish and implement imposes a duty to put the process in place.",
+      "quote": "k. Establish and implement a process for changing shared or group account authenticators (if deployed) when individuals are removed from the group;"
+    },
+    {
+      "rule": "AC-2-K",
+      "field": "actor",
+      "verdict": "ok",
+      "reason": "The organization is the implied bearer of both duties.",
+      "quote": "k. Establish and implement a process for changing shared or group account authenticators (if deployed) when individuals are removed from the group;"
+    },
+    {
+      "rule": "AC-2-K",
+      "field": "statement",
+      "verdict": "ok",
+      "reason": "The statement preserves establishment and implementation of the process and the removal-triggered change. The deployment qualifier is carried in conditions.",
+      "quote": "k. Establish and implement a process for changing shared or group account authenticators (if deployed) when individuals are removed from the group;"
+    },
+    {
+      "rule": "AC-2-K",
+      "field": "conditions",
+      "verdict": "ok",
+      "reason": "The conditions now distinguish deployment from the removal event that triggers an authenticator change within the process.",
+      "quote": null
+    },
+    {
+      "rule": "AC-2-K",
+      "field": "overrides",
+      "verdict": "ok",
+      "reason": "The quoted provision does not vary the effect of a different rule.",
+      "quote": "k. Establish and implement a process for changing shared or group account authenticators (if deployed) when individuals are removed from the group;"
+    },
+    {
+      "rule": "AC-2-K",
+      "field": "quote",
+      "verdict": "ok",
+      "reason": "The encoded quote is a contiguous operative passage in the supplied provision text.",
+      "quote": "Establish and implement a process for changing shared or group account authenticators (if deployed) when individuals are removed from the group;"
+    },
+    {
+      "rule": "AC-2-K",
+      "field": "formula",
+      "verdict": "ok",
+      "reason": "Omitted. The provision does not compute an amount.",
+      "quote": null
+    },
+    {
+      "rule": "AC-2-K",
+      "field": "amounts",
+      "verdict": "ok",
+      "reason": "Omitted. The provision supplies no quantity constant to record.",
+      "quote": null
+    },
+    {
+      "rule": "AC-2-K",
+      "field": "defLinks",
+      "verdict": "ok",
+      "reason": "Omitted. The packet supplies no separate definition on which the rule relies.",
+      "quote": null
+    },
+    {
+      "rule": "AC-2-1",
+      "field": "id",
+      "verdict": "wrong",
+      "reason": "The ID is unique, but omits the flattened form of ac-2.1 after a document prefix as required by the contract.",
+      "quote": "## Section ac-2.1"
+    },
+    {
+      "rule": "AC-2-1",
+      "field": "provision",
+      "verdict": "ok",
+      "reason": "The rule cites the whole provision with the designation of its section.",
+      "quote": "## Section ac-2.1"
+    },
+    {
+      "rule": "AC-2-1",
+      "field": "section",
+      "verdict": "ok",
+      "reason": "The section matches the packet heading for the quoted text.",
+      "quote": "## Section ac-2.1"
+    },
+    {
+      "rule": "AC-2-1",
+      "field": "kind",
+      "verdict": "ok",
+      "reason": "Support imposes an affirmative duty.",
+      "quote": "Support the management of system accounts using {{ insert: param, ac-02.01_odp }}."
+    },
+    {
+      "rule": "AC-2-1",
+      "field": "actor",
+      "verdict": "ok",
+      "reason": "The organization is the implied supporter of system account management.",
+      "quote": "Support the management of system accounts using {{ insert: param, ac-02.01_odp }}."
+    },
+    {
+      "rule": "AC-2-1",
+      "field": "statement",
+      "verdict": "ok",
+      "reason": "The statement keeps the required means of support and marks ac-02.01_odp as unencoded without calling the means automated.",
+      "quote": "Support the management of system accounts using {{ insert: param, ac-02.01_odp }}."
+    },
+    {
+      "rule": "AC-2-1",
+      "field": "conditions",
+      "verdict": "ok",
+      "reason": "The using phrase identifies the means by which to perform the required support and remains in the statement. The provision gives no separate trigger or deadline.",
+      "quote": null
+    },
+    {
+      "rule": "AC-2-1",
+      "field": "overrides",
+      "verdict": "ok",
+      "reason": "The quoted provision does not vary the effect of a different rule.",
+      "quote": "Support the management of system accounts using {{ insert: param, ac-02.01_odp }}."
+    },
+    {
+      "rule": "AC-2-1",
+      "field": "quote",
+      "verdict": "ok",
+      "reason": "The encoded quote is a contiguous operative passage in the supplied provision text.",
+      "quote": "Support the management of system accounts using {{ insert: param, ac-02.01_odp }}."
+    },
+    {
+      "rule": "AC-2-1",
+      "field": "formula",
+      "verdict": "ok",
+      "reason": "Omitted. The provision does not compute an amount.",
+      "quote": null
+    },
+    {
+      "rule": "AC-2-1",
+      "field": "amounts",
+      "verdict": "ok",
+      "reason": "Omitted. The provision supplies no quantity constant to record.",
+      "quote": null
+    },
+    {
+      "rule": "AC-2-1",
+      "field": "defLinks",
+      "verdict": "ok",
+      "reason": "Omitted. The packet supplies no separate definition on which the rule relies.",
+      "quote": null
+    },
+    {
+      "rule": "AC-2-3",
+      "field": "id",
+      "verdict": "wrong",
+      "reason": "The ID is unique, but omits the flattened form of ac-2.3 after a document prefix as required by the contract.",
+      "quote": "## Section ac-2.3"
+    },
+    {
+      "rule": "AC-2-3",
+      "field": "provision",
+      "verdict": "ok",
+      "reason": "The rule cites the whole provision with the designation of its section.",
+      "quote": "## Section ac-2.3"
+    },
+    {
+      "rule": "AC-2-3",
+      "field": "section",
+      "verdict": "ok",
+      "reason": "The section matches the packet heading for the quoted text.",
+      "quote": "## Section ac-2.3"
+    },
+    {
+      "rule": "AC-2-3",
+      "field": "kind",
+      "verdict": "ok",
+      "reason": "Disable imposes an affirmative duty in the listed cases.",
+      "quote": "Disable accounts within {{ insert: param, ac-02.03_odp.01 }} when the accounts: (a) Have expired; (b) Are no longer associated with a user or individual; (c) Are in violation of organizational policy; or (d) Have been inactive for {{ insert: param, ac-02.03_odp.02 }}."
+    },
+    {
+      "rule": "AC-2-3",
+      "field": "actor",
+      "verdict": "ok",
+      "reason": "The organization is the implied bearer of the disabling duty.",
+      "quote": "Disable accounts within {{ insert: param, ac-02.03_odp.01 }} when the accounts: (a) Have expired; (b) Are no longer associated with a user or individual; (c) Are in violation of organizational policy; or (d) Have been inactive for {{ insert: param, ac-02.03_odp.02 }}."
+    },
+    {
+      "rule": "AC-2-3",
+      "field": "statement",
+      "verdict": "ok",
+      "reason": "The statement now identifies both unencoded parameter values and preserves the disabling deadline and the four alternative triggers.",
+      "quote": "Disable accounts within {{ insert: param, ac-02.03_odp.01 }} when the accounts: (a) Have expired; (b) Are no longer associated with a user or individual; (c) Are in violation of organizational policy; or (d) Have been inactive for {{ insert: param, ac-02.03_odp.02 }}."
+    },
+    {
+      "rule": "AC-2-3",
+      "field": "conditions",
+      "verdict": "missing",
+      "reason": "The four alternatives and inactivity threshold are present. The distinct deadline for disabling is now absent from conditions, where the contract requires deadlines.",
+      "quote": "Disable accounts within {{ insert: param, ac-02.03_odp.01 }}"
+    },
+    {
+      "rule": "AC-2-3",
+      "field": "overrides",
+      "verdict": "ok",
+      "reason": "The quoted provision does not vary the effect of a different rule.",
+      "quote": "Disable accounts within {{ insert: param, ac-02.03_odp.01 }} when the accounts: (a) Have expired; (b) Are no longer associated with a user or individual; (c) Are in violation of organizational policy; or (d) Have been inactive for {{ insert: param, ac-02.03_odp.02 }}."
+    },
+    {
+      "rule": "AC-2-3",
+      "field": "quote",
+      "verdict": "ok",
+      "reason": "The encoded quote is a contiguous operative passage in the supplied provision text.",
+      "quote": "Disable accounts within {{ insert: param, ac-02.03_odp.01 }} when the accounts: (a) Have expired; (b) Are no longer associated with a user or individual; (c) Are in violation of organizational policy; or (d) Have been inactive for {{ insert: param, ac-02.03_odp.02 }}."
+    },
+    {
+      "rule": "AC-2-3",
+      "field": "formula",
+      "verdict": "ok",
+      "reason": "Omitted. The provision does not compute an amount.",
+      "quote": null
+    },
+    {
+      "rule": "AC-2-3",
+      "field": "amounts",
+      "verdict": "ok",
+      "reason": "Omitted. The provision supplies no quantity constant to record.",
+      "quote": null
+    },
+    {
+      "rule": "AC-2-3",
+      "field": "defLinks",
+      "verdict": "ok",
+      "reason": "Omitted. The packet supplies no separate definition on which the rule relies.",
+      "quote": null
+    }
+  ],
+  "newDefects": [
+    {
+      "rule": "AC-2-D, AC-2-H, AC-2-I",
+      "field": "id",
+      "verdict": "wrong",
+      "reason": "The three new rules extend the existing ID-form defect. Each omits its full flattened provision designation after a document prefix.",
+      "quote": "d. Specify: 1. Authorized users of the system; 2. Group and role membership; and 3. Access authorizations (i.e., privileges) and {{ insert: param, ac-02_odp.02 }} for each account;"
+    },
+    {
+      "rule": "AC-2-D",
+      "field": "conditions",
+      "verdict": "missing",
+      "reason": "The conditions list is empty despite the express per-account extent qualifier, which the contract assigns to conditions.",
+      "quote": "and {{ insert: param, ac-02_odp.02 }} for each account"
+    },
+    {
+      "rule": "AC-2-F",
+      "field": "conditions",
+      "verdict": "missing",
+      "reason": "The empty list loses the express conformity constraint governing the five actions. The conditions can identify the constraint through the parameter without interpreting its value.",
+      "quote": "in accordance with {{ insert: param, ac-02_odp.04 }}"
+    },
+    {
+      "rule": "AC-2-H",
+      "field": "conditions",
+      "verdict": "missing",
+      "reason": "The three alternative triggers are present. The conditions lack their respective deadline parameters ac-02_odp.06, ac-02_odp.07, and ac-02_odp.08, even though the contract places deadlines in conditions.",
+      "quote": "h. Notify account managers and {{ insert: param, ac-02_odp.05 }} within: 1. {{ insert: param, ac-02_odp.06 }} when accounts are no longer required; 2. {{ insert: param, ac-02_odp.07 }} when users are terminated or transferred; and 3. {{ insert: param, ac-02_odp.08 }} when system usage or need-to-know changes for an individual;"
+    },
+    {
+      "rule": "AC-2-I",
+      "field": "conditions",
+      "verdict": "missing",
+      "reason": "The conditions list omits all three criteria that the text attaches to authorizing access, including the parameter reference for the third criterion.",
+      "quote": "i. Authorize access to the system based on: 1. A valid access authorization; 2. Intended system usage; and 3. {{ insert: param, ac-02_odp.09 }};"
+    },
+    {
+      "rule": "AC-2-3",
+      "field": "conditions",
+      "verdict": "missing",
+      "reason": "The four alternatives and inactivity threshold are present. The distinct deadline for disabling is now absent from conditions, where the contract requires deadlines.",
+      "quote": "Disable accounts within {{ insert: param, ac-02.03_odp.01 }}"
+    }
+  ],
+  "notChecked": [
+    "Original reading-1 rules.py and a byte-level diff were not in the packet. The changed-rule set and known prior field content were determined from reading-1.json and dispositions.md.",
+    "External parameter descriptions, allowable values, and organization-selected values.",
+    "Other controls and enhancements, catalog discussion, and external glossary or definition text.",
+    "Original OSCAL part IDs and source-corpus substring results beyond the supplied provisions page.",
+    "Checker and Lean execution, generated output, and collateral artifacts.",
+    "Model independence relative to the drafter. The packet does not identify the drafter's model. Reading 1 and this run both record GPT-6.2 Sol."
+  ]
+}

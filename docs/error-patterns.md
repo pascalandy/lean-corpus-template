@@ -70,6 +70,9 @@ NIST AC-2 rules glossed organisation-defined parameters ("prerequisites and crit
 ### 20. Items silently left out of a block
 The NIST AC-2 draft encoded items a, b, c, e, f, g, j, k, l and skipped d, h and i with no gap marker. Check: the judge's coverage step; encode the item or name it as a gap.
 
+### 21a. A fix in one field that drops content from another
+Fixing the NIST AC-2 statements (naming each parameter there) removed the parameter constraints from conditions, so the re-judge found five rules missing conditions (the per-account scope of item d, the three notice deadlines of item h, the three criteria of item i). Check: a re-judge reads every field of every changed rule, not only the field that was flagged.
+
 ## Method patterns
 
 ### 21. An assumptions register that points at code

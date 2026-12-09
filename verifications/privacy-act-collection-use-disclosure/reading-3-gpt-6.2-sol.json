@@ -1,0 +1,174 @@
+{
+  "run": {
+    "role": "re-judge, cross-family",
+    "model": "GPT-6.2 Sol",
+    "date": "2026-12-09"
+  },
+  "findings": [
+    {
+      "rule": "PA-8-1",
+      "field": "overrides",
+      "previous": "not fixed",
+      "ruling": "fixed",
+      "reason": "Both outgoing edges are gone. The conditions field now records the section-wide carve-out from subsection 8(1)'s own prohibition.",
+      "quote": "be disclosed by the institution except in accordance with this section."
+    },
+    {
+      "rule": "PA-8-1",
+      "field": "overrides",
+      "previous": "new defect (wrong)",
+      "ruling": "fixed",
+      "reason": "The edge to the range 8(3) through 8(8) is gone. The quoted phrase qualifies the disclosure prohibition in subsection 8(1) itself.",
+      "quote": "be disclosed by the institution except in accordance with this section."
+    },
+    {
+      "rule": "PA-3-GI",
+      "field": "conditions",
+      "previous": "missing",
+      "ruling": "fixed",
+      "reason": "Paragraph (a)'s condition now ties departments and ministries of state to the Government of Canada. Paragraph (b)'s condition now ties wholly-owned subsidiaries to parent Crown corporations.",
+      "quote": "government institution means (a) any department or ministry of state of the Government of Canada, or any body or office, listed in the schedule, and (b) any parent Crown corporation, and any wholly-owned subsidiary of such a corporation, within the meaning of section 83 of the Financial Administration Act;"
+    }
+  ],
+  "fields": [
+    {
+      "rule": "PA-8-1",
+      "field": "id",
+      "verdict": "ok",
+      "reason": "The unique ID uses the document prefix and flattens the subsection designation.",
+      "quote": null
+    },
+    {
+      "rule": "PA-8-1",
+      "field": "provision",
+      "verdict": "ok",
+      "reason": "The designation points to subsection 8(1).",
+      "quote": null
+    },
+    {
+      "rule": "PA-8-1",
+      "field": "section",
+      "verdict": "ok",
+      "reason": "Section 8 contains the cited subsection.",
+      "quote": null
+    },
+    {
+      "rule": "PA-8-1",
+      "field": "kind",
+      "verdict": "ok",
+      "reason": "The provision prohibits disclosure subject to its stated qualifications.",
+      "quote": null
+    },
+    {
+      "rule": "PA-8-1",
+      "field": "actor",
+      "verdict": "ok",
+      "reason": "The government institution controlling the information bears the prohibition on its own disclosure.",
+      "quote": null
+    },
+    {
+      "rule": "PA-8-1",
+      "field": "statement",
+      "verdict": "ok",
+      "reason": "It preserves control, the individual's consent, and the section-wide qualification. It marks subsections 8(3) through 8(8) as outside the block. PA-8-2 identifies the unencoded paragraphs of subsection 8(2).",
+      "quote": null
+    },
+    {
+      "rule": "PA-8-1",
+      "field": "conditions",
+      "verdict": "ok",
+      "reason": "The entries capture institutional control, the absence of consent, and the carve-out for disclosure in accordance with section 8. The reference to PA-8-2 identifies the encoded subsection without narrowing the carve-out.",
+      "quote": null
+    },
+    {
+      "rule": "PA-8-1",
+      "field": "overrides",
+      "verdict": "ok",
+      "reason": "The empty list is appropriate because the text limits the prohibition in subsection 8(1) itself.",
+      "quote": null
+    },
+    {
+      "rule": "PA-8-1",
+      "field": "quote",
+      "verdict": "ok",
+      "reason": "The quote reproduces the complete operative sentence verbatim.",
+      "quote": null
+    },
+    {
+      "rule": "PA-8-1",
+      "field": "defLinks",
+      "verdict": "ok",
+      "reason": "Both links resolve to definitions of terms used in the rule. The personal-information definition record identifies its partial coverage.",
+      "quote": null
+    },
+    {
+      "rule": "PA-3-GI",
+      "field": "id",
+      "verdict": "ok",
+      "reason": "The unique ID uses the document prefix and section number, with a suffix distinguishing this definition.",
+      "quote": null
+    },
+    {
+      "rule": "PA-3-GI",
+      "field": "provision",
+      "verdict": "ok",
+      "reason": "Section 3 is the designation for this definition.",
+      "quote": null
+    },
+    {
+      "rule": "PA-3-GI",
+      "field": "section",
+      "verdict": "ok",
+      "reason": "Section 3 contains the definition.",
+      "quote": null
+    },
+    {
+      "rule": "PA-3-GI",
+      "field": "kind",
+      "verdict": "ok",
+      "reason": "The provision defines government institution.",
+      "quote": null
+    },
+    {
+      "rule": "PA-3-GI",
+      "field": "actor",
+      "verdict": "ok",
+      "reason": "The Act is the actor the contract prescribes for a definition.",
+      "quote": null
+    },
+    {
+      "rule": "PA-3-GI",
+      "field": "statement",
+      "verdict": "ok",
+      "reason": "The statement retains both limbs and marks the schedule list and the meanings imported from section 83 of the Financial Administration Act as unencoded.",
+      "quote": null
+    },
+    {
+      "rule": "PA-3-GI",
+      "field": "conditions",
+      "verdict": "ok",
+      "reason": "Paragraph (a) preserves the federal qualifier and the schedule listing. Paragraph (b) preserves both Crown-corporation categories, the subsidiary relationship, and the section 83 qualification.",
+      "quote": null
+    },
+    {
+      "rule": "PA-3-GI",
+      "field": "overrides",
+      "verdict": "ok",
+      "reason": "The definition contains no override. The section 83 reference supplies meaning and is recorded in the statement.",
+      "quote": null
+    },
+    {
+      "rule": "PA-3-GI",
+      "field": "quote",
+      "verdict": "ok",
+      "reason": "The quote reproduces the complete operative definition verbatim.",
+      "quote": null
+    }
+  ],
+  "newDefects": [],
+  "notChecked": [
+    "Change attribution uses reading 2 and the drafter's dispositions. The packet contains no earlier copy of rules.py for a complete diff.",
+    "The schedule, the contents of external references, the underlying corpus, and execution of the checker and Lean kernel are outside the packet review.",
+    "Reading 2 reports GPT-6.2 Sol, the model used for this run. The assigned cross-family role does not establish model-family independence."
+  ]
+}

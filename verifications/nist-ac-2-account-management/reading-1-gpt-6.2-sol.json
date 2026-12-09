@@ -1,0 +1,623 @@
+{
+  "run": {
+    "role": "second reader, cross-family",
+    "model": "GPT-6.2 Sol",
+    "date": "2026-12-09",
+    "packet": "/tmp/lct-judge/nist"
+  },
+  "rules": [
+    {
+      "rule": "AC-2-A",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The imperative imposes a duty to define and document account types.",
+          "quote": "Define and document the types of accounts allowed and specifically prohibited for use within the system;"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The organization is the implied addressee of both actions. The text assigns neither action to a named role.",
+          "quote": "Define and document the types of accounts allowed and specifically prohibited for use within the system;"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It retains both actions, both classifications, and the limitation to use within the system.",
+          "quote": null
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The text attaches no trigger. The system scope and the specifically prohibited category are carried in the statement.",
+          "quote": null
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override of another rule.",
+          "quote": "Define and document the types of accounts allowed and specifically prohibited for use within the system;"
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The quotation is a verbatim operative run in the supplied section. The statement carries “Define and document,” “the types of accounts allowed and specifically prohibited,” and “for use within the system.”",
+          "quote": "Define and document the types of accounts allowed and specifically prohibited for use within the system;"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The packet supplies no definition relied on by this rule, so no link is required.",
+          "quote": null
+        },
+        "provision": {
+          "verdict": "ok",
+          "reason": "ac-2_smt.a designates listed item a under ac-2 and uses the contract's underscore opener.",
+          "quote": null
+        },
+        "section": {
+          "verdict": "ok",
+          "reason": "ac-2 matches the heading in the supplied provisions.",
+          "quote": null
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "AC-2-B",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The imperative to assign account managers imposes a duty.",
+          "quote": "Assign account managers;"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The organization is the implied assigner. Account managers are the roles being assigned.",
+          "quote": "Assign account managers;"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It preserves the assignment action and its object.",
+          "quote": null
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The provision states no trigger, qualifier, or parameter.",
+          "quote": null
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override of another rule.",
+          "quote": "Assign account managers;"
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The quotation is a verbatim operative run in the supplied section. The statement carries the full operative phrase “Assign account managers.”",
+          "quote": "Assign account managers;"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The packet supplies no definition relied on by this rule, so no link is required.",
+          "quote": null
+        },
+        "provision": {
+          "verdict": "ok",
+          "reason": "ac-2_smt.b designates listed item b under ac-2 and uses the contract's underscore opener.",
+          "quote": null
+        },
+        "section": {
+          "verdict": "ok",
+          "reason": "ac-2 matches the heading in the supplied provisions.",
+          "quote": null
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "AC-2-C",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The imperative to require something for membership is a duty.",
+          "quote": "Require {{ insert: param, ac-02_odp.01 }} for group and role membership;"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The organization is the implied addressee. The text names no separate actor who must impose the requirement.",
+          "quote": "Require {{ insert: param, ac-02_odp.01 }} for group and role membership;"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The text requires the named parameter for membership without supplying the gloss “prerequisites and criteria.” The statement fails to say the parameter value is unencoded, as the marked-gap clause requires, although conditions name the omission.",
+          "quote": "Require {{ insert: param, ac-02_odp.01 }} for group and role membership"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The entry correctly identifies the parameter and the excluded organization-defined value. The packet leaves the content of the membership requirement open, so the specific gloss “prerequisites and criteria” remains unverified.",
+          "quote": "{{ insert: param, ac-02_odp.01 }} for group and role membership"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override of another rule.",
+          "quote": "Require {{ insert: param, ac-02_odp.01 }} for group and role membership;"
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The quotation is a verbatim operative run in the supplied section. The statement carries “Require” and “for group and role membership,” and conditions and quote preserve the marker “{{ insert: param, ac-02_odp.01 }}.”",
+          "quote": "Require {{ insert: param, ac-02_odp.01 }} for group and role membership;"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The packet supplies no definition relied on by this rule, so no link is required.",
+          "quote": null
+        },
+        "provision": {
+          "verdict": "ok",
+          "reason": "ac-2_smt.c designates listed item c under ac-2 and uses the contract's underscore opener.",
+          "quote": null
+        },
+        "section": {
+          "verdict": "ok",
+          "reason": "ac-2 matches the heading in the supplied provisions.",
+          "quote": null
+        }
+      },
+      "gapCalls": [
+        "The organization-defined value of ac-02_odp.01 is excluded. Conditions identify the omission, while the statement lacks the contract's explicit gap marker."
+      ],
+      "escalations": [
+        "The parameter's description cannot be confirmed from the packet."
+      ]
+    },
+    {
+      "rule": "AC-2-E",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The imperative to require approvals imposes a duty.",
+          "quote": "Require approvals by {{ insert: param, ac-02_odp.03 }} for requests to create accounts;"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The organization is the implied bearer of the duty to require approvals. The parameter names the approvers' position in the requirement.",
+          "quote": "Require approvals by {{ insert: param, ac-02_odp.03 }} for requests to create accounts;"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "It preserves the duty and the requests it covers, but the source leaves the approvers' category unspecified. The statement fails to say the parameter value is unencoded, as the marked-gap clause requires, although conditions name the omission.",
+          "quote": "Require approvals by {{ insert: param, ac-02_odp.03 }} for requests to create accounts"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The entry correctly identifies the parameter for who approves and the excluded value. The further classification as “personnel or roles” requires parameter text absent from the packet.",
+          "quote": "approvals by {{ insert: param, ac-02_odp.03 }}"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override of another rule.",
+          "quote": "Require approvals by {{ insert: param, ac-02_odp.03 }} for requests to create accounts;"
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The quotation is a verbatim operative run in the supplied section. The statement carries “Require approvals by” and “for requests to create accounts,” and conditions and quote preserve the approver marker “{{ insert: param, ac-02_odp.03 }}.”",
+          "quote": "Require approvals by {{ insert: param, ac-02_odp.03 }} for requests to create accounts;"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The packet supplies no definition relied on by this rule, so no link is required.",
+          "quote": null
+        },
+        "provision": {
+          "verdict": "ok",
+          "reason": "ac-2_smt.e designates listed item e under ac-2 and uses the contract's underscore opener.",
+          "quote": null
+        },
+        "section": {
+          "verdict": "ok",
+          "reason": "ac-2 matches the heading in the supplied provisions.",
+          "quote": null
+        }
+      },
+      "gapCalls": [
+        "The organization-defined value of ac-02_odp.03 is excluded. Conditions identify the omission, while the statement lacks the contract's explicit gap marker."
+      ],
+      "escalations": [
+        "The parameter's description cannot be confirmed from the packet."
+      ]
+    },
+    {
+      "rule": "AC-2-F",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The imperative imposes a lifecycle management duty.",
+          "quote": "Create, enable, modify, disable, and remove accounts in accordance with {{ insert: param, ac-02_odp.04 }};"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The organization is the implied bearer of the duty. The clause does not assign the listed actions to an account manager or another named role.",
+          "quote": "Create, enable, modify, disable, and remove accounts in accordance with {{ insert: param, ac-02_odp.04 }};"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The five lifecycle actions and the conformity requirement are carried, while the source supplies no list of what the parameter contains. The statement fails to say the parameter value is unencoded, as the marked-gap clause requires, although conditions name the omission.",
+          "quote": "Create, enable, modify, disable, and remove accounts in accordance with {{ insert: param, ac-02_odp.04 }}"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The conformity parameter and excluded value are identified. The packet does not establish that the parameter comprises “policy, procedures, prerequisites, and criteria.”",
+          "quote": "in accordance with {{ insert: param, ac-02_odp.04 }}"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override of another rule.",
+          "quote": "Create, enable, modify, disable, and remove accounts in accordance with {{ insert: param, ac-02_odp.04 }};"
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The quotation is a verbatim operative run in the supplied section. The statement carries “Create, enable, modify, disable, and remove accounts in accordance with,” and conditions and quote preserve the governing marker “{{ insert: param, ac-02_odp.04 }}.”",
+          "quote": "Create, enable, modify, disable, and remove accounts in accordance with {{ insert: param, ac-02_odp.04 }};"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The packet supplies no definition relied on by this rule, so no link is required.",
+          "quote": null
+        },
+        "provision": {
+          "verdict": "ok",
+          "reason": "ac-2_smt.f designates listed item f under ac-2 and uses the contract's underscore opener.",
+          "quote": null
+        },
+        "section": {
+          "verdict": "ok",
+          "reason": "ac-2 matches the heading in the supplied provisions.",
+          "quote": null
+        }
+      },
+      "gapCalls": [
+        "The organization-defined value of ac-02_odp.04 is excluded. Conditions identify the omission, while the statement lacks the contract's explicit gap marker."
+      ],
+      "escalations": [
+        "The parameter's description cannot be confirmed from the packet."
+      ]
+    },
+    {
+      "rule": "AC-2-G",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The imperative to monitor account use imposes a duty.",
+          "quote": "Monitor the use of accounts;"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The organization is the implied monitor. The text names no other actor.",
+          "quote": "Monitor the use of accounts;"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It retains the action and its full object, the use of accounts.",
+          "quote": null
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The provision states no trigger, qualifier, or parameter.",
+          "quote": null
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override of another rule.",
+          "quote": "Monitor the use of accounts;"
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The quotation is a verbatim operative run in the supplied section. The statement carries the full operative phrase “Monitor the use of accounts.”",
+          "quote": "Monitor the use of accounts;"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The packet supplies no definition relied on by this rule, so no link is required.",
+          "quote": null
+        },
+        "provision": {
+          "verdict": "ok",
+          "reason": "ac-2_smt.g designates listed item g under ac-2 and uses the contract's underscore opener.",
+          "quote": null
+        },
+        "section": {
+          "verdict": "ok",
+          "reason": "ac-2 matches the heading in the supplied provisions.",
+          "quote": null
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "AC-2-J",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The imperative prescribes a compliance review duty.",
+          "quote": "Review accounts for compliance with account management requirements {{ insert: param, ac-02_odp.10 }};"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The organization is the implied reviewer. The text names no other reviewer.",
+          "quote": "Review accounts for compliance with account management requirements {{ insert: param, ac-02_odp.10 }};"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "It retains the obligation and purpose. A frequency is a plausible reading of the trailing parameter, but the supplied text does not resolve it. The statement fails to say the parameter value is unencoded, as the marked-gap clause requires, although conditions name the omission.",
+          "quote": "Review accounts for compliance with account management requirements {{ insert: param, ac-02_odp.10 }}"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The entry identifies the correct parameter and the excluded value. The marker visibly qualifies the review duty, but the packet supplies no wording that fixes the qualifier as a frequency.",
+          "quote": "account management requirements {{ insert: param, ac-02_odp.10 }}"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override of another rule.",
+          "quote": "Review accounts for compliance with account management requirements {{ insert: param, ac-02_odp.10 }};"
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The quotation is a verbatim operative run in the supplied section. The statement carries “Review accounts for compliance with account management requirements,” and conditions and quote preserve the qualifier “{{ insert: param, ac-02_odp.10 }}.”",
+          "quote": "Review accounts for compliance with account management requirements {{ insert: param, ac-02_odp.10 }};"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The packet supplies no definition relied on by this rule, so no link is required.",
+          "quote": null
+        },
+        "provision": {
+          "verdict": "ok",
+          "reason": "ac-2_smt.j designates listed item j under ac-2 and uses the contract's underscore opener.",
+          "quote": null
+        },
+        "section": {
+          "verdict": "ok",
+          "reason": "ac-2 matches the heading in the supplied provisions.",
+          "quote": null
+        }
+      },
+      "gapCalls": [
+        "The organization-defined value of ac-02_odp.10 is excluded. Conditions identify the omission, while the statement lacks the contract's explicit gap marker."
+      ],
+      "escalations": [
+        "The parameter's description cannot be confirmed from the packet."
+      ]
+    },
+    {
+      "rule": "AC-2-K",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The imperative to establish and implement a process is a duty.",
+          "quote": "Establish and implement a process for changing shared or group account authenticators (if deployed) when individuals are removed from the group;"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The organization is the implied bearer of the process duty. The individuals mentioned are those removed from the group.",
+          "quote": "Establish and implement a process for changing shared or group account authenticators (if deployed) when individuals are removed from the group;"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Read with conditions, it retains establishment and implementation of the process, the types of account authenticators, the deployment qualifier, and the removal trigger for changing the authenticators.",
+          "quote": null
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Deployment is accounted for. The standalone “Triggered when individuals are removed from the group” can be read as triggering the duty to establish the process, whereas in the source the clause follows the description of changing the authenticators within that process.",
+          "quote": "a process for changing shared or group account authenticators (if deployed) when individuals are removed from the group"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The deployment qualifier is internal to this provision and names no overridden rule. It belongs in conditions.",
+          "quote": "Establish and implement a process for changing shared or group account authenticators (if deployed) when individuals are removed from the group;"
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The quotation is a verbatim operative run in the supplied section. The statement carries “Establish and implement a process for changing shared or group account authenticators.” Conditions carry “(if deployed),” and the statement and conditions carry “when individuals are removed from the group,” with the latter field leaving the trigger scope ambiguous.",
+          "quote": "Establish and implement a process for changing shared or group account authenticators (if deployed) when individuals are removed from the group;"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The packet supplies no definition relied on by this rule, so no link is required.",
+          "quote": null
+        },
+        "provision": {
+          "verdict": "ok",
+          "reason": "ac-2_smt.k designates listed item k under ac-2 and uses the contract's underscore opener.",
+          "quote": null
+        },
+        "section": {
+          "verdict": "ok",
+          "reason": "ac-2 matches the heading in the supplied provisions.",
+          "quote": null
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        "Confirm the conditions distinguish the deployment limit from the trigger for changing authenticators within the process."
+      ]
+    },
+    {
+      "rule": "AC-2-L",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The imperative to align the named processes imposes a duty.",
+          "quote": "Align account management processes with personnel termination and transfer processes."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The organization is the implied bearer of the alignment duty. No different actor appears in the clause.",
+          "quote": "Align account management processes with personnel termination and transfer processes."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It retains the alignment action and both personnel processes named in the provision.",
+          "quote": null
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Termination and transfer specify processes for alignment, as carried in the statement.",
+          "quote": null
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override of another rule.",
+          "quote": "Align account management processes with personnel termination and transfer processes."
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The quotation is a verbatim operative run in the supplied section. The statement carries “Align account management processes with personnel termination and transfer processes.”",
+          "quote": "Align account management processes with personnel termination and transfer processes."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The packet supplies no definition relied on by this rule, so no link is required.",
+          "quote": null
+        },
+        "provision": {
+          "verdict": "ok",
+          "reason": "ac-2_smt.l designates listed item l under ac-2 and uses the contract's underscore opener.",
+          "quote": null
+        },
+        "section": {
+          "verdict": "ok",
+          "reason": "ac-2 matches the heading in the supplied provisions.",
+          "quote": null
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "AC-2-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The imperative to support account management imposes an additional duty.",
+          "quote": "Support the management of system accounts using {{ insert: param, ac-02.01_odp }}."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The organization is the implied bearer of the support duty. The means identified by the parameter are distinct from the duty bearer.",
+          "quote": "Support the management of system accounts using {{ insert: param, ac-02.01_odp }}."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The packet states a means for supporting system account management without identifying the means as automated mechanisms. The statement fails to say the parameter value is unencoded, as the marked-gap clause requires, although conditions name the omission.",
+          "quote": "Support the management of system accounts using {{ insert: param, ac-02.01_odp }}"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The entry identifies the means parameter and excludes its value. Section ac-2.1 gives no parameter description or title that substantiates the gloss “automated mechanisms.”",
+          "quote": "using {{ insert: param, ac-02.01_odp }}"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override of another rule.",
+          "quote": "Support the management of system accounts using {{ insert: param, ac-02.01_odp }}."
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The quotation is a verbatim operative run in the supplied section. The statement carries “Support the management of system accounts using,” and conditions and quote preserve the means marker “{{ insert: param, ac-02.01_odp }}.”",
+          "quote": "Support the management of system accounts using {{ insert: param, ac-02.01_odp }}."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The packet supplies no definition relied on by this rule, so no link is required.",
+          "quote": null
+        },
+        "provision": {
+          "verdict": "ok",
+          "reason": "ac-2.1 uses the entire provision identified by the section heading.",
+          "quote": null
+        },
+        "section": {
+          "verdict": "ok",
+          "reason": "ac-2.1 matches the heading in the supplied provisions.",
+          "quote": null
+        }
+      },
+      "gapCalls": [
+        "The organization-defined value of ac-02.01_odp is excluded. Conditions identify the omission, while the statement lacks the contract's explicit gap marker."
+      ],
+      "escalations": [
+        "The parameter's description cannot be confirmed from the packet."
+      ]
+    },
+    {
+      "rule": "AC-2-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The imperative imposes a time-bounded disabling duty in specified cases.",
+          "quote": "Disable accounts within {{ insert: param, ac-02.03_odp.01 }} when the accounts: (a) Have expired; (b) Are no longer associated with a user or individual; (c) Are in violation of organizational policy; or (d) Have been inactive for {{ insert: param, ac-02.03_odp.02 }}."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The organization is the implied actor. The users and individuals are part of an account-status trigger.",
+          "quote": "Disable accounts within {{ insert: param, ac-02.03_odp.01 }} when the accounts: (a) Have expired; (b) Are no longer associated with a user or individual; (c) Are in violation of organizational policy; or (d) Have been inactive for {{ insert: param, ac-02.03_odp.02 }}."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The disabling deadline, four alternative triggers, and inactivity threshold are preserved. Conditions name both values as unencoded, but the statement lacks the explicit gap markers required by the contract.",
+          "quote": "Disable accounts within {{ insert: param, ac-02.03_odp.01 }} when the accounts: (a) Have expired; (b) Are no longer associated with a user or individual; (c) Are in violation of organizational policy; or (d) Have been inactive for {{ insert: param, ac-02.03_odp.02 }}."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The conditions distinguish the deadline from the inactivity threshold, identify the two markers, and preserve all four triggers as alternatives.",
+          "quote": null
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The narrower disabling requirement names no rule it overrides and does not purport to displace AC-2-F.",
+          "quote": "Disable accounts within {{ insert: param, ac-02.03_odp.01 }} when the accounts: (a) Have expired; (b) Are no longer associated with a user or individual; (c) Are in violation of organizational policy; or (d) Have been inactive for {{ insert: param, ac-02.03_odp.02 }}."
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The quotation is a verbatim operative run in the supplied section. The statement carries “Disable accounts,” and the statement and conditions carry the “within” deadline and four alternatives: “Have expired,” “Are no longer associated with a user or individual,” “Are in violation of organizational policy,” and “Have been inactive for.” Conditions and quote preserve “{{ insert: param, ac-02.03_odp.01 }}” for the deadline and “{{ insert: param, ac-02.03_odp.02 }}” for the inactivity threshold.",
+          "quote": "Disable accounts within {{ insert: param, ac-02.03_odp.01 }} when the accounts: (a) Have expired; (b) Are no longer associated with a user or individual; (c) Are in violation of organizational policy; or (d) Have been inactive for {{ insert: param, ac-02.03_odp.02 }}."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The packet supplies no definition relied on by this rule, so no link is required.",
+          "quote": null
+        },
+        "provision": {
+          "verdict": "ok",
+          "reason": "ac-2.3 uses the entire provision identified by the section heading.",
+          "quote": null
+        },
+        "section": {
+          "verdict": "ok",
+          "reason": "ac-2.3 matches the heading in the supplied provisions.",
+          "quote": null
+        }
+      },
+      "gapCalls": [
+        "The organization-defined value of ac-02.03_odp.01 is excluded. Conditions identify the omission, while the statement lacks the contract's explicit gap marker.",
+        "The organization-defined value of ac-02.03_odp.02 is excluded. Conditions identify the omission, while the statement lacks the contract's explicit gap marker."
+      ],
+      "escalations": []
+    }
+  ],
+  "blockFindings": [
+    "Missing coverage and gap marker for ac-2_smt.d. The omitted text is “Specify: 1. Authorized users of the system; 2. Group and role membership; and 3. Access authorizations (i.e., privileges) and {{ insert: param, ac-02_odp.02 }} for each account”. There is no statement or other contract-recognized gap marker accounting for those specification duties, their per-account scope, or the parameter.",
+    "Missing coverage and gap marker for ac-2_smt.h. The omitted text is “Notify account managers and {{ insert: param, ac-02_odp.05 }} within: 1. {{ insert: param, ac-02_odp.06 }} when accounts are no longer required; 2. {{ insert: param, ac-02_odp.07 }} when users are terminated or transferred; and 3. {{ insert: param, ac-02_odp.08 }} when system usage or need-to-know changes for an individual”. There is no contract-recognized gap marker for the notice duty, its recipients, its three triggers, or the corresponding deadlines.",
+    "Missing coverage and gap marker for ac-2_smt.i. The omitted text is “Authorize access to the system based on: 1. A valid access authorization; 2. Intended system usage; and 3. {{ insert: param, ac-02_odp.09 }}”. There is no contract-recognized gap marker for the authorization duty, its two stated criteria, or the organization-defined criterion.",
+    "Seven organization-defined values across six encoded rules are marked as unencoded in conditions. The contract requires the gap marker in the statement.",
+    "The 11 IDs are unique, but the block uses shorthand control labels as rule IDs. The base items drop the smt component of their own provision designations (for example, AC-2-A for ac-2_smt.a), and the IDs have no separate document prefix preceding the flattened provision.",
+    "No override edge is missing on the supplied evidence. The qualifier “(if deployed)” and the disabling triggers are internal to their respective provisions.",
+    "No definition link is missing on the supplied evidence. The explanation “(i.e., privileges)” occurs in omitted item d, and the encoded rules do not rely on that term."
+  ],
+  "notChecked": [
+    "Parameter descriptions, allowable values, and organization-selected values outside the packet",
+    "Other controls, enhancements, catalog discussion, and external glossary or definition text",
+    "Original OSCAL part IDs and corpus.json substring checks against the repository corpus",
+    "Checker and Lean execution, generated output, and collateral artifacts",
+    "The lead agent's model family and cross-family independence"
+  ]
+}
