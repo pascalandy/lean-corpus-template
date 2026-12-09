@@ -22,6 +22,8 @@ The method is Richardson Dackam's, from [lean-canadian-law](https://github.com/r
 | 05 Rules block | `rules/<block>.py` and `Rules/<Block>.lean`, with a cross-family second reading | [prompts/05-rules-block.md](prompts/05-rules-block.md) |
 | 06 Judge a block | `verifications/<block>/`: verdicts from another model family | [prompts/06-judge-block.md](prompts/06-judge-block.md) |
 
+The prompts point at the two examples as reference reading by their URLs in [the upstream template](https://github.com/pascalandy/lean-corpus-template/tree/main), so they still work after README step 2 deletes the local copies.
+
 Steps 00 to 04 build the structural layer once per corpus. Steps 05 and 06 repeat for each rules block.
 
 ## What you write and what is shared

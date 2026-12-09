@@ -10,10 +10,13 @@ schema/ or the justfile: they are shared, and a new corpus must not need
 changes there. If you believe one is needed, stop and explain why.
 
 1. Read README.md, METHOD.md, schema/corpus.schema.json,
-   adapters/<adapter-name>/MODEL.md, and both example adapters
-   (adapters/canada-justice-xml/ and adapters/nist-oscal/: fetch.py and
-   parse.py). Do not read adapters/<adapter-name>/golden.json until step 5;
-   it is the test, not the specification.
+   adapters/<adapter-name>/MODEL.md, and, as reference reading, fetch.py
+   and parse.py of both example adapters (local copies under adapters/ if
+   you kept the examples):
+   https://github.com/pascalandy/lean-corpus-template/tree/main/adapters/canada-justice-xml
+   https://github.com/pascalandy/lean-corpus-template/tree/main/adapters/nist-oscal
+   Do not read adapters/<adapter-name>/golden.json until step 5; it is the
+   test, not the specification.
 2. Write adapters/<adapter-name>/fetch.py. It downloads the raw source into
    src-data/<corpus-id>/ (gitignored), pinned to a fixed version (a commit,
    a dated URL, a checksum). Python standard library, with the uv inline

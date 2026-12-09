@@ -7,9 +7,11 @@ You are writing the assumptions register for a corpus project built from
 the lean-corpus-template repository at <path to your repository>. Do not
 write the adapter yet.
 
-1. Read CHARTER.md, METHOD.md (in full), schema/corpus.schema.json, and
-   both example registers: adapters/canada-justice-xml/MODEL.md and
-   adapters/nist-oscal/MODEL.md.
+1. Read CHARTER.md, METHOD.md (in full), schema/corpus.schema.json, and,
+   as reference reading, both example registers (local copies under
+   adapters/ if you kept the examples):
+   https://github.com/pascalandy/lean-corpus-template/blob/main/adapters/canada-justice-xml/MODEL.md
+   https://github.com/pascalandy/lean-corpus-template/blob/main/adapters/nist-oscal/MODEL.md
 2. Read the raw source itself: <source location>. Read enough of it, in
    several places (the start, the middle, the end, any schedules,
    appendices, tables, repealed or withdrawn parts), to know every kind of

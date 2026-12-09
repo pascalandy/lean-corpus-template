@@ -21,9 +21,11 @@ clone, report that and stop.
 ## 2. Read, in this order
 1. docs/rule-shape.md: the encoding contract. Follow it exactly.
 2. Corpus/Rules.lean: the rule types.
-3. One worked example end to end: rules/privacy-act-collection-use-disclosure.py
-   and the file it renders, Rules/PrivacyActCollectionUseDisclosure.lean,
-   with its record in verifications/privacy-act-collection-use-disclosure/.
+3. One worked example end to end, as reference reading (local copies if
+   you kept the examples): the block, the file it renders, and its record:
+   https://github.com/pascalandy/lean-corpus-template/blob/main/rules/privacy-act-collection-use-disclosure.py
+   https://github.com/pascalandy/lean-corpus-template/blob/main/Rules/PrivacyActCollectionUseDisclosure.lean
+   https://github.com/pascalandy/lean-corpus-template/tree/main/verifications/privacy-act-collection-use-disclosure
 4. docs/error-patterns.md: the ways encodings have been wrong before.
 
 ## 3. Definition closure
