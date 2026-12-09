@@ -16,7 +16,7 @@ After the fix: 33 of 33 expectations hold.
 
 `Gen/Nist80053r5/Doc_SP800_53r5.lean` proves the exact fault lists over 6,550 references: internal 2 (`ac-2.10` is incorporated into `ac-2_smt.k`, a statement part, and `sa-12` is incorporated into `sr`, a family; neither is a control, so both are faults by `MODEL.md` R5); external none; definition none.
 
-The first emission proved each reference kind in one theorem; the definition-reference theorem alone peaked at 10.7 GB of memory. `tools/emit_lean.py` now proves lists longer than 250 references one chunk at a time and joins them with `resolveFaults_append`. Measured on om1: about 142 seconds and 6.5 GB peak for the whole file.
+The first emission proved each reference kind in one theorem; the definition-reference theorem alone peaked at 10.7 GB of memory. `tools/emit_lean.py` now proves lists longer than 250 references one chunk at a time and joins them with `resolveFaults_append`. Measured locally: about 142 seconds and 6.5 GB peak for the whole file.
 
 ## Not done
 
