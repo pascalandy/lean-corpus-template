@@ -7,7 +7,8 @@
    "sectionCount": 3,
    "definitions": ["record"],
    "referenceCounts": {"internal": 1, "external": 0, "definition": 1},
-   "faults": {"internal": [], "external": [], "definition": []}
+   "faults": {"internal": [], "external": [], "definition": []},
+   "excludedCounts": {}
   }
  }
 }

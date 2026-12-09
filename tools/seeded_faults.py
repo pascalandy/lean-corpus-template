@@ -27,6 +27,10 @@ Seeds:
   4. checker: a rule quote changed by one word -> check_rules.py must fail
   5. kernel: a rendered rule's section label changed to a label the
      document lacks -> `lake env lean` must fail
+  6. checker: a formula literal with a zero denominator -> check_rules.py must fail
+  7. checker: an override edge with empty words -> check_rules.py must fail
+  8. golden: an exclusion under a reason the golden file does not list
+     -> the golden check no longer holds
 Exit 0 when the baseline holds and every seed is caught.
 """
 
@@ -131,6 +135,25 @@ def main():
         p = os.path.join(tmp, "seed5.lean")
         seed_text(clean, p, r'sectionLabel := "1"', 'sectionLabel := "1999"')
         results.append(("kernel: rule section missing from document", *lean_fails(p)))
+
+        # 6. checker: a formula literal with a zero denominator
+        seeded = copy.deepcopy(rules)
+        seeded[0]["formula"] = {"lit": "0/0"}
+        _, failures = R.check(block, seeded, corpus)
+        results.append(("checker: zero denominator", any("formula" in x for x in failures), failures[:1]))
+
+        # 7. checker: an override edge with empty words
+        seeded = copy.deepcopy(rules)
+        next(r for r in seeded if r["overrides"])["overrides"][0]["words"] = ""
+        _, failures = R.check(block, seeded, corpus)
+        results.append(("checker: empty override words", any("override words" in x for x in failures),
+                        failures[:1]))
+
+        # 8. golden: an exclusion under a reason the golden file does not list
+        broken = copy.deepcopy(corpus)
+        broken["documents"][0].setdefault("excluded", []).append({"reason": "seeded", "what": "section"})
+        _, problems = G.check(golden, broken)
+        results.append(("golden: unlisted exclusion reason", bool(problems), problems[:1]))
     finally:
         shutil.rmtree(tmp)
 
