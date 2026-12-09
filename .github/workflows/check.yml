@@ -3,8 +3,9 @@
 # match a fresh regeneration. A green run proves: both example
 # sources parse, validate against the schema and match their golden
 # files; every generated document's reference theorems and every
-# rules block's theorems kernel-check; no sorry or native_decide; and
-# every seeded fault is caught.
+# rules block's theorems kernel-check; no sorry or native_decide;
+# every seeded fault is caught; and a copy with the examples deleted
+# (README step 2) still passes `just check`.
 
 name: check
 
@@ -31,3 +32,13 @@ jobs:
         run: just check
       - name: Committed generated files match a fresh regeneration
         run: git diff --exit-code -- Gen Rules results
+      - name: A copy with the examples deleted (README step 2) passes just check
+        # The rm line is README step 2. Deleting the empty folders then
+        # leaves the tree a commit and a fresh clone would.
+        run: |
+          tmp=$(mktemp -d)
+          git archive HEAD | tar -x -C "$tmp"
+          cd "$tmp"
+          rm -rf adapters/canada-justice-xml/ adapters/nist-oscal/ rules/*.py Gen/* Rules/* results/* verifications/*
+          find . -type d -empty -delete
+          just check
