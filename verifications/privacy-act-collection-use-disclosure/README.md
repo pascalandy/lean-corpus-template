@@ -1,6 +1,6 @@
 # Verification record: privacy-act-collection-use-disclosure
 
-Block: Privacy Act (P-21), ss. 3 (government institution, personal information), 4, 5(1), 5(2), 5(3), 7, 8(1), 8(2). Data: `rules/privacy-act-collection-use-disclosure.py`. Rendered: `Rules/PrivacyActCollectionUseDisclosure.lean`.
+Block: Privacy Act (P-21), ss. 3 (government institution, personal information), 4, 5(1), 5(2), 5(3), 7, 8(1), 8(2). Data: `blocks/privacy-act-collection-use-disclosure.py`. Rendered: `Rules/PrivacyActCollectionUseDisclosure.lean`.
 
 Drafter: Claude Opus 5.5. Every reading: GPT-6.2-Sol via Codex, a different model family, fresh context, packet only (the rules file, the provision text from `corpus.json`, `docs/rule-shape.md`; for re-judges also the previous verdicts and the drafter's dispositions). The readers were not told the drafter's model family.
 
@@ -33,7 +33,7 @@ What the readings caught, in short:
 ## Checks
 
 ```
-$ uv run tools/check_rules.py rules/privacy-act-collection-use-disclosure.py
+$ uv run tools/check_rules.py blocks/privacy-act-collection-use-disclosure.py
 privacy-act-collection-use-disclosure: 9 rules, 3 override edges (2 resolve inside the block, 1 marked unencoded)
 privacy-act-collection-use-disclosure: all quote, override-words, section, provision, defLink and formula checks pass
 ```

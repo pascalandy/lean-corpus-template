@@ -39,6 +39,6 @@ jobs:
           tmp=$(mktemp -d)
           git archive HEAD | tar -x -C "$tmp"
           cd "$tmp"
-          rm -rf adapters/canada-justice-xml/ adapters/nist-oscal/ rules/*.py Gen/* Rules/* results/* verifications/*
+          rm -rf adapters/canada-justice-xml/ adapters/nist-oscal/ blocks/*.py Gen/* Rules/* results/* verifications/*
           find . -type d -empty -delete
           just check

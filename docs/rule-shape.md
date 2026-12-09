@@ -4,7 +4,7 @@ What an encoded rule must look like. Adapted from `docs/rule-shape.md` of [lean-
 
 ## Where a rule lives
 
-A rule is data, not a formula. A block is one Python file, `rules/<block-id>.py`, holding a `BLOCK` dict and a `RULES` list. `tools/check_rules.py` checks the data against `corpus.json` and renders `Rules/<Name>.lean`, which the Lean kernel then checks. Never edit a rendered `Rules/*.lean` file by hand: edit the data and re-render. One block, one rendered file.
+A rule is data, not a formula. A block is one Python file, `blocks/<block-id>.py`, holding a `BLOCK` dict and a `RULES` list. `tools/check_rules.py` checks the data against `corpus.json` and renders `Rules/<Name>.lean`, which the Lean kernel then checks. Never edit a rendered `Rules/*.lean` file by hand: edit the data and re-render. One block, one rendered file.
 
 ## The block
 

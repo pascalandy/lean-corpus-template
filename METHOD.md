@@ -19,7 +19,7 @@ The method is Richardson Dackam's, from [lean-canadian-law](https://github.com/r
 | 02 Golden cases | `adapters/<name>/golden.json`: expected outcomes written by hand from the raw source, before generation, by another agent | [prompts/02-golden.md](prompts/02-golden.md) |
 | 03 Adapter | `adapters/<name>/fetch.py` and `parse.py`, writing `src-data/<corpus>/corpus.json`; then `Gen/` | [prompts/03-adapter.md](prompts/03-adapter.md) |
 | 04 Structural verification | `VERIFICATION.md`: an independent verifier attacks each assumption, then a fresh-context judge rules | [prompts/04-verify.md](prompts/04-verify.md) |
-| 05 Rules block | `rules/<block>.py` and `Rules/<Block>.lean`, with a cross-family second reading | [prompts/05-rules-block.md](prompts/05-rules-block.md) |
+| 05 Rules block | `blocks/<block>.py` and `Rules/<Block>.lean`, with a cross-family second reading | [prompts/05-rules-block.md](prompts/05-rules-block.md) |
 | 06 Judge a block | `verifications/<block>/`: verdicts from another model family | [prompts/06-judge-block.md](prompts/06-judge-block.md) |
 
 The prompts point at the two examples as reference reading by their URLs in [the upstream template](https://github.com/pascalandy/lean-corpus-template/tree/main), so they still work after README step 2 deletes the local copies.
@@ -31,7 +31,7 @@ Steps 00 to 04 build the structural layer once per corpus. Steps 05 and 06 repea
 Per corpus you write only:
 
 - **(A) the adapter**: `adapters/<name>/fetch.py` downloads the raw source into `src-data/<corpus>/`, and `parse.py` writes `src-data/<corpus>/corpus.json` in the shape of `schema/corpus.schema.json`
-- **(F) rule blocks**: `rules/<block>.py`, plain Python data in the shape of `docs/rule-shape.md`
+- **(F) rule blocks**: `blocks/<block>.py`, plain Python data in the shape of `docs/rule-shape.md`
 
 Plus the records the method asks for: `MODEL.md`, `golden.json`, `CHARTER.md`, `VERIFICATION.md` and `verifications/`. The justfile, the tools, the Lean core and CI find adapters and blocks by their folders; nothing shared changes.
 
@@ -41,7 +41,7 @@ Plus the records the method asks for: `MODEL.md`, `golden.json`, `CHARTER.md`, `
 just fetch         # every adapters/*/fetch.py
 just parse         # every adapters/*/parse.py, then validate every corpus.json
 just generate      # Gen/<Name>/*.lean and results/<corpus>.json
-just check-rules   # check every rules/*.py and render Rules/*.lean
+just check-rules   # check every blocks/*.py and render Rules/*.lean
 just build         # lake build: the kernel checks everything
 just golden        # every adapters/*/golden.json
 just check         # all of the above, plus the sorry/native_decide lint and the seeded faults

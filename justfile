@@ -29,7 +29,7 @@ generate:
 
 # Check every rules block against its corpus.json and render Rules/*.lean
 check-rules:
-    uv run tools/check_rules.py rules/*.py
+    uv run tools/check_rules.py blocks/*.py
 
 # Kernel-check the core, every generated document and every rules block
 # (git drops an empty Gen/ or Rules/, and lake fails on a missing one)

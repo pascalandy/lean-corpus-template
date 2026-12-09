@@ -23,7 +23,7 @@ clone, report that and stop.
 2. Corpus/Rules.lean: the rule types.
 3. One worked example end to end, as reference reading (local copies if
    you kept the examples): the block, the file it renders, and its record:
-   https://github.com/pascalandy/lean-corpus-template/blob/main/rules/privacy-act-collection-use-disclosure.py
+   https://github.com/pascalandy/lean-corpus-template/blob/main/blocks/privacy-act-collection-use-disclosure.py
    https://github.com/pascalandy/lean-corpus-template/blob/main/Rules/PrivacyActCollectionUseDisclosure.lean
    https://github.com/pascalandy/lean-corpus-template/tree/main/verifications/privacy-act-collection-use-disclosure
 4. docs/error-patterns.md: the ways encodings have been wrong before.
@@ -44,13 +44,13 @@ results computed by hand from the text, including a boundary value. Save
 them in verifications/<block-id>/golden-cases.md.
 
 ## 5. Draft
-Create rules/<block-id>.py with BLOCK and RULES, following the example.
+Create blocks/<block-id>.py with BLOCK and RULES, following the example.
 Encode every operative provision in scope at subsection grain, plus one
 definition rule per term the block defines. Quotes and override words must
 be verbatim from the section text in corpus.json. Mark every gap. If the
 block needs machinery the contract says does not exist, stop: write a
 one-page proposal instead of improvising. Run:
-  uv run tools/check_rules.py rules/<block-id>.py
+  uv run tools/check_rules.py blocks/<block-id>.py
   lake build
 Copy the draft to verifications/<block-id>/draft-rules.py.
 
@@ -70,7 +70,7 @@ properly.
 
 ## 7. Check
 All must pass, and their output goes in the record:
-1. uv run tools/check_rules.py rules/<block-id>.py: no failures
+1. uv run tools/check_rules.py blocks/<block-id>.py: no failures
 2. just build: succeeds
 3. just lint-lean: finds nothing
 4. just check: exits 0

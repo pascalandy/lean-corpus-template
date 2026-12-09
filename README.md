@@ -17,7 +17,7 @@ raw source ──adapter──▶ corpus.json ──emit_lean──▶ Gen/<Name
  (XML, JSON,  (A)       (schema-validated)         (data + exact fault lists)       proved by the kernel
   HTML, ...)                │
                             └──check_rules──▶ Rules/<Block>.lean ──lake build──▶ rule theorems
-             rules/<block>.py (F)  quotes checked verbatim against corpus.json
+             blocks/<block>.py (F)  quotes checked verbatim against corpus.json
 ```
 
 For each document, the kernel proves its exact list of faults: internal references that point at no section, external references that name no known document, and definition references to terms the document does not define. A theorem states the list; `decide` proves it. There is no `sorry` and no `native_decide` anywhere.
@@ -37,7 +37,7 @@ The first run downloads the Lean toolchain and both example sources (about 11 MB
 ## Start your own corpus
 
 1. Click "Use this template" on GitHub
-2. Delete the examples: `adapters/canada-justice-xml/`, `adapters/nist-oscal/`, `rules/*.py`, `Gen/*`, `Rules/*`, `results/*`, `verifications/*`
+2. Delete the examples: `adapters/canada-justice-xml/`, `adapters/nist-oscal/`, `blocks/*.py`, `Gen/*`, `Rules/*`, `results/*`, `verifications/*`
 3. Follow [`METHOD.md`](METHOD.md). Each step has a copy-paste prompt in [`prompts/`](prompts/) that works in any coding agent (Claude, Codex, or another). You do not need to know Lean
 
 ## The two examples
@@ -66,7 +66,7 @@ prompts/                 one copy-paste prompt per method step        (shared)
 docs/                    rule shape, judge procedure, error patterns  (shared)
 tests/fixture/           the corpus the seeded faults run on; keep it (shared)
 adapters/<name>/         fetch.py, parse.py, MODEL.md, golden.json    (per corpus: A)
-rules/<block>.py         rule data                                    (per corpus: F)
+blocks/<block>.py        rule data                                    (per corpus: F)
 Gen/, Rules/, results/   generated, committed                         (per corpus)
 verifications/<block>/   second readings and corrections              (per corpus)
 src-data/                raw sources and corpus.json                  (gitignored)
