@@ -1,6 +1,6 @@
 # The method
 
-Seven steps take a corpus from its raw source to kernel-checked Lean. Each step has a prompt in `prompts/`: copy it into any coding agent that can run shell commands and edit files (Claude, Codex, or another), fill in the bracketed values, and let it work. You do not need to know Lean. The agent does not need to know this project: each prompt says what to read.
+Seven steps take a corpus from its raw source to kernel-checked Lean. Each step has a prompt in `prompts/` for any coding agent that can run shell commands and edit files (Claude, Codex, or another). [`prompts/start.md`](prompts/start.md) runs them all from the corpus alone. To run one step by hand, copy its prompt: the names in angle brackets come from the Names section of `CHARTER.md`. You do not need to know Lean. The agent does not need to know this project: each prompt says what to read.
 
 The method is Richardson Dackam's, from [lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) and its provincial siblings, which follow Lexifina's [lean-us-law](https://github.com/lexifina/lean-us-law). This file generalises it from "law" and "Act" to "corpus" and "document".
 
@@ -18,11 +18,11 @@ The method is Richardson Dackam's, from [lean-canadian-law](https://github.com/r
 | 01 Read the source | `adapters/<name>/MODEL.md`: the assumptions register, every modelling choice declared | [prompts/01-read-source.md](prompts/01-read-source.md) |
 | 02 Golden cases | `adapters/<name>/golden.json`: expected outcomes written by hand from the raw source, before generation, by another agent | [prompts/02-golden.md](prompts/02-golden.md) |
 | 03 Adapter | `adapters/<name>/fetch.py` and `parse.py`, writing `src-data/<corpus>/corpus.json`; then `Gen/` | [prompts/03-adapter.md](prompts/03-adapter.md) |
-| 04 Structural verification | `VERIFICATION.md`: an independent verifier attacks each assumption, then a fresh-context judge rules | [prompts/04-verify.md](prompts/04-verify.md) |
+| 04 Structural verification | `adapters/<name>/VERIFICATION.md`: an independent verifier attacks each assumption, then a fresh-context judge rules | [prompts/04-verify.md](prompts/04-verify.md) |
 | 05 Rules block | `blocks/<block>.py` and `Rules/<Block>.lean`, with a cross-family second reading | [prompts/05-rules-block.md](prompts/05-rules-block.md) |
 | 06 Judge a block | `verifications/<block>/`: verdicts from another model family | [prompts/06-judge-block.md](prompts/06-judge-block.md) |
 
-The prompts point at the two examples as reference reading by their URLs in [the upstream template](https://github.com/pascalandy/lean-corpus-template/tree/main), so they still work after README step 2 deletes the local copies.
+The prompts point at the two examples as reference reading by their URLs in [the upstream template](https://github.com/pascalandy/lean-corpus-template/tree/main), so they still work after `just remove-examples` deletes the local copies.
 
 Steps 00 to 04 build the structural layer once per corpus. Steps 05 and 06 repeat for each rules block.
 
@@ -66,7 +66,7 @@ Both examples have references tagged in the source (XML elements, OSCAL links). 
 
 `Gen/` is committed by default: readers can browse it, and CI checks that a fresh regeneration matches it byte for byte. Do not commit it when the source licence forbids derivative works or redistribution. Quebec's laws, for example, are published under CC-BY-NC-ND. In that case:
 
-1. Add `Gen/`, `Rules/` and `results/` to `.gitignore`, and remove the `git diff` step from `.github/workflows/check.yml`
+1. Add `Gen/`, `Rules/` and `results/` to `.gitignore`. Leave CI as it is: its check of the committed generated files skips ignored files, so it passes
 2. Commit only your adapter, rules data, `MODEL.md` and `golden.json`. They contain no source text beyond short quotes; check the licence for quotes too
 3. Others regenerate locally with `just fetch parse generate check-rules build`, from the source under its own terms
 

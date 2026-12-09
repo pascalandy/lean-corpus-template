@@ -56,5 +56,17 @@ lint-paths:
 seeded-faults:
     uv run tools/seeded_faults.py
 
+# Each path is named, so a second run, or a run in a project with its
+# own corpus, deletes nothing of yours.
+# Delete the two examples, to start your own corpus
+remove-examples:
+    rm -rf adapters/canada-justice-xml adapters/nist-oscal \
+        blocks/privacy-act-collection-use-disclosure.py blocks/nist-ac-2-account-management.py \
+        Gen/CanadaPrivacyAct Gen/CanadaPrivacyAct.lean Gen/Nist80053r5 Gen/Nist80053r5.lean \
+        Rules/PrivacyActCollectionUseDisclosure.lean Rules/NistAc2AccountManagement.lean \
+        results/canada-privacy-act.json results/nist-800-53r5.json \
+        verifications/privacy-act-collection-use-disclosure verifications/nist-ac-2-account-management \
+        src-data/canada-privacy-act src-data/nist-800-53r5
+
 # Everything, from the raw sources to the kernel
 check: lint-paths fetch parse generate check-rules build golden lint-lean seeded-faults

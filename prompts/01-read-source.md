@@ -4,7 +4,8 @@ Use this after the charter is approved. It produces the assumptions register: ev
 
 ```
 You are writing the assumptions register for a corpus project built from
-the lean-corpus-template repository at <path to your repository>. Do not
+the lean-corpus-template repository, in the current folder. The Names
+section of CHARTER.md gives <adapter-name> and the raw source. Do not
 write the adapter yet.
 
 1. Read CHARTER.md, METHOD.md (in full), schema/corpus.schema.json, and,
@@ -12,7 +13,7 @@ write the adapter yet.
    adapters/ if you kept the examples):
    https://github.com/pascalandy/lean-corpus-template/blob/main/adapters/canada-justice-xml/MODEL.md
    https://github.com/pascalandy/lean-corpus-template/blob/main/adapters/nist-oscal/MODEL.md
-2. Read the raw source itself: <source location>. Read enough of it, in
+2. Read the raw source itself. Read enough of it, in
    several places (the start, the middle, the end, any schedules,
    appendices, tables, repealed or withdrawn parts), to know every kind of
    block it contains. List the element types or block classes you find and

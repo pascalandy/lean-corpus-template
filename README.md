@@ -36,9 +36,14 @@ The first run downloads the Lean toolchain and both example sources (about 11 MB
 
 ## Start your own corpus
 
-1. Click "Use this template" on GitHub
-2. Delete the examples: `adapters/canada-justice-xml/`, `adapters/nist-oscal/`, `blocks/*.py`, `Gen/*`, `Rules/*`, `results/*`, `verifications/*`
-3. Follow [`METHOD.md`](METHOD.md). Each step has a copy-paste prompt in [`prompts/`](prompts/) that works in any coding agent (Claude, Codex, or another). You do not need to know Lean
+Give a coding agent (Claude, Codex, or another) the prompt in [`prompts/start.md`](prompts/start.md) and your corpus: links to the raw source, or the files. Nothing else: the agent works out what the corpus is from the source. It creates your repository from this template and runs the method. It stops at three gates for your decisions. You do not need to know Lean.
+
+By hand:
+
+1. Create a repository from this template: "Use this template" on GitHub, or `gh repo create <name> --template pascalandy/lean-corpus-template --private --clone`
+2. Run `just remove-examples`, then `just check`
+3. Replace this README with your project's own. Keep `LICENSE` and `NOTICE`: they carry the MIT notices and the credits
+4. Follow [`METHOD.md`](METHOD.md), one prompt from [`prompts/`](prompts/) per step
 
 ## The two examples
 
@@ -62,7 +67,7 @@ Corpus/Basic.lean        structural types and reference checks        (shared)
 Corpus/Rules.lean        rule types and decidable checks              (shared)
 schema/                  corpus.schema.json                           (shared)
 tools/                   validate, emit_lean, check_rules, check_golden, seeded_faults (shared)
-prompts/                 one copy-paste prompt per method step        (shared)
+prompts/                 start.md, then one prompt per method step    (shared)
 docs/                    rule shape, judge procedure, error patterns  (shared)
 tests/fixture/           the corpus the seeded faults run on; keep it (shared)
 adapters/<name>/         fetch.py, parse.py, MODEL.md, golden.json    (per corpus: A)
