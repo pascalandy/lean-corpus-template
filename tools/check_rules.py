@@ -227,7 +227,8 @@ def main():
     check_only = "--check-only" in args
     paths = [a for a in args if a != "--check-only"]
     if not paths:
-        sys.exit("usage: check_rules.py [--check-only] rules/<block>.py...")
+        print("0 rules blocks: nothing to check")
+        return
     bad = 0
     for p in paths:
         block, rules = load_block(p)

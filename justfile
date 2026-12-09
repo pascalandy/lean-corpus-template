@@ -2,7 +2,9 @@
 # -> check-rules (Rules/) -> build (Lean kernel) -> golden -> lint.
 # Python runs with uv; Lean is pinned in lean-toolchain.
 
-set shell := ["bash", "-euo", "pipefail", "-c"]
+# nullglob: a glob with no match expands to nothing, so every recipe
+# also runs on a project with no adapter, corpus or rules block yet.
+set shell := ["bash", "-O", "nullglob", "-euo", "pipefail", "-c"]
 
 # List the recipes
 default:
@@ -30,7 +32,9 @@ check-rules:
     uv run tools/check_rules.py rules/*.py
 
 # Kernel-check the core, every generated document and every rules block
+# (git drops an empty Gen/ or Rules/, and lake fails on a missing one)
 build:
+    mkdir -p Gen Rules
     lake build
 
 # Compare each adapter's output with its hand-written golden.json

@@ -114,7 +114,8 @@ def check(golden):
 
 def main():
     if len(sys.argv) < 2:
-        sys.exit("usage: check_golden.py <golden.json>...")
+        print("0 golden files: nothing to check")
+        return
     bad = 0
     for path in sys.argv[1:]:
         with open(path, encoding="utf-8") as f:
