@@ -131,18 +131,20 @@ def check(block, rules, corpus=None):
             failures.append(f"{rid}: unknown kind {r['kind']!r}")
         if not provision_ok(r["provision"], r["section"], block["openers"]):
             failures.append(f"{rid}: provision {r['provision']!r} does not match section {r['section']!r}")
-        if not r["quote"]:
+        if not r.get("quote"):
             failures.append(f"{rid}: empty quote")
         text = texts.get(r["section"])
         if text is None:
             failures.append(f"{rid}: section {r['section']!r} not in {block['document']}")
             text = ""
-        elif r["quote"] not in text:
+        elif r.get("quote", "") not in text:
             failures.append(f"{rid}: quote is not a verbatim substring of section {r['section']}")
         for o in r.get("overrides", []):
             if o["kind"] not in OKINDS:
                 failures.append(f"{rid}: unknown override kind {o['kind']!r}")
-            if o["words"] not in text:
+            if not o.get("words"):
+                failures.append(f"{rid}: empty override words for {o['target']!r}")
+            elif o["words"] not in text:
                 failures.append(f"{rid}: override words for {o['target']!r} are not a verbatim "
                                 f"substring of section {r['section']}")
             o["targetEncoded"] = o["target"] in provisions
