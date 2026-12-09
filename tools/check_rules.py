@@ -33,6 +33,7 @@ and any extra theorems the block lists.
 
 import importlib.util
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -52,15 +53,21 @@ def load_block(path):
     return mod.BLOCK, mod.RULES
 
 
+FRAC = re.compile(r"(-?)([0-9]+)(?:\.([0-9]+))?(?:/([0-9]+))?")
+
+
 def parse_frac(s):
-    """'27/100', '7.5/100' or '12' -> (num, den) as integers."""
-    a, _, b = str(s).partition("/")
-    b = int(b) if b else 1
-    if "." in a:
-        ip, fp = a.split(".")
-        scale = 10 ** len(fp)
-        return int(ip) * scale + int(fp), b * scale
-    return int(a), b
+    """'27/100', '-7.5/100' or '12' -> (num, den) as integers, den > 0.
+    Raises ValueError on anything else, such as '1/', '5/-2' or '0/0'."""
+    m = FRAC.fullmatch(str(s))
+    if m is None:
+        raise ValueError(f"bad number {s!r}")
+    sign, ip, fp, den = m.groups()
+    fp = fp or ""
+    num, den = int(ip + fp), int(den or "1") * 10 ** len(fp)
+    if den == 0:
+        raise ValueError(f"zero denominator in {s!r}")
+    return (-num if sign else num), den
 
 
 def check_expr(e, rid, variables, failures):
@@ -149,10 +156,8 @@ def check(block, rules, corpus=None):
                 failures.append(f"{rid}: amounts entry {a!r} is not [name, value]")
                 continue
             try:
-                _, den = parse_frac(a[1])
-                if den <= 0:
-                    raise ValueError
-            except (ValueError, TypeError):
+                parse_frac(a[1])
+            except ValueError:
                 failures.append(f"{rid}: bad amount {a!r}")
     return corpus, failures
 

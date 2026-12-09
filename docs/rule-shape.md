@@ -70,6 +70,7 @@ Deeming edges target a subject matter, not a provision, so they are never encode
 
 - **formula**: a typed expression for provisions that compute, as nested one-key dicts: `{"lit": "1428"}`, `{"var": "income"}`, `{"rate": ["27/100", expr]}`, and `add`, `sub`, `mul`, `lesser`, `greater`, `excess` with two sub-expressions. `excess a b` is "the amount, if any, by which a exceeds b", floored at zero. Variables must be declared in `BLOCK["variables"]`
 - **amounts**: the rule's quantity constants as `[name, "num/den"]` pairs (dollar amounts, rates, counts of days). Dates and deadlines are not quantities and live in conditions
+- A number, in a `lit`, a `rate` or an amount, is an integer or a decimal, optionally negative, optionally over a positive integer denominator: `12`, `-0.5`, `7.5/100`. The checker rejects anything else, such as `1/`, `5/-2` or `0/0`
 - Where the source says "the amount, if any", the formula must floor at zero (`excess`), never a bare subtraction
 
 ## Marked gaps
