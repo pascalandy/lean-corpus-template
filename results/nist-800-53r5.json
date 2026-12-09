@@ -1,0 +1,44 @@
+{
+ "corpus": "nist-800-53r5",
+ "name": "Nist80053r5",
+ "source": {
+  "name": "NIST OSCAL content, SP 800-53 rev5 catalog (JSON)",
+  "url": "https://github.com/usnistgov/oscal-content",
+  "version": "usnistgov/oscal-content commit f0de6d8d8c059d374f15e0ae07508d82e370fc1d; catalog version 5.2.0",
+  "licence": "Work of the US federal government, not subject to copyright in the United States (17 U.S.C. 105)."
+ },
+ "indexSize": 203,
+ "documents": [
+  {
+   "id": "SP800-53r5",
+   "module": "Gen.Nist80053r5.Doc_SP800_53r5",
+   "sections": 1196,
+   "placeholders": 182,
+   "subdivisions": 1122,
+   "definitions": 1600,
+   "references": {
+    "internal": 4427,
+    "external": 838,
+    "definition": 1285
+   },
+   "faults": {
+    "internal": [
+     [
+      "ac:ac-2.10",
+      "ac-2_smt.k"
+     ],
+     [
+      "sa:sa-12",
+      "sr"
+     ]
+    ],
+    "external": [],
+    "definition": []
+   },
+   "excluded": {
+    "insert-outside-statement": 1741,
+    "link-rel:assessment-for": 3713
+   }
+  }
+ ]
+}
