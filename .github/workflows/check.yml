@@ -4,8 +4,8 @@
 # sources parse, validate against the schema and match their golden
 # files; every generated document's reference theorems and every
 # rules block's theorems kernel-check; no sorry or native_decide;
-# every seeded fault is caught; and a copy with the examples deleted
-# (README step 2) still passes `just check`.
+# every seeded fault is caught; and, while the examples exist, a copy
+# with them deleted (README step 2) still passes `just check`.
 
 name: check
 
@@ -31,11 +31,21 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: just check
       - name: Committed generated files match a fresh regeneration
-        run: git diff --exit-code -- Gen Rules results
+        # git status, not git diff: an uncommitted new file fails too.
+        run: |
+          changes=$(git status --porcelain -- Gen Rules results)
+          if [ -n "$changes" ]; then
+            printf 'Regenerated files differ from the commit:\n%s\n' "$changes"
+            exit 1
+          fi
       - name: A copy with the examples deleted (README step 2) passes just check
+        # Runs only while the examples exist: in a repo made from the
+        # template, README step 2 has deleted them, and the rm line
+        # would delete the user's own blocks and generated files.
         # The rm line is README step 2. Deleting the empty folders then
         # leaves the tree a commit and a fresh clone would; git init and
         # git add give lint-paths the tracked paths a user's repo has.
+        if: hashFiles('adapters/canada-justice-xml/parse.py', 'adapters/nist-oscal/parse.py') != ''
         run: |
           tmp=$(mktemp -d)
           git archive HEAD | tar -x -C "$tmp"

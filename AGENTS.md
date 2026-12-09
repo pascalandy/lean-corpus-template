@@ -5,7 +5,7 @@ How to change and run this repository. `README.md` says what it is; `METHOD.md` 
 ## Run
 
 - `just check` runs everything from the raw sources: fetch, parse, validate, generate, check rules, `lake build`, golden, lint, seeded faults. It must exit 0 before any commit
-- CI runs `just check`, then `git diff --exit-code -- Gen Rules results`: commit regenerated files with the change that caused them
+- CI runs `just check`, then fails if `git status --porcelain -- Gen Rules results` prints anything: commit regenerated files, new ones included, with the change that caused them
 - Python runs with `uv run <script>` (each script carries its own inline header). Lean comes from `lean-toolchain` through elan
 
 ## Rules
