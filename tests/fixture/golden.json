@@ -1,0 +1,13 @@
+{
+ "corpus": "fixture",
+ "author": "written with the fixture",
+ "method": "counted by hand from tests/fixture/corpus.json",
+ "documents": {
+  "F-1": {
+   "sectionCount": 3,
+   "definitions": ["record"],
+   "referenceCounts": {"internal": 1, "external": 0, "definition": 1},
+   "faults": {"internal": [], "external": [], "definition": []}
+  }
+ }
+}

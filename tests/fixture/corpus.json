@@ -1,0 +1,28 @@
+{
+ "schemaVersion": 1,
+ "id": "fixture",
+ "name": "Fixture",
+ "title": "Seeded-fault fixture",
+ "source": {
+  "name": "Hand-written for tools/seeded_faults.py; not a real corpus",
+  "url": "tests/fixture/corpus.json",
+  "version": "1",
+  "licence": "MIT"
+ },
+ "documents": [
+  {
+   "id": "F-1",
+   "title": "Fixture document",
+   "sections": [
+    {"ctx": "body", "label": "1", "text": "1 In this document, record means any information kept in writing.", "subdivisions": []},
+    {"ctx": "body", "label": "2", "text": "2 (1) A keeper shall retain every record. (2) Subsection (1) does not apply to a copy.", "subdivisions": ["ss:(1)", "ss:(2)"]},
+    {"ctx": "body", "label": "3", "text": "3 A keeper may destroy a record once section 2 no longer applies.", "subdivisions": []}
+   ],
+   "definitions": ["record"],
+   "references": [
+    {"kind": "internal", "site": "body:3", "target": "2"},
+    {"kind": "definition", "site": "body:2", "target": "record"}
+   ]
+  }
+ ]
+}

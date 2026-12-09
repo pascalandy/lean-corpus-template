@@ -103,8 +103,8 @@ def provision_ok(provision, label, openers):
     return provision == label or any(provision.startswith(label + c) for c in openers)
 
 
-def check(block, rules):
-    corpus = C.load(C.corpus_path(block["corpus"]))
+def check(block, rules, corpus=None):
+    corpus = corpus or C.load(C.corpus_path(block["corpus"]))
     doc = next((d for d in corpus["documents"] if d["id"] == block["document"]), None)
     if doc is None:
         return corpus, [f"document {block['document']} not in corpus {block['corpus']}"]

@@ -53,8 +53,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import corpus as C  # noqa: E402
 
 
-def check(golden):
-    corpus = C.load(C.corpus_path(golden["corpus"]))
+def check(golden, corpus=None):
+    corpus = corpus or C.load(C.corpus_path(golden["corpus"]))
     index = C.index_of(corpus)
     docs = {d["id"]: d for d in corpus["documents"]}
     problems, n = [], 0
