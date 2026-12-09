@@ -25,4 +25,5 @@ How to change and run this repository. `README.md` says what it is; `METHOD.md` 
 - `adapters/<name>/`: `fetch.py`, `parse.py`, `MODEL.md`, `golden.json`, `verification-report.md`, `VERIFICATION.md`
 - `blocks/<block-id>.py`: one rules block; `verifications/<block-id>/`: its readings
 - `src-data/`: raw sources and `corpus.json` files, gitignored
+- `sources/<corpus-id>/`: the files of a corpus published nowhere, committed; its `fetch.py` copies them into `src-data/`
 - `tests/fixture/`: a tiny corpus, golden file and rules block that `tools/seeded_faults.py` plants its faults in; shared, never deleted

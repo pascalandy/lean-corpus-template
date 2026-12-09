@@ -21,8 +21,10 @@ and explain why.
    test, not the specification.
 2. Write adapters/<adapter-name>/fetch.py. It downloads the raw source into
    src-data/<corpus-id>/ (gitignored), pinned to a fixed version (a commit,
-   a dated URL, a checksum). Python standard library, with the uv inline
-   script header the examples use. Download only what you need.
+   a dated URL, a checksum). For files under sources/<corpus-id>/, it
+   copies them instead and checks their checksums. Python standard
+   library, with the uv inline script header the examples use. Download
+   only what you need.
 3. Write adapters/<adapter-name>/parse.py. It reads src-data/<corpus-id>/
    and writes src-data/<corpus-id>/corpus.json. Apply MODEL.md rule by
    rule, and name the rule id in a comment where you apply it. Record

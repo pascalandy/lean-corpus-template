@@ -21,8 +21,9 @@ it.
    it holds, and which other documents it cites. If the licence forbids
    derivative works, METHOD.md, "When not to commit Gen/", applies. If the
    human gave files, find where the same text is published, so fetch.py
-   can download a fixed version; if it is published nowhere, write that
-   as an open question.
+   can download a fixed version. If it is published nowhere, such as an
+   internal policy, copy the files into sources/<corpus-id>/ and record
+   their SHA-256 checksums.
 3. Write CHARTER.md at the repository root with these sections:
    - The job: the purpose, or, if the human gave none, to formalise the
      corpus as METHOD.md describes. Two or three sentences, with the date.
@@ -30,7 +31,8 @@ it.
      and what the licence allows (derivative works, redistribution).
    - Scope: which documents are in, which are out, and why. Name every
      exclusion; an exclusion without a reason is not allowed.
-   - Names: the raw source (its URL and version), <adapter-name> (the
+   - Names: the raw source (its URL and version, or its files under
+     sources/<corpus-id>/ with their checksums), <adapter-name> (the
      folder under adapters/), <corpus-id> (the folder under src-data/ and
      the file under results/), and the corpus "name", a valid Lean module
      name such as CityBuildingBylaw. Later prompts read these names here.
@@ -40,13 +42,14 @@ it.
    - Completion predicate: a numbered list of facts a verifier can check
      without asking you, for example "every document in scope is in
      corpus.json", "just check exits 0 from a fresh clone", "golden.json
-     holds", "VERIFICATION.md records a judge verdict of DONE". Each item
-     must be checkable by running a command or reading a file.
+     holds". Each item must be checkable by running a command or
+     reading a file.
    - Roles: who writes the adapter, who writes the golden file, who
      verifies, who judges. The same agent may not hold two of these roles.
    - Gaps: empty for now; later steps add to it.
 4. Stop and show the charter to the human. Continue to step 01 only after
-   the human approves it and chooses a candidate block.
+   the human approves it and chooses a candidate block. Record the choice
+   in CHARTER.md.
 
 Rules: plain English, short sentences. If something is unknown, write it
 as an open question in the charter instead of guessing.
