@@ -1,0 +1,5 @@
+# Raw sources and corpus.json files: regenerate with `just fetch parse`
+src-data/
+# Lake build output
+.lake/
+__pycache__/
