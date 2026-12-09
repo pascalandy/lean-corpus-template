@@ -34,11 +34,13 @@ jobs:
         run: git diff --exit-code -- Gen Rules results
       - name: A copy with the examples deleted (README step 2) passes just check
         # The rm line is README step 2. Deleting the empty folders then
-        # leaves the tree a commit and a fresh clone would.
+        # leaves the tree a commit and a fresh clone would; git init and
+        # git add give lint-paths the tracked paths a user's repo has.
         run: |
           tmp=$(mktemp -d)
           git archive HEAD | tar -x -C "$tmp"
           cd "$tmp"
           rm -rf adapters/canada-justice-xml/ adapters/nist-oscal/ blocks/*.py Gen/* Rules/* results/* verifications/*
           find . -type d -empty -delete
+          git init -q && git add -A
           just check
