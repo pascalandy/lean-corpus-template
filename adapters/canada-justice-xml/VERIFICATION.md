@@ -19,7 +19,7 @@ After the fix and the ruling: 36 of 36 hold.
 
 ## Seeded faults
 
-`tools/seeded_faults.py` runs on this example: a broken internal reference and a wrong reference position in the generated data (kernel), a broken reference in `corpus.json` (golden), a one-word change in a rule quote (checker), and a rule section the document lacks (kernel). 5 of 5 caught.
+`tools/seeded_faults.py` runs on the shared fixture in `tests/fixture/`, not on this example. Its seeds and their count are listed in the script's docstring.
 
 ## Not done
 

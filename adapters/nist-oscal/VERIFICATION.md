@@ -20,4 +20,4 @@ The first emission proved each reference kind in one theorem; the definition-ref
 
 ## Not done
 
-The full step-04 structural verification was not run for this example. The golden file covers the recount; the seeded-fault check runs on the Canadian example only.
+The full step-04 structural verification was not run for this example. The golden file covers the recount; the seeded-fault check runs on the shared fixture in `tests/fixture/`, not on this example.

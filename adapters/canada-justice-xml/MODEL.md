@@ -12,7 +12,7 @@ Each rule is tested by the golden file (`golden.json`, checked by `tools/check_g
 ## Text
 
 - T1. A section's `text` is the words of the `Section` element without `MarginalNote` and `HistoricalNote` elements. Marginal notes are not part of the enacted text (Interpretation Act, s. 14). Historical notes are amendment citations.
-- T2. Inline elements (`DefinedTermEn`, `DefinitionRef`, `XRefExternal`, `XRefInternal`, `Language`, `Emphasis`, `InlineFont`, `Sup`, `Sub`, `FootnoteRef`, `Repealed`) join their neighbours with no added space. Every other element is a block, separated by one space. Whitespace is then collapsed to single spaces. Labels stay in the text (`8 (1) Personal information ...`).
+- T2. Inline elements (`DefinedTermEn`, `DefinedTermFr`, `DefinedTerm`, `DefinitionRef`, `XRefExternal`, `XRefInternal`, `Language`, `Emphasis`, `InlineFont`, `Sup`, `Sub`, `FootnoteRef`, `Repealed`, `AbbreviatedTermEn`) join their neighbours with no added space. Every other element is a block, separated by one space. Whitespace is then collapsed to single spaces. Labels stay in the text (`8 (1) Personal information ...`).
 
 ## Structure
 
