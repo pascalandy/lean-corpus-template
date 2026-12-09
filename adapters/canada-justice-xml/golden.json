@@ -1,0 +1,293 @@
+{
+ "corpus": "canada-privacy-act",
+ "author": "independent golden author, GPT-6.2-Sol via Codex (not the adapter author)",
+ "method": "Derived from P-21.xml and files.json using a standalone Python standard-library XML traversal and manual checks against the raw section markup. Catalog membership uses all 5,874 listed English Act and regulation XML filenames after E2 normalization. Ambiguities and readings. B2 names SUB_KINDS without listing it. For the observed labelled descendants I used ss for Subsection, p for Paragraph, and sp for Subparagraph. Definition produces def with its English term. Unlabelled continuations produce no subdivision and their labelled descendants retain document order. B4 gives two reasons without a priority rule. I used the nearest set-aside ancestor, so four references inside AmendedText carry its quoted-text reason. B4 also leaves term granularity implicit. I counted each excluded Section, reference, and English term element once, including repeated terms, and recorded reasons with positive counts. D1's first-occurrence rule applies to the admitted definitions list. R5 describes cross-Act internal links as faults. Both internal links here display 2 inside mentions of other Acts. I kept their raw designation and applied the specified membership check, which finds section 2 locally. The Government Institutions schedule contains bilingual lists. The other two schedules contain set-aside sections. No schedule has an eligible Section element.",
+ "documents": {
+  "P-21": {
+   "sectionCount": 91,
+   "placeholderCount": 0,
+   "definitions": [
+    "administrative purpose",
+    "alternative format",
+    "Court",
+    "designated Minister",
+    "government institution",
+    "head",
+    "personal information",
+    "personal information bank",
+    "Privacy Commissioner",
+    "sensory disability",
+    "Indian band",
+    "aboriginal government",
+    "council of the Westbank First Nation",
+    "investigation",
+    "Council"
+   ],
+   "referenceCounts": {
+    "internal": 2,
+    "external": 71,
+    "definition": 26
+   },
+   "faults": {
+    "internal": [],
+    "external": [
+     [
+      "body:70.1",
+      "gazette"
+     ]
+    ],
+    "definition": [
+     [
+      "body:3",
+      "ministerial adviser"
+     ],
+     [
+      "body:3",
+      "ministerial staff"
+     ],
+     [
+      "body:8",
+      "council of a participating First Nation"
+     ],
+     [
+      "body:8",
+      "participating First Nation"
+     ],
+     [
+      "body:8",
+      "First Nation Government"
+     ],
+     [
+      "body:8",
+      "Anishinabek Nation Government"
+     ],
+     [
+      "body:8",
+      "Agreement"
+     ],
+     [
+      "body:8",
+      "Whitecap Dakota Government"
+     ],
+     [
+      "body:8",
+      "shíshálh Nation"
+     ],
+     [
+      "body:8",
+      "Cree Nation Government"
+     ],
+     [
+      "body:8",
+      "Cree First Nation"
+     ],
+     [
+      "body:8",
+      "Whitecap Dakota Government"
+     ],
+     [
+      "body:8",
+      "participating First Nation"
+     ],
+     [
+      "body:8",
+      "First Nation Government"
+     ],
+     [
+      "body:8",
+      "Anishinabek Nation Government"
+     ],
+     [
+      "body:8",
+      "Agreement"
+     ],
+     [
+      "body:19",
+      "Whitecap Dakota Government"
+     ],
+     [
+      "body:19",
+      "First Nation Government"
+     ],
+     [
+      "body:19",
+      "Anishinabek Nation Government"
+     ],
+     [
+      "body:19",
+      "Agreement"
+     ]
+    ]
+   },
+   "excludedCounts": {
+    "related-or-not-in-force": 71,
+    "quoted-text:AmendedText": 4
+   },
+   "sections": [
+    {
+     "ctx": "body",
+     "label": "2",
+     "subdivisions": [],
+     "placeholder": false,
+     "textStartsWith": "2 The purpose of this Act is to extend the present laws"
+    },
+    {
+     "ctx": "body",
+     "label": "3",
+     "subdivisions": [
+      "def:administrative purpose",
+      "def:alternative format",
+      "def:Court",
+      "def:designated Minister",
+      "def:government institution",
+      "p:(a)",
+      "p:(b)",
+      "def:head",
+      "p:(a)",
+      "p:(b)",
+      "def:personal information",
+      "p:(a)",
+      "p:(b)",
+      "p:(c)",
+      "p:(d)",
+      "p:(e)",
+      "p:(f)",
+      "p:(g)",
+      "p:(h)",
+      "p:(i)",
+      "contdef:",
+      "p:(j)",
+      "sp:(i)",
+      "sp:(ii)",
+      "sp:(iii)",
+      "sp:(iv)",
+      "sp:(v)",
+      "p:(j.1)",
+      "p:(k)",
+      "p:(l)",
+      "p:(m)",
+      "def:personal information bank",
+      "def:Privacy Commissioner",
+      "def:sensory disability"
+     ],
+     "placeholder": false,
+     "textStartsWith": "3 In this Act, administrative purpose, in relation to the"
+    },
+    {
+     "ctx": "body",
+     "label": "3.01",
+     "subdivisions": [
+      "ss:(1)",
+      "ss:(2)"
+     ],
+     "placeholder": false,
+     "textStartsWith": "3.01 (1) For greater certainty, any provision of this Act"
+    },
+    {
+     "ctx": "body",
+     "label": "3.02",
+     "subdivisions": [],
+     "placeholder": false,
+     "textStartsWith": "3.02 Paragraph (j.1) of the definition personal information"
+    },
+    {
+     "ctx": "body",
+     "label": "8",
+     "subdivisions": [
+      "ss:(1)",
+      "ss:(2)",
+      "p:(a)",
+      "p:(b)",
+      "p:(c)",
+      "p:(d)",
+      "p:(e)",
+      "p:(f)",
+      "sp:(i)",
+      "sp:(ii)",
+      "sp:(iii)",
+      "sp:(iv)",
+      "sp:(v)",
+      "sp:(vi)",
+      "sp:(vii)",
+      "sp:(vii.1)",
+      "p:(g)",
+      "p:(h)",
+      "p:(i)",
+      "p:(j)",
+      "sp:(i)",
+      "sp:(ii)",
+      "p:(k)",
+      "p:(l)",
+      "p:(m)",
+      "sp:(i)",
+      "sp:(ii)",
+      "ss:(3)",
+      "ss:(4)",
+      "ss:(5)",
+      "ss:(6)",
+      "p:(a)",
+      "p:(b)",
+      "p:(c)",
+      "p:(d)",
+      "ss:(7)",
+      "p:(a)",
+      "p:(b)",
+      "p:(c)",
+      "p:(d)",
+      "p:(e)",
+      "p:(e.1)",
+      "p:(f)",
+      "p:(f.1)",
+      "p:(g)",
+      "p:(h)",
+      "p:(h.1)",
+      "p:(i)",
+      "p:(j)",
+      "ss:(8)"
+     ],
+     "placeholder": false,
+     "textStartsWith": "8 (1) Personal information under the control of a government"
+    },
+    {
+     "ctx": "body",
+     "label": "70",
+     "subdivisions": [
+      "ss:(1)",
+      "p:(a)",
+      "p:(b)",
+      "p:(c)",
+      "p:(d)",
+      "p:(e)",
+      "p:(f)",
+      "ss:(2)",
+      "ss:(3)",
+      "p:(a)",
+      "p:(b)",
+      "sp:(i)",
+      "sp:(ii)"
+     ],
+     "placeholder": false,
+     "textStartsWith": "70 (1) This Act does not apply to confidences of the Queen"
+    },
+    {
+     "ctx": "body",
+     "label": "70.1",
+     "subdivisions": [
+      "ss:(1)",
+      "ss:(2)",
+      "p:(a)",
+      "p:(b)",
+      "p:(c)",
+      "ss:(3)",
+      "ss:(4)"
+     ],
+     "placeholder": false,
+     "textStartsWith": "70.1 (1) If a certificate under section 38.13 or 38.41"
+    }
+   ]
+  }
+ },
+ "rulings": [
+  "2026-12-09, lead agent: MODEL.md B2 named no element list when this file was written, and the author excluded ContinuedDefinition. B2 now enumerates the elements and counts ContinuedDefinition as contdef. The body:3 subdivision expectation gains one 'contdef:' entry between p:(i) and p:(j), where the raw XML has a ContinuedDefinition with no Label. No other expectation changed."
+ ]
+}
