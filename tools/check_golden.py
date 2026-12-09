@@ -42,6 +42,8 @@ compared exactly.
 }
 
 Fault lists compare as multisets (order ignored, repeats counted).
+excludedCounts compares every reason the golden file or corpus.json
+names; a reason the golden file omits expects 0.
 """
 
 import json
@@ -68,6 +70,7 @@ def check(golden, corpus=None):
     for did, exp in golden["documents"].items():
         doc = docs.get(did)
         if doc is None:
+            n += 1
             problems.append(f"{did}: document missing from corpus.json")
             continue
         if "sectionCount" in exp:
@@ -91,14 +94,16 @@ def check(golden, corpus=None):
                 cmp(f"{did} faults.{k} missing", [], sorted((want - got).elements()))
                 cmp(f"{did} faults.{k} extra", [], sorted((got - want).elements()))
         if "excludedCounts" in exp:
+            want = exp["excludedCounts"]
             got = Counter(x["reason"] for x in doc.get("excluded", []))
-            for k, v in exp["excludedCounts"].items():
-                cmp(f"{did} excludedCounts.{k}", v, got.get(k, 0))
+            for k in sorted(want.keys() | got.keys()):
+                cmp(f"{did} excludedCounts.{k}", want.get(k, 0), got.get(k, 0))
         by_id = {(s["ctx"], s["label"]): s for s in doc["sections"]}
         for s in exp.get("sections", []):
             key = (s["ctx"], s["label"])
             got = by_id.get(key)
             if got is None:
+                n += 1
                 problems.append(f"{did} section {key}: missing")
                 continue
             if "subdivisions" in s:
