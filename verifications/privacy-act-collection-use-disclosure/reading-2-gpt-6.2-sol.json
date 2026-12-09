@@ -1,0 +1,183 @@
+{
+  "run": {
+    "role": "re-judge, cross-family",
+    "model": "GPT-6.2 Sol",
+    "date": "2026-12-09"
+  },
+  "findings": [
+    {
+      "rule": "PA-3-GI",
+      "field": "statement",
+      "reading1": "missing",
+      "ruling": "fixed",
+      "reason": "The statement keeps the two statutory limbs and identifies both the unencoded schedule list and the unencoded meanings imported from section 83.",
+      "quote": "listed in the schedule, and (b) any parent Crown corporation, and any wholly-owned subsidiary of such a corporation, within the meaning of section 83 of the Financial Administration Act"
+    },
+    {
+      "rule": "PA-3-GI",
+      "field": "conditions",
+      "reading1": "missing",
+      "ruling": "fixed",
+      "reason": "The new paragraph (a) entry expressly requires listing in the schedule for every entity in that limb. This resolves the schedule-list finding.",
+      "quote": "listed in the schedule"
+    },
+    {
+      "rule": "PA-5-1",
+      "field": "statement",
+      "reading1": "missing",
+      "ruling": "fixed",
+      "reason": "The statement now identifies the section 3 definition of administrative purpose as outside the block and keeps intended administrative use as the duty's trigger.",
+      "quote": "administrative purpose, in relation to the use of personal information about an individual, means the use of that information in a decision making process that directly affects that individual"
+    },
+    {
+      "rule": "PA-5-1",
+      "field": "overrides",
+      "reading1": "missing",
+      "ruling": "dismissal upheld",
+      "reason": "The authorization and disclosure carve-outs limit the direct-collection duty in subsection 5(1). Subsection 8(2) supplies the disclosure test and keeps its own effect. The conditions record both alternatives, as the current contract requires.",
+      "quote": "except where the individual authorizes otherwise or where personal information may be disclosed to the institution under subsection 8(2)"
+    },
+    {
+      "rule": "PA-5-3",
+      "field": "kind",
+      "reading1": "wrong",
+      "ruling": "fixed",
+      "reason": "The rule now uses applicationGate. The possible consequences of compliance determine whether the two named duties apply.",
+      "quote": "Subsections (1) and (2) do not apply where compliance therewith might"
+    },
+    {
+      "rule": "PA-5-3",
+      "field": "defLinks",
+      "reading1": "missing",
+      "ruling": "fixed",
+      "reason": "PA-3-GI now resolves the defined actor inherited from the duties in subsections (1) and (2). PA-3-PI identifies the information those same duties concern.",
+      "quote": "A government institution shall, wherever possible, collect personal information"
+    },
+    {
+      "rule": "PA-7",
+      "field": "statement",
+      "reading1": "contestable",
+      "ruling": "fixed",
+      "reason": "The statement now ties the original purpose to information obtained or compiled by the institution, and retains the consistent-use alternative.",
+      "quote": "for the purpose for which the information was obtained or compiled by the institution or for a use consistent with that purpose"
+    },
+    {
+      "rule": "PA-7",
+      "field": "overrides",
+      "reading1": "missing",
+      "ruling": "dismissal upheld",
+      "reason": "Paragraph (b) uses subsection 8(2) as a test for an allowed purpose under section 7. It limits the use prohibition and leaves the effect of the disclosure provision intact. The conditions carry that carve-out.",
+      "quote": "for a purpose for which the information may be disclosed to the institution under subsection 8(2)"
+    },
+    {
+      "rule": "PA-8-1",
+      "field": "statement",
+      "reading1": "missing",
+      "ruling": "fixed",
+      "reason": "The statement keeps the section-wide qualifier and explicitly identifies subsections 8(3) through 8(8) as outside the block. PA-8-2 identifies its own partial coverage.",
+      "quote": "except in accordance with this section"
+    },
+    {
+      "rule": "PA-8-1",
+      "field": "overrides",
+      "reading1": "wrong",
+      "ruling": "not fixed",
+      "reason": "The added edge gives the section reference broader nominal coverage, but neither target is overridden by subsection 8(1). The phrase limits the disclosure prohibition in subsection 8(1) itself. Under the clarified contract it belongs in conditions, with the unencoded scope marked in the statement.",
+      "quote": "except in accordance with this section"
+    },
+    {
+      "rule": "PA-8-2",
+      "field": "statement",
+      "reading1": "contestable",
+      "ruling": "fixed",
+      "reason": "The statement now identifies the controlling institution as the institution that obtained or compiled the information and preserves the consistent-use alternative.",
+      "quote": "for the purpose for which the information was obtained or compiled by the institution or for a use consistent with that purpose"
+    }
+  ],
+  "changedFields": [
+    {
+      "rule": "PA-3-GI",
+      "field": "statement",
+      "verdict": "ok",
+      "reason": "The statement keeps the two statutory limbs and identifies both the unencoded schedule list and the unencoded meanings imported from section 83.",
+      "quote": null
+    },
+    {
+      "rule": "PA-3-GI",
+      "field": "conditions",
+      "verdict": "missing",
+      "reason": "The field now identifies schedule listing for paragraph (a) and preserves the section 83 reference for paragraph (b). It omits the limits that a department or ministry of state be of the Government of Canada and that a wholly-owned subsidiary be of a parent Crown corporation. The statement preserves both qualifiers.",
+      "quote": "(a) any department or ministry of state of the Government of Canada, or any body or office, listed in the schedule, and (b) any parent Crown corporation, and any wholly-owned subsidiary of such a corporation, within the meaning of section 83 of the Financial Administration Act"
+    },
+    {
+      "rule": "PA-5-1",
+      "field": "statement",
+      "verdict": "ok",
+      "reason": "The statement now identifies the section 3 definition of administrative purpose as outside the block and keeps intended administrative use as the duty's trigger.",
+      "quote": null
+    },
+    {
+      "rule": "PA-5-1",
+      "field": "conditions",
+      "verdict": "ok",
+      "reason": "Moving the definition-gap note to the statement leaves all operative qualifications in conditions: practicability, intended administrative purpose, the individual's authorization, and disclosure to the collecting institution under subsection 8(2).",
+      "quote": null
+    },
+    {
+      "rule": "PA-5-3",
+      "field": "kind",
+      "verdict": "ok",
+      "reason": "The rule now uses applicationGate. The possible consequences of compliance determine whether the two named duties apply.",
+      "quote": null
+    },
+    {
+      "rule": "PA-5-3",
+      "field": "defLinks",
+      "verdict": "ok",
+      "reason": "The government-institution actor and the information covered by the two duties come from subsections (1) and (2). Both links resolve to the definitions relevant to those referents.",
+      "quote": null
+    },
+    {
+      "rule": "PA-7",
+      "field": "statement",
+      "verdict": "ok",
+      "reason": "The statement now ties the original purpose to information obtained or compiled by the institution, and retains the consistent-use alternative.",
+      "quote": null
+    },
+    {
+      "rule": "PA-8-1",
+      "field": "statement",
+      "verdict": "ok",
+      "reason": "The statement keeps the section-wide qualifier and explicitly identifies subsections 8(3) through 8(8) as outside the block. PA-8-2 identifies its own partial coverage.",
+      "quote": null
+    },
+    {
+      "rule": "PA-8-1",
+      "field": "overrides",
+      "verdict": "wrong",
+      "reason": "The shared words are verbatim, but their effect is to qualify subsection 8(1)'s own prohibition. Neither subsection 8(2) nor the range 8(3) through 8(8) is overridden. The range also groups distinct permissions, duties and definitions into a single exception target.",
+      "quote": "be disclosed by the institution except in accordance with this section."
+    },
+    {
+      "rule": "PA-8-2",
+      "field": "statement",
+      "verdict": "ok",
+      "reason": "The statement now identifies the controlling institution as the institution that obtained or compiled the information and preserves the consistent-use alternative.",
+      "quote": null
+    }
+  ],
+  "newDefects": [
+    {
+      "rule": "PA-8-1",
+      "field": "overrides",
+      "verdict": "wrong",
+      "reason": "The fix added an exception edge to the whole range 8(3) through 8(8). Subsection 8(1)'s qualifier does not disapply any provision in that range. The range includes independent duties, for example the recordkeeping duty under subsection 8(4), so the added edge mischaracterizes their effect.",
+      "quote": "The head of a government institution shall retain a copy of every request received by the government institution under paragraph (2)(e)"
+    }
+  ],
+  "notChecked": [
+    "Reading 1 supplies verdicts and field descriptions rather than the prior rule data. Change detection is limited to the differences evidenced by those descriptions and the dispositions. The packet does not establish when the remaining paragraph (b) conditions omission in PA-3-GI first appeared.",
+    "The scope of omitted text was checked where it bears on the corrected fields. Standalone encodings of omitted provisions, the Schedule, external references, the underlying corpus, and checker and kernel behavior are outside the packet review.",
+    "Reading 1 identifies its model as GPT-6.2 Sol, the same model reported for this run. The assigned role label is retained, but this does not establish model-family independence."
+  ]
+}

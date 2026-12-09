@@ -1,0 +1,121 @@
+{
+ "corpus": "canada-privacy-act",
+ "name": "CanadaPrivacyAct",
+ "source": {
+  "name": "Justice Canada, laws-lois-xml",
+  "url": "https://github.com/justicecanada/laws-lois-xml",
+  "version": "commit 855cdfc65207a6906c414e09a77d7f93267c5356",
+  "licence": "Open Government Licence - Canada; Reproduction of Federal Law Order. Not an official version."
+ },
+ "indexSize": 5874,
+ "documents": [
+  {
+   "id": "P-21",
+   "module": "Gen.CanadaPrivacyAct.Doc_P_21",
+   "sections": 91,
+   "placeholders": 0,
+   "subdivisions": 381,
+   "definitions": 15,
+   "references": {
+    "internal": 2,
+    "external": 71,
+    "definition": 26
+   },
+   "faults": {
+    "internal": [],
+    "external": [
+     [
+      "body:70.1",
+      "gazette"
+     ]
+    ],
+    "definition": [
+     [
+      "body:3",
+      "ministerial adviser"
+     ],
+     [
+      "body:3",
+      "ministerial staff"
+     ],
+     [
+      "body:8",
+      "council of a participating First Nation"
+     ],
+     [
+      "body:8",
+      "participating First Nation"
+     ],
+     [
+      "body:8",
+      "First Nation Government"
+     ],
+     [
+      "body:8",
+      "Anishinabek Nation Government"
+     ],
+     [
+      "body:8",
+      "Agreement"
+     ],
+     [
+      "body:8",
+      "Whitecap Dakota Government"
+     ],
+     [
+      "body:8",
+      "shíshálh Nation"
+     ],
+     [
+      "body:8",
+      "Cree Nation Government"
+     ],
+     [
+      "body:8",
+      "Cree First Nation"
+     ],
+     [
+      "body:8",
+      "Whitecap Dakota Government"
+     ],
+     [
+      "body:8",
+      "participating First Nation"
+     ],
+     [
+      "body:8",
+      "First Nation Government"
+     ],
+     [
+      "body:8",
+      "Anishinabek Nation Government"
+     ],
+     [
+      "body:8",
+      "Agreement"
+     ],
+     [
+      "body:19",
+      "Whitecap Dakota Government"
+     ],
+     [
+      "body:19",
+      "First Nation Government"
+     ],
+     [
+      "body:19",
+      "Anishinabek Nation Government"
+     ],
+     [
+      "body:19",
+      "Agreement"
+     ]
+    ]
+   },
+   "excluded": {
+    "quoted-text:AmendedText": 4,
+    "related-or-not-in-force": 71
+   }
+  }
+ ]
+}

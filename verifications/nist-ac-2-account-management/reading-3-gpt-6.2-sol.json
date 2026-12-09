@@ -1,0 +1,573 @@
+{
+  "run": {
+    "role": "re-judge, cross-family",
+    "model": "GPT-6.2 Sol",
+    "date": "2026-12-09"
+  },
+  "findings": [
+    {
+      "rule": "BLOCK",
+      "field": "id",
+      "previous": "dismissal rejected",
+      "ruling": "fixed",
+      "reason": "All 14 unique IDs use the NIST document prefix followed by the complete flattened provision designation. The 12 base items keep smt and their item letters.",
+      "quote": "a. Define and document the types of accounts allowed and specifically prohibited for use within the system;"
+    },
+    {
+      "rule": "NIST-ac-2-smt-d",
+      "field": "id",
+      "previous": "wrong",
+      "ruling": "fixed",
+      "reason": "The ID uses the NIST document prefix and the full hyphen-flattened form of ac-2_smt.d. It is unique in the block and one rule cites this designation.",
+      "quote": "d. Specify: 1. Authorized users of the system; 2. Group and role membership; and 3. Access authorizations (i.e., privileges) and {{ insert: param, ac-02_odp.02 }} for each account;"
+    },
+    {
+      "rule": "NIST-ac-2-smt-d",
+      "field": "conditions",
+      "previous": "missing",
+      "ruling": "fixed",
+      "reason": "Expressly assigns both access authorizations and the ac-02_odp.02 value to each account, matching the extent of item 3.",
+      "quote": "Access authorizations (i.e., privileges) and {{ insert: param, ac-02_odp.02 }} for each account;"
+    },
+    {
+      "rule": "NIST-ac-2-smt-f",
+      "field": "conditions",
+      "previous": "missing",
+      "ruling": "fixed",
+      "reason": "Expressly applies conformity with ac-02_odp.04 to each of the five account actions. It leaves the parameter's content unspecified.",
+      "quote": "in accordance with {{ insert: param, ac-02_odp.04 }}"
+    },
+    {
+      "rule": "NIST-ac-2-smt-h",
+      "field": "id",
+      "previous": "wrong",
+      "ruling": "fixed",
+      "reason": "The ID uses the NIST document prefix and the full hyphen-flattened form of ac-2_smt.h. It is unique in the block and one rule cites this designation.",
+      "quote": "h. Notify account managers and {{ insert: param, ac-02_odp.05 }} within: 1. {{ insert: param, ac-02_odp.06 }} when accounts are no longer required; 2. {{ insert: param, ac-02_odp.07 }} when users are terminated or transferred; and 3. {{ insert: param, ac-02_odp.08 }} when system usage or need-to-know changes for an individual;"
+    },
+    {
+      "rule": "NIST-ac-2-smt-h",
+      "field": "conditions",
+      "previous": "missing",
+      "ruling": "fixed",
+      "reason": "Pairs the no-longer-required, termination-or-transfer, and individual usage-or-need-to-know triggers with ac-02_odp.06, ac-02_odp.07, and ac-02_odp.08, respectively.",
+      "quote": "1. {{ insert: param, ac-02_odp.06 }} when accounts are no longer required; 2. {{ insert: param, ac-02_odp.07 }} when users are terminated or transferred; and 3. {{ insert: param, ac-02_odp.08 }} when system usage or need-to-know changes for an individual;"
+    },
+    {
+      "rule": "NIST-ac-2-smt-i",
+      "field": "id",
+      "previous": "wrong",
+      "ruling": "fixed",
+      "reason": "The ID uses the NIST document prefix and the full hyphen-flattened form of ac-2_smt.i. It is unique in the block and one rule cites this designation.",
+      "quote": "i. Authorize access to the system based on: 1. A valid access authorization; 2. Intended system usage; and 3. {{ insert: param, ac-02_odp.09 }};"
+    },
+    {
+      "rule": "NIST-ac-2-smt-i",
+      "field": "conditions",
+      "previous": "missing",
+      "ruling": "fixed",
+      "reason": "Records valid access authorization, intended system usage, and the ac-02_odp.09 value as the three bases to use together for granting access.",
+      "quote": "1. A valid access authorization; 2. Intended system usage; and 3. {{ insert: param, ac-02_odp.09 }};"
+    },
+    {
+      "rule": "NIST-ac-2-3",
+      "field": "conditions",
+      "previous": "missing",
+      "ruling": "fixed",
+      "reason": "Adds the ac-02.03_odp.01 deadline for disabling and preserves expiration, loss of association, policy violation, and parameter-defined inactivity as four alternatives.",
+      "quote": "Disable accounts within {{ insert: param, ac-02.03_odp.01 }}"
+    }
+  ],
+  "fields": [
+    {
+      "rule": "NIST-ac-2-smt-a",
+      "field": "id",
+      "verdict": "ok",
+      "reason": "The ID uses the NIST document prefix and the full hyphen-flattened form of ac-2_smt.a. It is unique in the block and one rule cites this designation.",
+      "quote": "a. Define and document the types of accounts allowed and specifically prohibited for use within the system;"
+    },
+    {
+      "rule": "NIST-ac-2-smt-b",
+      "field": "id",
+      "verdict": "ok",
+      "reason": "The ID uses the NIST document prefix and the full hyphen-flattened form of ac-2_smt.b. It is unique in the block and one rule cites this designation.",
+      "quote": "b. Assign account managers;"
+    },
+    {
+      "rule": "NIST-ac-2-smt-c",
+      "field": "id",
+      "verdict": "ok",
+      "reason": "The ID uses the NIST document prefix and the full hyphen-flattened form of ac-2_smt.c. It is unique in the block and one rule cites this designation.",
+      "quote": "c. Require {{ insert: param, ac-02_odp.01 }} for group and role membership;"
+    },
+    {
+      "rule": "NIST-ac-2-smt-d",
+      "field": "id",
+      "verdict": "ok",
+      "reason": "The ID uses the NIST document prefix and the full hyphen-flattened form of ac-2_smt.d. It is unique in the block and one rule cites this designation.",
+      "quote": "d. Specify: 1. Authorized users of the system; 2. Group and role membership; and 3. Access authorizations (i.e., privileges) and {{ insert: param, ac-02_odp.02 }} for each account;"
+    },
+    {
+      "rule": "NIST-ac-2-smt-d",
+      "field": "provision",
+      "verdict": "ok",
+      "reason": "The designation identifies item d under ac-2 with the underscore opener.",
+      "quote": "d. Specify: 1. Authorized users of the system; 2. Group and role membership; and 3. Access authorizations (i.e., privileges) and {{ insert: param, ac-02_odp.02 }} for each account;"
+    },
+    {
+      "rule": "NIST-ac-2-smt-d",
+      "field": "section",
+      "verdict": "ok",
+      "reason": "The cited section is the packet heading that contains the full operative passage.",
+      "quote": "## Section ac-2"
+    },
+    {
+      "rule": "NIST-ac-2-smt-d",
+      "field": "kind",
+      "verdict": "ok",
+      "reason": "Specify imposes an affirmative duty to identify the three listed items.",
+      "quote": "d. Specify: 1. Authorized users of the system; 2. Group and role membership; and 3. Access authorizations (i.e., privileges) and {{ insert: param, ac-02_odp.02 }} for each account;"
+    },
+    {
+      "rule": "NIST-ac-2-smt-d",
+      "field": "actor",
+      "verdict": "ok",
+      "reason": "The system-operating organization is the implied bearer of the specification duty.",
+      "quote": "d. Specify: 1. Authorized users of the system; 2. Group and role membership; and 3. Access authorizations (i.e., privileges) and {{ insert: param, ac-02_odp.02 }} for each account;"
+    },
+    {
+      "rule": "NIST-ac-2-smt-d",
+      "field": "statement",
+      "verdict": "ok",
+      "reason": "Retains authorized users, group and role membership, privileges, and the per-account scope of privileges and the parameter. It identifies the value of ac-02_odp.02 as unencoded.",
+      "quote": "d. Specify: 1. Authorized users of the system; 2. Group and role membership; and 3. Access authorizations (i.e., privileges) and {{ insert: param, ac-02_odp.02 }} for each account;"
+    },
+    {
+      "rule": "NIST-ac-2-smt-d",
+      "field": "conditions",
+      "verdict": "ok",
+      "reason": "Expressly assigns both access authorizations and the ac-02_odp.02 value to each account, matching the extent of item 3.",
+      "quote": "Access authorizations (i.e., privileges) and {{ insert: param, ac-02_odp.02 }} for each account;"
+    },
+    {
+      "rule": "NIST-ac-2-smt-d",
+      "field": "overrides",
+      "verdict": "ok",
+      "reason": "The provision governs its own duty and states no override of another provision.",
+      "quote": "d. Specify: 1. Authorized users of the system; 2. Group and role membership; and 3. Access authorizations (i.e., privileges) and {{ insert: param, ac-02_odp.02 }} for each account;"
+    },
+    {
+      "rule": "NIST-ac-2-smt-d",
+      "field": "quote",
+      "verdict": "ok",
+      "reason": "The entire encoded quote is a contiguous verbatim passage in the cited packet section.",
+      "quote": "d. Specify: 1. Authorized users of the system; 2. Group and role membership; and 3. Access authorizations (i.e., privileges) and {{ insert: param, ac-02_odp.02 }} for each account;"
+    },
+    {
+      "rule": "NIST-ac-2-smt-d",
+      "field": "formula",
+      "verdict": "ok",
+      "reason": "The provision states a duty and does not prescribe a calculation.",
+      "quote": null
+    },
+    {
+      "rule": "NIST-ac-2-smt-d",
+      "field": "amounts",
+      "verdict": "ok",
+      "reason": "The provision supplies no fixed quantity constant. Parameter values are unspecified.",
+      "quote": null
+    },
+    {
+      "rule": "NIST-ac-2-smt-d",
+      "field": "defLinks",
+      "verdict": "ok",
+      "reason": "The privileges parenthetical is a local gloss on access authorizations. The text refers to no separate definition rule.",
+      "quote": "Access authorizations (i.e., privileges)"
+    },
+    {
+      "rule": "NIST-ac-2-smt-e",
+      "field": "id",
+      "verdict": "ok",
+      "reason": "The ID uses the NIST document prefix and the full hyphen-flattened form of ac-2_smt.e. It is unique in the block and one rule cites this designation.",
+      "quote": "e. Require approvals by {{ insert: param, ac-02_odp.03 }} for requests to create accounts;"
+    },
+    {
+      "rule": "NIST-ac-2-smt-f",
+      "field": "id",
+      "verdict": "ok",
+      "reason": "The ID uses the NIST document prefix and the full hyphen-flattened form of ac-2_smt.f. It is unique in the block and one rule cites this designation.",
+      "quote": "f. Create, enable, modify, disable, and remove accounts in accordance with {{ insert: param, ac-02_odp.04 }};"
+    },
+    {
+      "rule": "NIST-ac-2-smt-f",
+      "field": "provision",
+      "verdict": "ok",
+      "reason": "The designation identifies item f under ac-2 with the underscore opener.",
+      "quote": "f. Create, enable, modify, disable, and remove accounts in accordance with {{ insert: param, ac-02_odp.04 }};"
+    },
+    {
+      "rule": "NIST-ac-2-smt-f",
+      "field": "section",
+      "verdict": "ok",
+      "reason": "The cited section is the packet heading that contains the full operative passage.",
+      "quote": "## Section ac-2"
+    },
+    {
+      "rule": "NIST-ac-2-smt-f",
+      "field": "kind",
+      "verdict": "ok",
+      "reason": "The five imperative verbs impose an affirmative duty.",
+      "quote": "Create, enable, modify, disable, and remove accounts in accordance with {{ insert: param, ac-02_odp.04 }};"
+    },
+    {
+      "rule": "NIST-ac-2-smt-f",
+      "field": "actor",
+      "verdict": "ok",
+      "reason": "The system-operating organization is the implied bearer of the account-management duty.",
+      "quote": "Create, enable, modify, disable, and remove accounts in accordance with {{ insert: param, ac-02_odp.04 }};"
+    },
+    {
+      "rule": "NIST-ac-2-smt-f",
+      "field": "statement",
+      "verdict": "ok",
+      "reason": "Retains all five account actions and the duty to conform to the unencoded value of ac-02_odp.04.",
+      "quote": "Create, enable, modify, disable, and remove accounts in accordance with {{ insert: param, ac-02_odp.04 }};"
+    },
+    {
+      "rule": "NIST-ac-2-smt-f",
+      "field": "conditions",
+      "verdict": "ok",
+      "reason": "Expressly applies conformity with ac-02_odp.04 to each of the five account actions. It leaves the parameter's content unspecified.",
+      "quote": "in accordance with {{ insert: param, ac-02_odp.04 }}"
+    },
+    {
+      "rule": "NIST-ac-2-smt-f",
+      "field": "overrides",
+      "verdict": "ok",
+      "reason": "The provision governs its own duty and states no override of another provision.",
+      "quote": "Create, enable, modify, disable, and remove accounts in accordance with {{ insert: param, ac-02_odp.04 }};"
+    },
+    {
+      "rule": "NIST-ac-2-smt-f",
+      "field": "quote",
+      "verdict": "ok",
+      "reason": "The entire encoded quote is a contiguous verbatim passage in the cited packet section.",
+      "quote": "Create, enable, modify, disable, and remove accounts in accordance with {{ insert: param, ac-02_odp.04 }};"
+    },
+    {
+      "rule": "NIST-ac-2-smt-f",
+      "field": "formula",
+      "verdict": "ok",
+      "reason": "The provision states a duty and does not prescribe a calculation.",
+      "quote": null
+    },
+    {
+      "rule": "NIST-ac-2-smt-f",
+      "field": "amounts",
+      "verdict": "ok",
+      "reason": "The provision supplies no fixed quantity constant. Parameter values are unspecified.",
+      "quote": null
+    },
+    {
+      "rule": "NIST-ac-2-smt-f",
+      "field": "defLinks",
+      "verdict": "ok",
+      "reason": "The supplied provision cites no distinct definition rule.",
+      "quote": null
+    },
+    {
+      "rule": "NIST-ac-2-smt-g",
+      "field": "id",
+      "verdict": "ok",
+      "reason": "The ID uses the NIST document prefix and the full hyphen-flattened form of ac-2_smt.g. It is unique in the block and one rule cites this designation.",
+      "quote": "g. Monitor the use of accounts;"
+    },
+    {
+      "rule": "NIST-ac-2-smt-h",
+      "field": "id",
+      "verdict": "ok",
+      "reason": "The ID uses the NIST document prefix and the full hyphen-flattened form of ac-2_smt.h. It is unique in the block and one rule cites this designation.",
+      "quote": "h. Notify account managers and {{ insert: param, ac-02_odp.05 }} within: 1. {{ insert: param, ac-02_odp.06 }} when accounts are no longer required; 2. {{ insert: param, ac-02_odp.07 }} when users are terminated or transferred; and 3. {{ insert: param, ac-02_odp.08 }} when system usage or need-to-know changes for an individual;"
+    },
+    {
+      "rule": "NIST-ac-2-smt-h",
+      "field": "provision",
+      "verdict": "ok",
+      "reason": "The designation identifies item h under ac-2 with the underscore opener.",
+      "quote": "h. Notify account managers and {{ insert: param, ac-02_odp.05 }} within: 1. {{ insert: param, ac-02_odp.06 }} when accounts are no longer required; 2. {{ insert: param, ac-02_odp.07 }} when users are terminated or transferred; and 3. {{ insert: param, ac-02_odp.08 }} when system usage or need-to-know changes for an individual;"
+    },
+    {
+      "rule": "NIST-ac-2-smt-h",
+      "field": "section",
+      "verdict": "ok",
+      "reason": "The cited section is the packet heading that contains the full operative passage.",
+      "quote": "## Section ac-2"
+    },
+    {
+      "rule": "NIST-ac-2-smt-h",
+      "field": "kind",
+      "verdict": "ok",
+      "reason": "Notify imposes an affirmative duty upon the listed events.",
+      "quote": "h. Notify account managers and {{ insert: param, ac-02_odp.05 }} within: 1. {{ insert: param, ac-02_odp.06 }} when accounts are no longer required; 2. {{ insert: param, ac-02_odp.07 }} when users are terminated or transferred; and 3. {{ insert: param, ac-02_odp.08 }} when system usage or need-to-know changes for an individual;"
+    },
+    {
+      "rule": "NIST-ac-2-smt-h",
+      "field": "actor",
+      "verdict": "ok",
+      "reason": "The system-operating organization is the implied notifier. Account managers and the ac-02_odp.05 value identify recipients.",
+      "quote": "h. Notify account managers and {{ insert: param, ac-02_odp.05 }} within: 1. {{ insert: param, ac-02_odp.06 }} when accounts are no longer required; 2. {{ insert: param, ac-02_odp.07 }} when users are terminated or transferred; and 3. {{ insert: param, ac-02_odp.08 }} when system usage or need-to-know changes for an individual;"
+    },
+    {
+      "rule": "NIST-ac-2-smt-h",
+      "field": "statement",
+      "verdict": "ok",
+      "reason": "Retains both recipient references and all three notice triggers with their separate deadlines. It marks the values of ac-02_odp.05 through ac-02_odp.08 as unencoded.",
+      "quote": "h. Notify account managers and {{ insert: param, ac-02_odp.05 }} within: 1. {{ insert: param, ac-02_odp.06 }} when accounts are no longer required; 2. {{ insert: param, ac-02_odp.07 }} when users are terminated or transferred; and 3. {{ insert: param, ac-02_odp.08 }} when system usage or need-to-know changes for an individual;"
+    },
+    {
+      "rule": "NIST-ac-2-smt-h",
+      "field": "conditions",
+      "verdict": "ok",
+      "reason": "Pairs the no-longer-required, termination-or-transfer, and individual usage-or-need-to-know triggers with ac-02_odp.06, ac-02_odp.07, and ac-02_odp.08, respectively.",
+      "quote": "1. {{ insert: param, ac-02_odp.06 }} when accounts are no longer required; 2. {{ insert: param, ac-02_odp.07 }} when users are terminated or transferred; and 3. {{ insert: param, ac-02_odp.08 }} when system usage or need-to-know changes for an individual;"
+    },
+    {
+      "rule": "NIST-ac-2-smt-h",
+      "field": "overrides",
+      "verdict": "ok",
+      "reason": "The provision governs its own duty and states no override of another provision.",
+      "quote": "h. Notify account managers and {{ insert: param, ac-02_odp.05 }} within: 1. {{ insert: param, ac-02_odp.06 }} when accounts are no longer required; 2. {{ insert: param, ac-02_odp.07 }} when users are terminated or transferred; and 3. {{ insert: param, ac-02_odp.08 }} when system usage or need-to-know changes for an individual;"
+    },
+    {
+      "rule": "NIST-ac-2-smt-h",
+      "field": "quote",
+      "verdict": "ok",
+      "reason": "The entire encoded quote is a contiguous verbatim passage in the cited packet section.",
+      "quote": "h. Notify account managers and {{ insert: param, ac-02_odp.05 }} within: 1. {{ insert: param, ac-02_odp.06 }} when accounts are no longer required; 2. {{ insert: param, ac-02_odp.07 }} when users are terminated or transferred; and 3. {{ insert: param, ac-02_odp.08 }} when system usage or need-to-know changes for an individual;"
+    },
+    {
+      "rule": "NIST-ac-2-smt-h",
+      "field": "formula",
+      "verdict": "ok",
+      "reason": "The provision states a duty and does not prescribe a calculation.",
+      "quote": null
+    },
+    {
+      "rule": "NIST-ac-2-smt-h",
+      "field": "amounts",
+      "verdict": "ok",
+      "reason": "The provision supplies no fixed quantity constant. Parameter values are unspecified.",
+      "quote": null
+    },
+    {
+      "rule": "NIST-ac-2-smt-h",
+      "field": "defLinks",
+      "verdict": "ok",
+      "reason": "The supplied provision cites no distinct definition rule.",
+      "quote": null
+    },
+    {
+      "rule": "NIST-ac-2-smt-i",
+      "field": "id",
+      "verdict": "ok",
+      "reason": "The ID uses the NIST document prefix and the full hyphen-flattened form of ac-2_smt.i. It is unique in the block and one rule cites this designation.",
+      "quote": "i. Authorize access to the system based on: 1. A valid access authorization; 2. Intended system usage; and 3. {{ insert: param, ac-02_odp.09 }};"
+    },
+    {
+      "rule": "NIST-ac-2-smt-i",
+      "field": "provision",
+      "verdict": "ok",
+      "reason": "The designation identifies item i under ac-2 with the underscore opener.",
+      "quote": "i. Authorize access to the system based on: 1. A valid access authorization; 2. Intended system usage; and 3. {{ insert: param, ac-02_odp.09 }};"
+    },
+    {
+      "rule": "NIST-ac-2-smt-i",
+      "field": "section",
+      "verdict": "ok",
+      "reason": "The cited section is the packet heading that contains the full operative passage.",
+      "quote": "## Section ac-2"
+    },
+    {
+      "rule": "NIST-ac-2-smt-i",
+      "field": "kind",
+      "verdict": "ok",
+      "reason": "Authorize access based on the listed criteria imposes an affirmative duty governing authorization.",
+      "quote": "i. Authorize access to the system based on: 1. A valid access authorization; 2. Intended system usage; and 3. {{ insert: param, ac-02_odp.09 }};"
+    },
+    {
+      "rule": "NIST-ac-2-smt-i",
+      "field": "actor",
+      "verdict": "ok",
+      "reason": "The system-operating organization is the implied bearer of the authorization duty.",
+      "quote": "i. Authorize access to the system based on: 1. A valid access authorization; 2. Intended system usage; and 3. {{ insert: param, ac-02_odp.09 }};"
+    },
+    {
+      "rule": "NIST-ac-2-smt-i",
+      "field": "statement",
+      "verdict": "ok",
+      "reason": "Retains the three bases for authorizing system access and identifies the value of ac-02_odp.09 as unencoded.",
+      "quote": "i. Authorize access to the system based on: 1. A valid access authorization; 2. Intended system usage; and 3. {{ insert: param, ac-02_odp.09 }};"
+    },
+    {
+      "rule": "NIST-ac-2-smt-i",
+      "field": "conditions",
+      "verdict": "ok",
+      "reason": "Records valid access authorization, intended system usage, and the ac-02_odp.09 value as the three bases to use together for granting access.",
+      "quote": "1. A valid access authorization; 2. Intended system usage; and 3. {{ insert: param, ac-02_odp.09 }};"
+    },
+    {
+      "rule": "NIST-ac-2-smt-i",
+      "field": "overrides",
+      "verdict": "ok",
+      "reason": "The provision governs its own duty and states no override of another provision.",
+      "quote": "i. Authorize access to the system based on: 1. A valid access authorization; 2. Intended system usage; and 3. {{ insert: param, ac-02_odp.09 }};"
+    },
+    {
+      "rule": "NIST-ac-2-smt-i",
+      "field": "quote",
+      "verdict": "ok",
+      "reason": "The entire encoded quote is a contiguous verbatim passage in the cited packet section.",
+      "quote": "i. Authorize access to the system based on: 1. A valid access authorization; 2. Intended system usage; and 3. {{ insert: param, ac-02_odp.09 }};"
+    },
+    {
+      "rule": "NIST-ac-2-smt-i",
+      "field": "formula",
+      "verdict": "ok",
+      "reason": "The provision states a duty and does not prescribe a calculation.",
+      "quote": null
+    },
+    {
+      "rule": "NIST-ac-2-smt-i",
+      "field": "amounts",
+      "verdict": "ok",
+      "reason": "The provision supplies no fixed quantity constant. Parameter values are unspecified.",
+      "quote": null
+    },
+    {
+      "rule": "NIST-ac-2-smt-i",
+      "field": "defLinks",
+      "verdict": "ok",
+      "reason": "The supplied provision cites no distinct definition rule.",
+      "quote": null
+    },
+    {
+      "rule": "NIST-ac-2-smt-j",
+      "field": "id",
+      "verdict": "ok",
+      "reason": "The ID uses the NIST document prefix and the full hyphen-flattened form of ac-2_smt.j. It is unique in the block and one rule cites this designation.",
+      "quote": "j. Review accounts for compliance with account management requirements {{ insert: param, ac-02_odp.10 }};"
+    },
+    {
+      "rule": "NIST-ac-2-smt-k",
+      "field": "id",
+      "verdict": "ok",
+      "reason": "The ID uses the NIST document prefix and the full hyphen-flattened form of ac-2_smt.k. It is unique in the block and one rule cites this designation.",
+      "quote": "k. Establish and implement a process for changing shared or group account authenticators (if deployed) when individuals are removed from the group;"
+    },
+    {
+      "rule": "NIST-ac-2-smt-l",
+      "field": "id",
+      "verdict": "ok",
+      "reason": "The ID uses the NIST document prefix and the full hyphen-flattened form of ac-2_smt.l. It is unique in the block and one rule cites this designation.",
+      "quote": "l. Align account management processes with personnel termination and transfer processes."
+    },
+    {
+      "rule": "NIST-ac-2-1",
+      "field": "id",
+      "verdict": "ok",
+      "reason": "The ID uses the NIST document prefix and the full hyphen-flattened form of ac-2.1. It is unique in the block and one rule cites this designation.",
+      "quote": "## Section ac-2.1"
+    },
+    {
+      "rule": "NIST-ac-2-3",
+      "field": "id",
+      "verdict": "ok",
+      "reason": "The ID uses the NIST document prefix and the full hyphen-flattened form of ac-2.3. It is unique in the block and one rule cites this designation.",
+      "quote": "## Section ac-2.3"
+    },
+    {
+      "rule": "NIST-ac-2-3",
+      "field": "provision",
+      "verdict": "ok",
+      "reason": "The designation is the entire section as labeled in the packet.",
+      "quote": "## Section ac-2.3"
+    },
+    {
+      "rule": "NIST-ac-2-3",
+      "field": "section",
+      "verdict": "ok",
+      "reason": "The cited section is the packet heading that contains the full operative passage.",
+      "quote": "## Section ac-2.3"
+    },
+    {
+      "rule": "NIST-ac-2-3",
+      "field": "kind",
+      "verdict": "ok",
+      "reason": "Disable imposes an affirmative duty upon the listed events.",
+      "quote": "Disable accounts within {{ insert: param, ac-02.03_odp.01 }} when the accounts: (a) Have expired; (b) Are no longer associated with a user or individual; (c) Are in violation of organizational policy; or (d) Have been inactive for {{ insert: param, ac-02.03_odp.02 }}."
+    },
+    {
+      "rule": "NIST-ac-2-3",
+      "field": "actor",
+      "verdict": "ok",
+      "reason": "The system-operating organization is the implied bearer of the disabling duty.",
+      "quote": "Disable accounts within {{ insert: param, ac-02.03_odp.01 }} when the accounts: (a) Have expired; (b) Are no longer associated with a user or individual; (c) Are in violation of organizational policy; or (d) Have been inactive for {{ insert: param, ac-02.03_odp.02 }}."
+    },
+    {
+      "rule": "NIST-ac-2-3",
+      "field": "statement",
+      "verdict": "ok",
+      "reason": "Retains the disabling deadline, all four alternative triggers, and the inactivity threshold. It marks both organization-defined values as unencoded.",
+      "quote": "Disable accounts within {{ insert: param, ac-02.03_odp.01 }} when the accounts: (a) Have expired; (b) Are no longer associated with a user or individual; (c) Are in violation of organizational policy; or (d) Have been inactive for {{ insert: param, ac-02.03_odp.02 }}."
+    },
+    {
+      "rule": "NIST-ac-2-3",
+      "field": "conditions",
+      "verdict": "ok",
+      "reason": "Adds the ac-02.03_odp.01 deadline for disabling and preserves expiration, loss of association, policy violation, and parameter-defined inactivity as four alternatives.",
+      "quote": "Disable accounts within {{ insert: param, ac-02.03_odp.01 }}"
+    },
+    {
+      "rule": "NIST-ac-2-3",
+      "field": "overrides",
+      "verdict": "ok",
+      "reason": "The provision governs its own duty and states no override of another provision.",
+      "quote": "Disable accounts within {{ insert: param, ac-02.03_odp.01 }} when the accounts: (a) Have expired; (b) Are no longer associated with a user or individual; (c) Are in violation of organizational policy; or (d) Have been inactive for {{ insert: param, ac-02.03_odp.02 }}."
+    },
+    {
+      "rule": "NIST-ac-2-3",
+      "field": "quote",
+      "verdict": "ok",
+      "reason": "The entire encoded quote is a contiguous verbatim passage in the cited packet section.",
+      "quote": "Disable accounts within {{ insert: param, ac-02.03_odp.01 }} when the accounts: (a) Have expired; (b) Are no longer associated with a user or individual; (c) Are in violation of organizational policy; or (d) Have been inactive for {{ insert: param, ac-02.03_odp.02 }}."
+    },
+    {
+      "rule": "NIST-ac-2-3",
+      "field": "formula",
+      "verdict": "ok",
+      "reason": "The provision states a duty and does not prescribe a calculation.",
+      "quote": null
+    },
+    {
+      "rule": "NIST-ac-2-3",
+      "field": "amounts",
+      "verdict": "ok",
+      "reason": "The provision supplies no fixed quantity constant. Parameter values are unspecified.",
+      "quote": null
+    },
+    {
+      "rule": "NIST-ac-2-3",
+      "field": "defLinks",
+      "verdict": "ok",
+      "reason": "The supplied provision cites no distinct definition rule.",
+      "quote": null
+    }
+  ],
+  "newDefects": [],
+  "notChecked": [
+    "Byte-level comparison with the previous rules.py. The packet contains Reading 2's findings and the drafter's dispositions, but lacks the earlier rules.py.",
+    "Original OSCAL, corpus.json, external parameter descriptions or values, and external definitions. Source and quote checks use the supplied provisions.md.",
+    "Checker execution, Lean kernel checks, and generated artifacts, which are outside the packet.",
+    "Model independence from the drafter. The packet does not identify the drafter's model. Reading 2 and this run both record GPT-6.2 Sol."
+  ]
+}

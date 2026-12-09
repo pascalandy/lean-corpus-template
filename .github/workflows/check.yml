@@ -1,0 +1,56 @@
+# Runs the whole pipeline from the raw sources (`just check`), then
+# checks that the committed generated files (Gen/, Rules/, results/)
+# match a fresh regeneration. A green run proves: both example
+# sources parse, validate against the schema and match their golden
+# files; every generated document's reference theorems and every
+# rules block's theorems kernel-check; no sorry or native_decide;
+# every seeded fault is caught; and, while the examples exist, a copy
+# with them deleted (README step 2) still passes `just check`.
+
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: extractions/setup-just@v3
+      - name: Install elan (the toolchain comes from lean-toolchain)
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: just check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: just check
+      - name: Committed generated files match a fresh regeneration
+        # git status, not git diff: an uncommitted new file fails too.
+        run: |
+          changes=$(git status --porcelain -- Gen Rules results)
+          if [ -n "$changes" ]; then
+            printf 'Regenerated files differ from the commit:\n%s\n' "$changes"
+            exit 1
+          fi
+      - name: A copy with the examples deleted (README step 2) passes just check
+        # Runs only while the examples exist: in a repo made from the
+        # template, README step 2 has deleted them, and the rm line
+        # would delete the user's own blocks and generated files.
+        # The rm line is README step 2. Deleting the empty folders then
+        # leaves the tree a commit and a fresh clone would; git init and
+        # git add give lint-paths the tracked paths a user's repo has.
+        if: hashFiles('adapters/canada-justice-xml/parse.py', 'adapters/nist-oscal/parse.py') != ''
+        run: |
+          tmp=$(mktemp -d)
+          git archive HEAD | tar -x -C "$tmp"
+          cd "$tmp"
+          rm -rf adapters/canada-justice-xml/ adapters/nist-oscal/ blocks/*.py Gen/* Rules/* results/* verifications/*
+          find . -type d -empty -delete
+          git init -q && git add -A
+          just check

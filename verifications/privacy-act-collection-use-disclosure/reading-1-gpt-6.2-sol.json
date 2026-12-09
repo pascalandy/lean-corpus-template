@@ -1,0 +1,517 @@
+{
+  "run": {
+    "role": "second reader, cross-family",
+    "model": "GPT-6.2 Sol",
+    "date": "2026-12-09",
+    "packet": "/tmp/lct-judge/pa"
+  },
+  "rules": [
+    {
+      "rule": "PA-3-GI",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The word “means” fixes the meaning of government institution.",
+          "quote": null
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The shared section 3 chapeau “In this Act” gives the definition its scope, which the actor field identifies.",
+          "quote": null
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "The statement preserves the schedule qualification and the section 83 reference. It leaves the gap in the imported definitions to the conditions field, although the contract calls for a statement-level marker.",
+          "quote": "within the meaning of section 83 of the Financial Administration Act"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The conditions field records the section 83 qualification for paragraph (b). The schedule listing limits paragraph (a), and appears in the statement and quote only.",
+          "quote": "listed in the schedule"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The Financial Administration Act reference supplies a definition, and the contract puts definitional references in the statement.",
+          "quote": null
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The quote is verbatim and includes both limbs, the schedule qualification and the section 83 reference.",
+          "quote": null
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The two imported terms are explicitly named as unencoded in conditions. The statement-level placement of that gap is a separate finding.",
+          "quote": null
+        },
+        "provision": {
+          "verdict": "ok",
+          "reason": "Section 3 is the designation of the definition. The rule ID distinguishes the term from other definitions in the section.",
+          "quote": null
+        },
+        "section": {
+          "verdict": "ok",
+          "reason": "Section 3 is the containing section in the packet.",
+          "quote": null
+        }
+      },
+      "gapCalls": [
+        "The conditions field marks the imported meanings of “parent Crown corporation” and “wholly-owned subsidiary” under section 83 of the Financial Administration Act. The statement has the reference and lacks the coverage marker.",
+        "The statement and quote preserve the schedule listing criterion. The packet supplies the reference to the schedule."
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "PA-3-PI",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision fixes the meaning of personal information through general words followed by inclusions and exclusions.",
+          "quote": null
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The shared section 3 chapeau “In this Act” gives the definition its scope, which the actor field identifies.",
+          "quote": null
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement preserves the two general criteria and expressly marks the listed inclusions and exclusions as outside its coverage. The scope and internal qualifiers of those omitted passages are covered by that gap marker.",
+          "quote": null
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The two conditions carry “about an identifiable individual” and “recorded in any form”. The statement identifies the subsequent material as unencoded.",
+          "quote": null
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The encoded general definition states no override. The statement marks the excluded part of the definition that limits its application for specified sections.",
+          "quote": null
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The quote reproduces the general words verbatim and stops before the non-exhaustive list the statement marks as omitted.",
+          "quote": null
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The encoded general words use no other defined term from the packet. The omitted limbs are expressly marked in the statement.",
+          "quote": null
+        },
+        "provision": {
+          "verdict": "ok",
+          "reason": "Section 3 is the designation of the definition. The rule ID distinguishes the term from other definitions in the section.",
+          "quote": null
+        },
+        "section": {
+          "verdict": "ok",
+          "reason": "Section 3 is the containing section in the packet.",
+          "quote": null
+        }
+      },
+      "gapCalls": [
+        "The statement marks the whole inclusion list as unencoded, including the non-exhaustiveness qualifier “including, without restricting the generality of the foregoing”.",
+        "The statement’s inclusion-list marker covers paragraphs (a) to (d), which address demographic information, history and financial transactions, identifying particulars, and address, fingerprints or blood type.",
+        "The statement’s inclusion-list marker covers paragraph (e), including the carve-out for opinions about another individual or about a specified grant, award or prize proposal.",
+        "The statement’s inclusion-list marker covers paragraph (f), including the private or confidential nature of the correspondence and the criterion that replies would reveal its contents.",
+        "The statement’s inclusion-list marker covers paragraphs (g) and (h), including (h)’s grant, award or prize proposal limit, its reference to the institutions in (e), and the name carve-out where it appears with the other individual’s views or opinions.",
+        "The statement’s inclusion-list marker covers paragraph (i), including the alternative conditions that the name appears with other personal information or that disclosure of the name would itself reveal information.",
+        "The statement marks the exclusion list as unencoded. Its scope is “but, for the purposes of sections 7, 8 and 26 and section 19 of the Access to Information Act, does not include”, which includes sections 7 and 8 in this block.",
+        "The statement’s exclusion-list marker covers paragraph (j), including the position or functions limit and subparagraphs (i) to (v), and paragraph (j.1), including the external definitions and the fact, name and title limits.",
+        "The statement’s exclusion-list marker covers paragraph (k), including the services-performed limit and specified contract information, paragraph (l), including the discretionary financial benefit limit and specified particulars, and paragraph (m), including the more-than-twenty-years limit."
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "PA-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“No personal information shall be collected” creates a prohibition subject to the direct-relation carve-out.",
+          "quote": null
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“By a government institution” identifies the institution as the actor.",
+          "quote": null
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement states the collection prohibition and keeps the carve-out tied to the institution’s own operating program or activity.",
+          "quote": null
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The conditions field carries the entire “unless it relates directly to an operating program or activity of the institution” qualifier.",
+          "quote": null
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The “unless” clause gives a condition on collection and names no target provision.",
+          "quote": null
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The quote reproduces the full operative sentence, including the “unless” clause.",
+          "quote": null
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule links both terms it uses, government institution and personal information, to their respective definitions in this block.",
+          "quote": null
+        },
+        "provision": {
+          "verdict": "ok",
+          "reason": "The collection rule is section 4, with no subsection designator.",
+          "quote": null
+        },
+        "section": {
+          "verdict": "ok",
+          "reason": "Section 4 is the containing section in the packet.",
+          "quote": null
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "PA-5-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“Shall, wherever possible, collect” imposes a duty with an express practicability condition.",
+          "quote": null
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“A government institution shall” names the institution as bearer of the duty.",
+          "quote": null
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "The statement states the practicability limit, administrative-purpose trigger and direct-source duty. The unencoded section 3 meaning of administrative purpose is identified only in conditions, leaving the statement without a gap marker.",
+          "quote": "administrative purpose, in relation to the use of personal information about an individual, means the use of that information in a decision making process that directly affects that individual"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The conditions carry practicability, intended administrative use, individual authorization and disclosure to the institution under subsection 8(2). The statement identifies the individual as the required direct source.",
+          "quote": null
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "The disclosure carve-out points to subsection 8(2) and sits in subsection 5(1), which has no exception edge. The other carve-out, individual authorization, is a factual condition with no provision target.",
+          "quote": "except where the individual authorizes otherwise or where personal information may be disclosed to the institution under subsection 8(2)"
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The quote is a verbatim operative run through the direct-source requirement. The conditions record both exceptions that follow the quoted run.",
+          "quote": null
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Government institution and personal information are linked. Administrative purpose is named as a gap in the rule’s conditions.",
+          "quote": null
+        },
+        "provision": {
+          "verdict": "ok",
+          "reason": "The rule uses subsection 5(1), the designation of the operative text.",
+          "quote": null
+        },
+        "section": {
+          "verdict": "ok",
+          "reason": "Section 5 is the containing section in the packet.",
+          "quote": null
+        }
+      },
+      "gapCalls": [
+        "The conditions field names the omission of the section 3 definition of administrative purpose. The statement has no coverage marker for that definition.",
+        "The conditions refer to subsection 8(2) as a whole. PA-8-2’s statement marks its own limited coverage of that subsection."
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "PA-5-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“Shall inform” imposes a duty to communicate the collection purpose.",
+          "quote": null
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The first words name the government institution as the party that must inform.",
+          "quote": null
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement keeps the required notice tied to the purpose of collecting information about the individual from that same individual.",
+          "quote": null
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The conditions carry the same-person limit from “from whom the institution collects personal information about the individual”.",
+          "quote": null
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subsection 5(2) contains no override words. The incoming exception is on subsection 5(3), which states it.",
+          "quote": null
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The quote reproduces the full notice provision.",
+          "quote": null
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule links both terms it uses, government institution and personal information, to their respective definitions in this block.",
+          "quote": null
+        },
+        "provision": {
+          "verdict": "ok",
+          "reason": "The rule uses subsection 5(2), the designation of the operative text.",
+          "quote": null
+        },
+        "section": {
+          "verdict": "ok",
+          "reason": "Section 5 is the containing section in the packet.",
+          "quote": null
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "PA-5-3",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "The provision fixes when two earlier duties cease to apply based on the possible effects of compliance. That is an applicationGate under the contract.",
+          "quote": "Subsections (1) and (2) do not apply where compliance therewith might"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The institution is the bearer of both duties named in the applicability rule.",
+          "quote": null
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement retains the two affected duties, the possibility threshold, and all three consequences across paragraphs (a) and (b).",
+          "quote": null
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The conditions carry the risk of inaccurate collection, a defeated purpose or prejudiced use. The “or” between the two paragraphs preserves the alternative triggers.",
+          "quote": null
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Both targets match “Subsections (1) and (2) do not apply”, which occurs in the source provision for these edges. The note on the first edge accounts for the shared phrase.",
+          "quote": null
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The quote is verbatim and includes both affected duties, the “might” threshold and the full alternatives.",
+          "quote": null
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The actor field uses the defined term government institution, identified by the duties on which this rule operates. This rule carries no link to its section 3 definition.",
+          "quote": "Subsections (1) and (2) do not apply"
+        },
+        "provision": {
+          "verdict": "ok",
+          "reason": "The rule uses subsection 5(3), the designation of the operative text.",
+          "quote": null
+        },
+        "section": {
+          "verdict": "ok",
+          "reason": "Section 5 is the containing section in the packet.",
+          "quote": null
+        }
+      },
+      "gapCalls": [],
+      "escalations": []
+    },
+    {
+      "rule": "PA-7",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The source’s “shall not” imposes a prohibition with consent and purpose qualifications.",
+          "quote": null
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“Be used by the institution” refers to the government institution that controls the information.",
+          "quote": null
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The abbreviated original-purpose exception can be read to include information obtained or compiled by someone else. The conditions field does retain the qualifier that the institution obtained or compiled it.",
+          "quote": "for the purpose for which the information was obtained or compiled by the institution or for a use consistent with that purpose"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The conditions carry control, absence of consent, the original-purpose or consistent-use carve-out and the purpose linked to subsection 8(2). The latter two entries describe alternative allowed uses.",
+          "quote": null
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Paragraph (b) is the limb of the express exception that points to subsection 8(2). The rule records the carve-out in the statement and conditions and has no edge for that reference.",
+          "quote": "for a purpose for which the information may be disclosed to the institution under subsection 8(2)"
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The quote is verbatim and retains the control and consent qualifiers along with both purpose exceptions.",
+          "quote": null
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule links both terms it uses, government institution and personal information, to their respective definitions in this block.",
+          "quote": null
+        },
+        "provision": {
+          "verdict": "ok",
+          "reason": "Section 7 carries the prohibition and both paragraphs.",
+          "quote": null
+        },
+        "section": {
+          "verdict": "ok",
+          "reason": "Section 7 is the containing section in the packet.",
+          "quote": null
+        }
+      },
+      "gapCalls": [
+        "The section 3 personal-information exclusions expressly apply to section 7. The linked PA-3-PI statement marks the exclusion list as unencoded.",
+        "The conditions refer to subsection 8(2) as a whole. PA-8-2’s statement marks its own limited coverage of that subsection."
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "PA-8-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“Shall not” creates a disclosure prohibition subject to consent and the section-wide exception.",
+          "quote": null
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“Be disclosed by the institution” refers to the government institution that controls the information.",
+          "quote": null
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "The statement accurately gives the exception its section-wide scope. The coverage gap for subsections 8(3) through 8(8) is marked only in the edge note, and the statement has no coverage marker.",
+          "quote": "except in accordance with this section"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The conditions carry institutional control and absence of the individual’s consent. The statement and override address the section-wide exception, with the target defect recorded under overrides.",
+          "quote": null
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The edge is on the subsection containing the words, but its target narrows the exception to 8(2). The words point to section 8 as a whole, which includes the separate disclosure provision in 8(3).",
+          "quote": "except in accordance with this section"
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The quote is verbatim and retains the control, consent and section-wide exception language.",
+          "quote": null
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule links both terms it uses, government institution and personal information, to their respective definitions in this block.",
+          "quote": null
+        },
+        "provision": {
+          "verdict": "ok",
+          "reason": "The rule uses subsection 8(1), the designation of the operative text.",
+          "quote": null
+        },
+        "section": {
+          "verdict": "ok",
+          "reason": "Section 8 is the containing section in the packet.",
+          "quote": null
+        }
+      },
+      "gapCalls": [
+        "The edge note identifies subsections 8(3) through 8(8) as outside the block. PA-8-1’s statement names the scope of the exception and omits the coverage marker.",
+        "The section 3 personal-information exclusions expressly apply to section 8. The linked PA-3-PI statement marks the exclusion list as unencoded.",
+        "The edge targets subsection 8(2), whose own statement marks its coverage as limited to its chapeau and paragraph (a)."
+      ],
+      "escalations": []
+    },
+    {
+      "rule": "PA-8-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“May be disclosed” permits disclosure in the circumstances the provision lists.",
+          "quote": null
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The chapeau identifies the controlling government institution, and paragraph (a) ties the purpose to information obtained or compiled by that institution.",
+          "quote": null
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The coverage marker accurately identifies the chapeau and paragraph (a), and the statement preserves the other-Act qualifier. Its account of paragraph (a) leaves implicit which institution obtained or compiled the information, a limit spelled out in conditions.",
+          "quote": "for the purpose for which the information was obtained or compiled by the institution or for a use consistent with that purpose"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The conditions carry institutional control and the institution-specific original-purpose or consistent-use limit. The other-Act priority is carried by the statement and subjectTo edge, and the statement marks the other cases as omitted.",
+          "quote": null
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subjectTo edge originates in the chapeau containing its words and points to the named external target, “any other Act of Parliament”.",
+          "quote": null
+        },
+        "quote": {
+          "verdict": "ok",
+          "reason": "The quote reproduces the chapeau and all of paragraph (a) verbatim. Its endpoint matches the declared coverage.",
+          "quote": null
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule links both terms it uses, government institution and personal information, to their respective definitions in this block.",
+          "quote": null
+        },
+        "provision": {
+          "verdict": "ok",
+          "reason": "Subsection 8(2) identifies the chapeau and its list. The statement marks the part of that subsection actually represented.",
+          "quote": null
+        },
+        "section": {
+          "verdict": "ok",
+          "reason": "Section 8 is the containing section in the packet.",
+          "quote": null
+        }
+      },
+      "gapCalls": [
+        "The statement marks paragraphs (b) through (m) as unencoded. The entries below account for the operative limits within that marker.",
+        "The statement’s gap marker covers (b), authorization by an Act or a regulation made under it, and (c), compliance with compulsory process from a competent court, person or body, or court rules on production.",
+        "The statement’s gap marker covers (d), the named Attorney General recipient and Crown or federal-government litigation limit, and (e), a specified investigative body, written request, enforcement or lawful investigation purpose, and a request specifying the purpose and describing the information.",
+        "The statement’s gap marker covers (f), the law administration, enforcement or lawful investigation purposes, the agreement or arrangement requirement, and the eligible counterparties and imported definitions in subparagraphs (i) through (vii.1).",
+        "The statement’s gap marker covers (g), a member of Parliament assisting the individual to resolve a problem, (h), the designated internal or other audit recipients and their audit purpose, and (i), Library and Archives of Canada for archival purposes.",
+        "The statement’s gap marker covers (j), a research or statistical purpose, the head’s finding that it cannot reasonably be achieved with non-identifying information, and the written undertaking against subsequent reasonably identifying disclosure.",
+        "The statement’s gap marker covers (k), the specified recipients or their representatives for research or validation of claims, disputes or grievances, and (l), disclosure to a government institution to locate someone for a debt owing to the Crown or a payment owing by it.",
+        "The statement’s gap marker covers (m), the head’s opinion that the public interest clearly outweighs the possible invasion of privacy or that disclosure would clearly benefit the individual.",
+        "The subjectTo edge identifies any other Act of Parliament as an external target.",
+        "The section 3 personal-information exclusions expressly apply to section 8. The linked PA-3-PI statement marks the exclusion list as unencoded."
+      ],
+      "escalations": []
+    }
+  ],
+  "notChecked": [
+    "Standalone encoding of the Schedule, the section 3 definitions without their own rules in this block, the omitted limbs of the personal-information definition, subsection 8(2)(b) through (m), and subsections 8(3) through (8). Their scope and the gap markers were checked where they bear on a rule.",
+    "The contents of the Financial Administration Act, other Acts, regulations or agreements referenced in the packet.",
+    "The underlying corpus and Lean checker or renderer. Verbatim text and designations were checked against the supplied packet."
+  ]
+}

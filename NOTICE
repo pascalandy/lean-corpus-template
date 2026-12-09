@@ -1,0 +1,51 @@
+lean-corpus-template
+Copyright (c) 2026 Pascal Andy
+
+This template derives from lean-canadian-law by Richardson Dackam,
+https://github.com/richardsondx/lean-canadian-law
+Copyright (c) 2026 Richardson Dackam, MIT License (kept in LICENSE).
+
+The method itself follows Lexifina's lean-us-law,
+https://github.com/lexifina/lean-us-law
+and https://lexifina.com/blog/logical-errors-in-us-law
+
+Files derived from lean-canadian-law, with the source each one adapts:
+
+  Corpus/Basic.lean                          CaLaw/Basic.lean
+  Corpus/Rules.lean                          CaLaw/Rules.lean
+  tools/emit_lean.py                         tools/generate.py (Lean emission: position-form
+                                             references, chunked lists, fault theorems)
+  tools/corpus.py                            tools/generate.py (positions and fault lists)
+  adapters/canada-justice-xml/parse.py       tools/generate.py (parse_file, expand_label,
+                                             canon, and the corrected modelling rules)
+  adapters/canada-justice-xml/MODEL.md       the modelling rules in the docstring of
+                                             tools/generate.py
+  tools/check_rules.py                       tools/rules_cwb.py (checker and renderer)
+  tools/check_golden.py                      tools/check_golden.py (the golden check idea;
+                                             rewritten for corpus.json)
+  tools/seeded_faults.py                     docs/lawyer-agent.md, Layer 5 (seeded defects;
+                                             new code)
+  docs/rule-shape.md                         docs/rule-shape.md
+  docs/judge.md                              docs/lawyer-agent.md
+  docs/error-patterns.md                     docs/error-patterns.md
+  prompts/00-charter.md                      CHARTER.md
+  prompts/02-golden.md, prompts/04-verify.md CHARTER.md (standing verification standard)
+                                             and VERIFICATION.md
+  prompts/05-rules-block.md                  docs/contributor-prompt.md
+  prompts/06-judge-block.md                  docs/judge-prompt.md and docs/lawyer-agent.md
+  METHOD.md                                  README.md, CHARTER.md and REPRODUCE.md
+
+Ideas taken from lean-ontario-law and lean-alberta-law by Richardson Dackam
+(MIT, https://github.com/richardsondx/lean-ontario-law and
+https://github.com/richardsondx/lean-alberta-law): the MODEL.md assumptions
+register (prompts/01-read-source.md) and the precision measurement for
+untagged sources (METHOD.md, "Sources without tagged references").
+
+Example sources, not part of the licensed code:
+
+  canada-privacy-act: Justice Canada, laws-lois-xml. Open Government
+  Licence - Canada; federal enactments may be reproduced under the
+  Reproduction of Federal Law Order. Not an official version.
+
+  nist-800-53r5: NIST, oscal-content, SP 800-53 rev5 catalog. Work of the
+  US federal government, not subject to copyright in the United States.
