@@ -35,8 +35,9 @@ but not encoded are gaps: they get named in the statement of the rules that
 use them.
 
 ## 4. Golden cases, before the draft
-Pick at least three provisions that carry the block's weight (a computation,
-a provision with override words, a definition others lean on). For each,
+Pick at least three provisions that carry the block's weight, or every
+provision if the block has fewer (a computation, a provision with override
+words, a definition others lean on). For each,
 read the full provision text in src-data/<corpus-id>/corpus.json and write
 down, before drafting: the expected kind, conditions, and override edges.
 If the block computes amounts, write at least two worked fact patterns with

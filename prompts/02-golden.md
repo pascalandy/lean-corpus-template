@@ -26,8 +26,9 @@ Read only:
    throwaway script in a scratch folder outside the repository if the
    source is large: section counts, placeholder counts, the definitions,
    reference counts by kind, the exact fault lists, exclusion counts by
-   reason, and at least six hand-checked sections with their full
-   subdivision lists and the first 40 or more characters of their text.
+   reason, and at least six hand-checked sections (every section if the
+   document has fewer) with their full subdivision lists and the first 40
+   or more characters of their text.
 3. Where MODEL.md is ambiguous, pick the reading the source supports and
    record each ambiguity in the "method" field. Never guess silently: an
    ambiguity you find is a result.
