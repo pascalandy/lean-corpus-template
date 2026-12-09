@@ -41,9 +41,11 @@ build:
 golden:
     uv run tools/check_golden.py adapters/*/golden.json
 
-# No sorry, no native_decide in any Lean source
+# No sorry, no native_decide in any Lean source. Only grep's exit 1
+# (no match) passes: a read error (exit 2) must fail, not pass.
 lint-lean:
-    ! grep -rnE 'sorry|native_decide' --include='*.lean' Corpus Gen Rules Corpus.lean
+    mkdir -p Gen Rules
+    rc=0; grep -rnE 'sorry|native_decide' --include='*.lean' Corpus Gen Rules Corpus.lean || rc=$?; test "$rc" -eq 1
 
 # Plant known defects in temporary copies and confirm each is caught
 seeded-faults:
