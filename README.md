@@ -41,8 +41,8 @@ Give a coding agent (Claude, Codex, or another) the prompt in [`prompts/start.md
 By hand:
 
 1. Create a repository from this template: "Use this template" on GitHub, or `gh repo create <name> --template pascalandy/lean-corpus-template --private --clone`
-2. Run `just remove-examples`, then `just check`
-3. Replace this README with your project's own. Keep `LICENSE` and `NOTICE`: they carry the MIT notices and the credits
+2. Run `just remove-examples`, then `just check`. This removes the bundled examples and template-maintenance checks (`tools/check_contracts.py`, `tests/e2e/`, `tests/model/`, `just mutate`) and installs the corpus-project `justfile`, CI workflow and `AGENTS.md`
+3. Replace this README with your project's own and review `AGENTS.md`. Keep `LICENSE` and `NOTICE`: they carry the MIT notices and the credits
 4. Follow [`METHOD.md`](METHOD.md), one prompt from [`prompts/`](prompts/) per step
 
 ## The two examples
@@ -70,6 +70,7 @@ tools/                   validate, emit_lean, check_rules, check_golden, seeded_
 prompts/                 start.md, then one prompt per method step    (shared)
 docs/                    rule shape, judge procedure, error patterns  (shared)
 tests/fixture/           the corpus the seeded faults run on; keep it (shared)
+template/                starter justfile, CI and AGENTS.md for derived projects (removed by `just remove-examples`)
 adapters/<name>/         fetch.py, parse.py, MODEL.md, golden.json    (per corpus: A)
 blocks/<block>.py        rule data                                    (per corpus: F)
 Gen/, Rules/, results/   generated, committed                         (per corpus)
@@ -80,8 +81,12 @@ src-data/                raw sources and corpus.json                  (gitignore
 ## What is proved and what is not
 
 - Proved by the kernel: each document's exact fault lists, from the generated data; each rules block's internal facts
-- Checked by Python: the schema, quotes and override words against the source text, the golden expectations, the seeded faults
+- Checked by Python: the schema, duplicate `(ctx, label)` section identities (reported in `results/<corpus>.json` rather than aborting validation), quotes and override words against the source text, the golden expectations, the seeded faults
 - Not proved: that the adapter reads the source correctly (the golden file and an independent verifier test that), and that a rule means what the provision means (the cross-family second reading measures that)
+
+## Target scale and scope
+
+This template targets focused corpora: roughly 1 to 50 documents, including very large single documents such as NIST SP 800-53 (6,550 references) or a full tax statute, handled through chunked Lean proofs (`resolveFaults_append`). Multi-thousand-document sharding across separate sequential builds and bilingual divergence comparison (as in `lean-canadian-law`'s 11,748 English/French federal instruments) are out of scope here. See [`METHOD.md`](METHOD.md) for optional formula-checking layers available upstream if a corpus uses computed formulas.
 
 ## A possible later layer: compliance
 

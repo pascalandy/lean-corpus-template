@@ -49,7 +49,7 @@ just check         # all of the above, plus the sorry/native_decide lint and the
 
 ## The shape of corpus.json
 
-A corpus is a list of documents. A document has sections, definitions and references. A section's identity is its context plus its label, because numbering can restart (a schedule restarts at 1; a control family has its own numbers). A reference is internal (target: a section label of the same document), external (target: a document id in the corpus index) or definition (target: a term defined in the same document). The corpus index is the document ids followed by an optional `catalog` of other documents the corpus recognises without carrying their content (the Canadian example lists every federal Act and regulation; the NIST example lists its back-matter resources).
+A corpus is a list of documents. A document has sections, definitions and references. A section's identity is its context plus its label, because numbering can restart (a schedule restarts at 1; a control family has its own numbers). Duplicate `(ctx, label)` pairs in a source are valid input (real statutes sometimes carry drafting duplicates): `tools/emit_lean.py` records them under `duplicates` in `results/<corpus>.json`, and `golden.json` can assert them with `duplicates`. A reference is internal (target: a section label of the same document), external (target: a document id in the corpus index) or definition (target: a term defined in the same document). The corpus index is the document ids followed by an optional `catalog` of other documents the corpus recognises without carrying their content (the Canadian example lists every federal Act and regulation; the NIST example lists its back-matter resources).
 
 Choose documents so that the references you care about are checked. The NIST example keeps the whole catalog as one document, so a `related` link from one family to another is internal and the kernel checks that the target control exists.
 
@@ -77,4 +77,13 @@ Large documents are expensive in the kernel. The core keeps two choices from lea
 - **Position form.** Each reference carries the position of its target in the list it must be found in. The kernel checks one list lookup and one string comparison per reference, instead of searching the list
 - **Chunks.** `tools/emit_lean.py` cuts long lists into definitions of at most 250 items, and proves a document with more than 250 references of one kind one chunk at a time, then joins the chunk theorems with `resolveFaults_append`. Kernel memory is per declaration, so this caps the peak. The full NIST catalog (6,550 references) checks in about two and a half minutes at about 6.5 GB
 
-If a corpus is still too heavy, split it into several documents along a boundary that references rarely cross, and record the choice in `MODEL.md`.
+If a corpus is still too heavy, split it into several documents along a boundary that references rarely cross, and record the choice in `MODEL.md`. This template emits one Lean file per document and checks them in a single `lake build`, which fits focused corpora (roughly 1 to 50 documents, including very large single documents). Multi-thousand-document sharding and bilingual divergence comparison (as in `lean-canadian-law`) are outside the template's scope.
+
+## Formula checks available upstream
+
+If a rules block encodes computed expressions (`formula` in `blocks/<block>.py`) and outgrows hand-written golden `theorems`, `lean-canadian-law` ships four further verification layers that are deliberately left out here until a corpus needs them:
+
+- Universal range proofs over typed formulas ([Properties.lean](https://github.com/richardsondx/lean-canadian-law/blob/main/CaLaw/Rules/Properties.lean))
+- Mechanically generated boundary test suites ([boundary.py](https://github.com/richardsondx/lean-canadian-law/blob/main/tools/boundary.py))
+- Comparator direction checks against the source text ([comparators.py](https://github.com/richardsondx/lean-canadian-law/blob/main/tools/comparators.py))
+- Trigger and number accounting scans ([accounting.py](https://github.com/richardsondx/lean-canadian-law/blob/main/tools/accounting.py))
