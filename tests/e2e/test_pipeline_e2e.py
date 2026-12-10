@@ -71,7 +71,7 @@ def _make_minimal_repo(tmp_path: Path) -> Path:
             dst = repo / rel
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src, dst)
-    for d in ("schema", "prompts", "docs", "Corpus", "tools", ".github", "tests"):
+    for d in ("schema", "prompts", "docs", "Corpus", "tools", ".github", "tests", "template"):
         src_d = Path(C.ROOT) / d
         if src_d.exists():
             shutil.copytree(src_d, repo / d, ignore=shutil.ignore_patterns("__pycache__"))

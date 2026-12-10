@@ -880,12 +880,15 @@ def test_check_contracts_invariants(tmp_path: Path) -> None:
         'mutate base="origin/main":\n'
         "    echo ok\n"
         "remove-examples:\n"
-        "\trm -r -f adapters/aX/ \\\n"
-        "\t    results/a.json\n"
+        "\tcp template/justfile justfile\n"
+        "\trm -r -f adapters/aX/\\\n"
+        "\t    results/a.json pyproject.toml\n"
+        "\tcp template/check.yml .github/workflows/check.yml\n"
+        "\trm template\n"
         "check: build\n"
     )
     assert CC.parse_just_recipes(jf) == {"build", "mutate", "remove-examples", "check"}
-    assert CC.parse_remove_examples_paths(jf) == ["adapters/aX", "results/a.json"]
+    assert CC.parse_remove_examples_paths(jf) == ["adapters/aX", "results/a.json", "pyproject.toml", "template"]
     assert CC.parse_remove_examples_paths("build:\n    lake build\n") == []
 
     assert CC._strip_urls("See https://example.com/tools/fake.py now") == "See  now"
@@ -975,6 +978,35 @@ def test_check_contracts_invariants(tmp_path: Path) -> None:
     (tmp_path / "tests" / "unit" / "foo_test.py").write_text("", encoding="utf-8")
     (tmp_path / "README.md").write_text("See `tools/` and `tools/missing.py` and `just build`.\n", encoding="utf-8")
 
+    # Without template/, CI requires only corpus checks (not remove-examples or mutate).
+    derived_ci_probs = CC.check_ci_contracts(tmp_path)
+    assert derived_ci_probs == [
+        ".github/workflows/check.yml: missing 'just check' (CI must run the same 'just check' gate as local runs)",
+        ".github/workflows/check.yml: missing 'git status --porcelain -- Gen Rules results' (CI must catch untracked generated files, not only 'git diff')",
+    ]
+    assert CC.check_derived_template(tmp_path) == []
+
+    # With template/, template CI requires remove-examples + mutate and template/* starter files are validated.
+    (tmp_path / "template").mkdir()
+    missing_tpl_probs = CC.check_derived_template(tmp_path)
+    assert missing_tpl_probs == [
+        "template/justfile: missing derived-project starter file (restore template/justfile)",
+        "template/check.yml: missing derived-project starter file (restore template/check.yml)",
+        "template/AGENTS.md: missing derived-project starter file (restore template/AGENTS.md)",
+    ]
+    (tmp_path / "template" / "justfile").write_text(
+        "build:\n    lake build\nmutate:\n    echo bad\nremove-examples:\n    echo bad\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "template" / "check.yml").write_text(
+        "name: check\nsteps:\n  - run: just remove-examples\n  - run: just mutate\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "template" / "AGENTS.md").write_text(
+        "Run `just check` and `just unknown-derived`.\nSee tools/check_contracts.py and tests/e2e and pyproject.toml.\n",
+        encoding="utf-8",
+    )
+
     probs = CC.check_all(tmp_path)
     for exact_msg in (
         "README.md: shared path 'tools/missing.py' does not exist (create 'tools/missing.py' or fix the path in README.md)",
@@ -1020,3 +1052,16 @@ def test_check_contracts_invariants(tmp_path: Path) -> None:
     (tmp_path / "prompts" / "01-read-source.md").unlink()
     probs_missing_01 = CC.check_prompt_placeholders(tmp_path)
     assert any(p.startswith("prompts/03-adapter.md:") for p in probs_missing_01)
+
+    # Clean template/ passes check_derived_template even if README/METHOD/start.md mention template-only recipes.
+    (tmp_path / "README.md").write_text("Run `just remove-examples` and `just mutate`.\n", encoding="utf-8")
+    (tmp_path / "METHOD.md").write_text("Run `just remove-examples`.\n", encoding="utf-8")
+    (tmp_path / "AGENTS.md").write_text("Run `just mutate`.\n", encoding="utf-8")
+    (tmp_path / "prompts" / "start.md").write_text("Run `just remove-examples`.\n", encoding="utf-8")
+    (tmp_path / "template" / "justfile").write_text("check:\n    echo ok\n", encoding="utf-8")
+    (tmp_path / "template" / "check.yml").write_text(
+        "run: just check\ngit status --porcelain -- Gen Rules results\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "template" / "AGENTS.md").write_text("Run `just check`.\n", encoding="utf-8")
+    assert CC.check_derived_template(tmp_path) == []

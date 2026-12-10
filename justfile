@@ -186,9 +186,9 @@ mutate base="origin/main":
 seeded-faults:
     uv run tools/seeded_faults.py
 
-# Each path is named, so a second run, or a run in a project with its
-# own corpus, deletes nothing of yours.
-# Delete the two examples, to start your own corpus
+# Delete the two examples and template-maintenance machinery, then install the
+# corpus-project justfile, CI workflow and AGENTS.md to start your own corpus.
+# Each deleted path is named explicitly so nothing of yours is touched.
 remove-examples:
     rm -rf adapters/canada-justice-xml adapters/nist-oscal \
         blocks/privacy-act-collection-use-disclosure.py blocks/nist-ac-2-account-management.py \
@@ -196,7 +196,12 @@ remove-examples:
         Rules/PrivacyActCollectionUseDisclosure.lean Rules/NistAc2AccountManagement.lean \
         results/canada-privacy-act.json results/nist-800-53r5.json \
         verifications/privacy-act-collection-use-disclosure verifications/nist-ac-2-account-management \
-        src-data/canada-privacy-act src-data/nist-800-53r5
+        src-data/canada-privacy-act src-data/nist-800-53r5 \
+        tools/check_contracts.py tests/e2e tests/model pyproject.toml
+    cp template/justfile justfile
+    cp template/check.yml .github/workflows/check.yml
+    cp template/AGENTS.md AGENTS.md
+    rm -rf template
 
 # Everything, from the raw sources to the kernel
 check: lint-paths lint-contracts lint-tools test fetch parse generate check-rules build golden lint-lean seeded-faults

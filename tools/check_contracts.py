@@ -34,8 +34,11 @@ SHARED_PREFIXES = (
     "prompts/",
     "docs/",
     "tests/",
+    "template/",
     ".github/",
 )
+TEMPLATE_ONLY_RECIPES = ("lint-contracts", "lint-tools", "test", "mutate", "remove-examples")
+TEMPLATE_ONLY_PATHS = ("tools/check_contracts.py", "tests/e2e", "tests/model", "pyproject.toml", "template/")
 SHARED_FILES = {
     "Corpus.lean",
     "justfile",
@@ -85,12 +88,18 @@ def parse_remove_examples_paths(justfile_text: str) -> list[str]:
     start = next((i + 1 for i, line in enumerate(lines) if re.match(r"^remove-examples\s*:", line)), None)
     if start is None:
         return []
-    out: list[str] = []
+    recipe_lines: list[str] = []
     for line in lines[start:]:
         if line and not line.startswith((" ", "\t")):
             break
-        for tok in line.split():
-            if "/" in tok:
+        recipe_lines.append(line.strip())
+    commands = re.sub(r"\\\n", " ", "\n".join(recipe_lines)).splitlines()
+    out: list[str] = []
+    for cmd in commands:
+        if not cmd.startswith("rm "):
+            continue
+        for tok in cmd.split()[1:]:
+            if not tok.startswith("-"):
                 out.append(tok.rstrip("/"))
     return out
 
@@ -111,9 +120,9 @@ def _doc_targets(root: Path) -> list[Path]:
     return targets
 
 
-def check_just_commands(root: Path, recipes: set[str]) -> list[str]:
+def _check_just_commands_in_files(root: Path, paths: list[Path], recipes: set[str], target_label: str) -> list[str]:
     problems: list[str] = []
-    for path in _doc_targets(root):
+    for path in paths:
         rel = path.relative_to(root).as_posix()
         text = C.read_text(path)
         # Check inline code spans and fenced code blocks only to avoid English prose ("just one").
@@ -131,9 +140,13 @@ def check_just_commands(root: Path, recipes: set[str]) -> list[str]:
                     if tok not in recipes:
                         problems.append(
                             f"{rel}: references unknown just recipe 'just {tok}' "
-                            f"(define '{tok}' in justfile or update {rel} to an existing recipe)"
+                            f"(define '{tok}' in {target_label} or update {rel} to an existing recipe)"
                         )
     return problems
+
+
+def check_just_commands(root: Path, recipes: set[str]) -> list[str]:
+    return _check_just_commands_in_files(root, _doc_targets(root), recipes, "justfile")
 
 
 def _extract_candidate_paths(text: str, *, include_bare_in_fence: bool = False) -> list[str]:
@@ -350,14 +363,69 @@ def check_ci_contracts(root: Path) -> list[str]:
     if not ci_path.exists():
         return problems
     ci_text = C.read_text(ci_path)
-    for required, reason in (
+    checks: list[tuple[str, str]] = [
         ("just check", "CI must run the same 'just check' gate as local runs"),
         ("git status --porcelain -- Gen Rules results", "CI must catch untracked generated files, not only 'git diff'"),
-        ("just remove-examples", "CI must invoke 'just remove-examples' rather than duplicating rm paths"),
-        ("just mutate", "CI must mutation-test changed Python tools with mutmut"),
-    ):
+    ]
+    if (root / "template").is_dir():
+        checks.extend(
+            [
+                ("just remove-examples", "CI must invoke 'just remove-examples' rather than duplicating rm paths"),
+                ("just mutate", "CI must mutation-test changed Python tools with mutmut"),
+            ]
+        )
+    for required, reason in checks:
         if required not in ci_text:
             problems.append(f".github/workflows/check.yml: missing '{required}' ({reason})")
+    return problems
+
+
+def check_derived_template(root: Path) -> list[str]:
+    tpl_dir = root / "template"
+    if not tpl_dir.is_dir():
+        return []
+    problems: list[str] = []
+    just_p = tpl_dir / "justfile"
+    ci_p = tpl_dir / "check.yml"
+    agents_p = tpl_dir / "AGENTS.md"
+    for p in (just_p, ci_p, agents_p):
+        if not p.exists():
+            rel = p.relative_to(root).as_posix()
+            problems.append(f"{rel}: missing derived-project starter file (restore {rel})")
+    if just_p.exists():
+        derived_recipes = parse_just_recipes(C.read_text(just_p))
+        for forbidden in TEMPLATE_ONLY_RECIPES:
+            if forbidden in derived_recipes:
+                problems.append(
+                    f"template/justfile: contains template-only recipe '{forbidden}' "
+                    "(remove it so derived projects run only corpus checks)"
+                )
+        derived_docs = [p for p in _doc_targets(root) if p.name != "start.md" and p.name not in ("README.md", "METHOD.md", "AGENTS.md")]
+        if agents_p.exists():
+            derived_docs.append(agents_p)
+        problems.extend(_check_just_commands_in_files(root, derived_docs, derived_recipes, "template/justfile"))
+    if ci_p.exists():
+        ci_text = C.read_text(ci_p)
+        for required, reason in (
+            ("just check", "derived CI must run 'just check'"),
+            ("git status --porcelain -- Gen Rules results", "derived CI must catch untracked generated files"),
+        ):
+            if required not in ci_text:
+                problems.append(f"template/check.yml: missing '{required}' ({reason})")
+        for forbidden in ("just remove-examples", "just mutate"):
+            if forbidden in ci_text:
+                problems.append(
+                    f"template/check.yml: contains template-only command '{forbidden}' "
+                    "(remove it from derived-project CI)"
+                )
+    if agents_p.exists():
+        agents_text = C.read_text(agents_p)
+        for forbidden in TEMPLATE_ONLY_PATHS:
+            if forbidden in agents_text:
+                problems.append(
+                    f"template/AGENTS.md: references template-only path '{forbidden}' "
+                    "(remove it from derived-project AGENTS.md)"
+                )
     return problems
 
 
@@ -376,6 +444,7 @@ def check_all(root: Path) -> list[str]:
     problems.extend(check_step_order_guards(root))
     problems.extend(check_test_layout(root))
     problems.extend(check_ci_contracts(root))
+    problems.extend(check_derived_template(root))
     return problems
 
 

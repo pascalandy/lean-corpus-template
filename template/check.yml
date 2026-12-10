@@ -1,0 +1,35 @@
+# Runs the whole pipeline from the raw sources (`just check`), then
+# checks that the committed generated files (Gen/, Rules/, results/)
+# match a fresh regeneration.
+
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: extractions/setup-just@v3
+      - name: Install elan (the toolchain comes from lean-toolchain)
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: just check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: just check
+      - name: Committed generated files match a fresh regeneration
+        # git status, not git diff: an uncommitted new file fails too.
+        run: |
+          changes=$(git status --porcelain -- Gen Rules results)
+          if [ -n "$changes" ]; then
+            printf 'Regenerated files differ from the commit:\n%s\n' "$changes"
+            exit 1
+          fi

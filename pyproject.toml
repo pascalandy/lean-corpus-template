@@ -36,4 +36,5 @@ also_copy = [
   "Corpus.lean",
   "lakefile.toml",
   "lean-toolchain",
+  "template",
 ]

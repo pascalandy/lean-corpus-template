@@ -19,15 +19,18 @@ Corpus:
        --template pascalandy/lean-corpus-template --private
    It stays private until the human approves the charter, because the
    licence is not known yet. Done when the clone exists.
-2. In the clone, run `just remove-examples`, then `just check`. Done when
-   `just check` exits 0. Commit.
+2. In the clone, run `just remove-examples`, then `just check`. This
+   deletes the examples and template-maintenance checks, and switches
+   `justfile`, `.github/workflows/check.yml` and `AGENTS.md` to the
+   corpus-project defaults. Done when `just check` exits 0. Commit.
 3. Step 00, prompts/00-charter.md, with the corpus above. Gate 1: show the
    charter and stop. The human approves the scope, chooses the first rules
    block among the candidates, and says whether the repository becomes
    public.
 4. Replace README.md with this project's own: what the corpus is, its
    source and licence, how to run it, and a pointer to NOTICE for the
-   credits. Keep LICENSE and NOTICE.
+   credits. Keep LICENSE and NOTICE, and review AGENTS.md for any
+   project-specific rules.
 5. Steps 01 to 04, in order. On a NOT DONE verdict, run the loop at the
    end of prompts/04-verify.md once: the new step 03 agent also reads
    adapters/<adapter-name>/VERIFICATION.md. Gate 2: show the judge's
