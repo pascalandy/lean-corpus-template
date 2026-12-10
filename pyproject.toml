@@ -1,0 +1,39 @@
+# Tool configuration only (no [project] table): Python tools stay PEP 723 scripts.
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "SIM", "RUF", "EXE", "ISC", "PLW"]
+ignore = ["E501", "RUF001"]
+
+[tool.pyright]
+pythonVersion = "3.11"
+include = ["tools"]
+extraPaths = ["."]
+typeCheckingMode = "standard"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests/e2e", "tests/model"]
+
+[tool.mutmut]
+source_paths = ["tools"]
+pytest_add_cli_args_test_selection = ["tests/e2e", "tests/model"]
+also_copy = [
+  "schema",
+  "prompts",
+  "docs",
+  "justfile",
+  ".github",
+  "AGENTS.md",
+  "METHOD.md",
+  "README.md",
+  "LICENSE",
+  "NOTICE",
+  "Corpus",
+  "Corpus.lean",
+  "lakefile.toml",
+  "lean-toolchain",
+]

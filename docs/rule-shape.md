@@ -22,9 +22,9 @@ A rule is data, not a formula. A block is one Python file, `blocks/<block-id>.py
 
 Each rule has exactly these fields:
 
-- **id**: unique in the block. Form: a document prefix, a hyphen, the provision flattened with hyphens, and a suffix when one provision yields several rules (`PA-8-1`, `PA-3-PI`)
+- **id**: unique in the block. Form: a document prefix, a hyphen, the provision flattened with hyphens, and an optional suffix when one provision yields several rules (`PA-8-1`, `PA-3-PI`, `NIST-ac-2-smt-a`). `tools/check_rules.py` checks this form
 - **provision**: the provision designation as cited (`"8(2)"`, `"ac-2_smt.c"`). It is the section label itself, or the section label followed by an opener and the rest of the designation. The checker and the kernel both check this
-- **section**: the provision's section label in the structural layer (`"8"`, `"ac-2"`). The checker and the kernel both check that the section exists in the document
+- **section**: the provision's section label in the structural layer (`"8"`, `"ac-2"`). The checker and the kernel both check that the section exists in the document. Add optional **ctx** when the same section label appears in more than one numbering context
 - **kind**: one of the nine kinds below
 - **actor**: who bears the norm, in plain words. Definition rules carry `"the Act"`, `"the standard"` or the document's own word
 - **statement**: the rule in our words, one operative statement. It may, and where true must, record partial coverage (see Marked gaps)
@@ -62,9 +62,9 @@ Deeming edges target a subject matter, not a provision, so they are never encode
 ## Definitions and definition links
 
 - Every defined term a block relies on gets its own rule, kind **definition**, one rule per term
-- A rule that uses a defined term lists the definition rule's id in **defLinks**. The kernel proves every link names a definition rule of the block
+- A rule that uses a defined term lists the definition rule's id in **defLinks**. `tools/check_rules.py` rejects rules whose quote or actor uses a block-defined term without linking it, and the kernel proves every link names a definition rule of the block
 - A definition by cross-reference ("has the meaning assigned by section 38") records the reference in its statement, not as an override edge
-- Terms a block uses but does not encode are named as gaps
+- Terms a block uses but does not encode are named as gaps. When `corpus.json` records a `definition` reference in the rule's section whose term appears in the quote and is not encoded in the block, `tools/check_rules.py` requires the term to be named in **statement**
 
 ## Formulas and amounts
 

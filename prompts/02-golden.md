@@ -16,7 +16,7 @@ Read only:
 - the raw source
 - adapters/<adapter-name>/MODEL.md: follow its rules exactly; they define
   what counts as a section, a reference, a definition and a fault
-- the docstring of tools/check_golden.py: the golden file format
+- schema/golden.schema.json and tools/check_golden.py: the golden file format and rules
 - tools/corpus.py: the fault rule (a reference is a fault when its target
   is not in its list)
 
