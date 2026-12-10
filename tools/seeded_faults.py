@@ -32,6 +32,10 @@ Seeds:
   7. checker: an override edge with empty words -> check_rules.py must fail
   8. golden: an exclusion under a reason the golden file does not list
      -> the golden check no longer holds
+  9. checker: a non-conforming rule id -> check_rules.py must fail
+ 10. checker: a rule using a block-defined term without defLinks
+     -> check_rules.py must fail
+ 11. golden: an unknown key in golden.json -> schema check must fail
 Exit 0 when the baseline holds and every seed is caught.
 """
 
@@ -166,6 +170,24 @@ def main() -> int:
         broken["documents"][0].setdefault("excluded", []).append({"reason": "seeded", "what": "section"})
         _, problems = G.check(golden, broken)
         results.append(("golden: unlisted exclusion reason", bool(problems), problems[:1]))
+
+        # 9. checker: a rule id that violates <PREFIX>-<flattened_provision>
+        seeded = copy.deepcopy(rules)
+        seeded[1]["id"] = "BADID"
+        _, failures = R.check(block, seeded, corpus)
+        results.append(("checker: bad rule id format", any("rule id" in x for x in failures), failures[:1]))
+
+        # 10. checker: a rule using a block-defined term without linking it in defLinks
+        seeded = copy.deepcopy(rules)
+        seeded[1]["defLinks"] = []
+        _, failures = R.check(block, seeded, corpus)
+        results.append(("checker: missing defLink", any("without linking it in defLinks" in x for x in failures), failures[:1]))
+
+        # 11. golden: an unknown key in golden.json (e.g. typo 'sectionCounts')
+        bad_golden = copy.deepcopy(golden)
+        bad_golden["documents"]["F-1"]["sectionCounts"] = 3
+        _, problems = G.check(bad_golden, corpus)
+        results.append(("golden: unknown golden.json key", any("schema:" in x for x in problems), problems[:1]))
     finally:
         shutil.rmtree(tmp)
 

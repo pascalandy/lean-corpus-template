@@ -125,6 +125,72 @@ def provision_ok(provision: str, label: str, openers: str) -> bool:
     return provision == label or any(provision.startswith(label + c) for c in openers)
 
 
+def flatten_provision(provision: str) -> str:
+    return re.sub(r"[^A-Za-z0-9]+", "-", provision).strip("-")
+
+
+def rule_id_ok(rule_id: str, provision: str) -> bool:
+    flat = flatten_provision(provision)
+    if not flat:
+        return False
+    return re.fullmatch(r"[A-Za-z0-9]+-" + re.escape(flat) + r"(?:-[A-Za-z0-9]+)?", rule_id) is not None
+
+
+def _term_in_text(term: str, text: str) -> bool:
+    return bool(re.search(r"(?<![A-Za-z0-9_])" + re.escape(term) + r"(?![A-Za-z0-9_])", text, re.IGNORECASE))
+
+
+def _check_definition_closure(
+    doc: dict[str, Any],
+    valid_rules: list[dict[str, Any]],
+    failures: list[str],
+) -> None:
+    doc_defs = sorted({t for t in doc.get("definitions", []) if isinstance(t, str) and t})
+    block_def_terms: dict[str, list[str]] = {}
+    for r in valid_rules:
+        if r["kind"] == "definition" and isinstance(r["quote"], str):
+            for t in doc_defs:
+                if _term_in_text(t, r["quote"]):
+                    block_def_terms.setdefault(t.lower(), []).append(r["id"])
+
+    sec_def_refs: dict[tuple[str | None, str], set[str]] = {}
+    for ref in doc.get("references", []):
+        if ref.get("kind") != "definition":
+            continue
+        site = ref.get("site", "")
+        target = ref.get("target", "")
+        if ":" in site and target:
+            ctx, lbl = site.split(":", 1)
+            sec_def_refs.setdefault((ctx, lbl), set()).add(target)
+            sec_def_refs.setdefault((None, lbl), set()).add(target)
+
+    for r in valid_rules:
+        if r["kind"] == "definition":
+            continue
+        rid = r["id"]
+        quote = r["quote"] if isinstance(r["quote"], str) else ""
+        actor = r["actor"] if isinstance(r["actor"], str) else ""
+        statement = r["statement"] if isinstance(r["statement"], str) else ""
+        def_links = r.get("defLinks", [])
+        linked = {x for x in def_links if isinstance(x, str)} if isinstance(def_links, list) else set()
+        for t in doc_defs:
+            expected_ids = block_def_terms.get(t.lower())
+            if expected_ids and (_term_in_text(t, quote) or _term_in_text(t, actor)) and not any(
+                eid in linked for eid in expected_ids
+            ):
+                failures.append(
+                    f"{rid}: uses defined term {t!r} without linking it in defLinks "
+                    f"(add one of {expected_ids} to defLinks per docs/rule-shape.md)"
+                )
+        ctx_key: str | None = r["ctx"] if isinstance(r.get("ctx"), str) else None
+        for t in sorted(sec_def_refs.get((ctx_key, r["section"]), ())):
+            if t.lower() not in block_def_terms and _term_in_text(t, quote) and not _term_in_text(t, statement):
+                failures.append(
+                    f"{rid}: quote cites unencoded definition {t!r} not named in statement "
+                    f"(name {t!r} as a gap in statement or add a definition rule and defLink per docs/rule-shape.md)"
+                )
+
+
 def _check_block_meta(block: Any) -> list[str]:
     if not isinstance(block, dict):
         return ["BLOCK must be a dict (see docs/rule-shape.md)"]
@@ -220,6 +286,14 @@ def check(
             failures.append(
                 f"{rid}: provision {r['provision']!r} does not match section {r['section']!r} "
                 f"with openers {block['openers']!r}"
+            )
+        if isinstance(rid, str) and rid and isinstance(r["provision"], str) and r["provision"] and not rule_id_ok(
+            rid, r["provision"]
+        ):
+            flat = flatten_provision(r["provision"])
+            failures.append(
+                f"{rid}: rule id {rid!r} does not match '<PREFIX>-{flat}[-<SUFFIX>]' "
+                f"for provision {r['provision']!r} (rename id per docs/rule-shape.md)"
             )
 
         text: str | None = None
@@ -325,6 +399,8 @@ def check(
             failures.append(
                 f"BLOCK['combos']: no matching override edge ({crid!r}, {target!r}, {ckind!r}) on rule {crid!r}"
             )
+
+    _check_definition_closure(doc, valid_rules, failures)
 
     return loaded, failures
 
