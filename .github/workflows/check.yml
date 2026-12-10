@@ -42,8 +42,10 @@ jobs:
         # Runs only while the examples exist: a repo made from the
         # template has already deleted them, so the copy would test
         # nothing new. Deleting the empty folders then leaves the tree a
-        # commit and a fresh clone would; git init and git add give
-        # lint-paths the tracked paths a user's repo has.
+        # commit and a fresh clone would. The for loop fails when an
+        # example file survives remove-examples, which leaves its folder
+        # non-empty. git init and git add give lint-paths the tracked
+        # paths a user's repo has.
         if: hashFiles('adapters/canada-justice-xml/parse.py', 'adapters/nist-oscal/parse.py') != ''
         run: |
           tmp=$(mktemp -d)
@@ -51,5 +53,6 @@ jobs:
           cd "$tmp"
           just remove-examples
           find . -type d -empty -delete
+          for d in adapters blocks Gen Rules results verifications; do test ! -e "$d"; done
           git init -q && git add -A
           just check
