@@ -35,6 +35,7 @@
     "external": [],
     "definition": []
    },
+   "duplicates": [],
    "excluded": {
     "insert-outside-statement": 1741,
     "link-rel:assessment-for": 3713

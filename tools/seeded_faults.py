@@ -36,6 +36,8 @@ Seeds:
  10. checker: a rule using a block-defined term without defLinks
      -> check_rules.py must fail
  11. golden: an unknown key in golden.json -> schema check must fail
+ 12. golden: a duplicate (ctx, label) section in corpus.json -> validator accepts it
+     and check_golden reports the extra duplicate
 Exit 0 when the baseline holds and every seed is caught.
 """
 
@@ -55,12 +57,14 @@ if __package__:
     from . import check_rules as R
     from . import corpus as C
     from . import emit_lean as E
+    from . import validate_corpus as V
 else:
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import check_golden as G  # type: ignore[import-not-found]
     import check_rules as R  # type: ignore[import-not-found]
     import corpus as C  # type: ignore[import-not-found]
     import emit_lean as E  # type: ignore[import-not-found]
+    import validate_corpus as V  # type: ignore[import-not-found]
 
 FIXTURE = os.path.join(C.ROOT, "tests", "fixture")
 
@@ -208,6 +212,21 @@ def main() -> int:
                 "golden: unknown golden.json key",
                 any("Additional properties are not allowed ('sectionCounts' was unexpected)" in x for x in problems),
                 _first(problems),
+            )
+        )
+
+        # 12. golden: a duplicate (ctx, label) section passes validation and is reported by golden
+        dup_corpus = copy.deepcopy(corpus)
+        dup_corpus["documents"][0]["sections"].append(dup_corpus["documents"][0]["sections"][1])
+        dup_golden = copy.deepcopy(golden)
+        dup_golden["documents"]["F-1"]["sectionCount"] = len(dup_corpus["documents"][0]["sections"])
+        val_probs = V.validate(dup_corpus)
+        _, problems = G.check(dup_golden, dup_corpus)
+        results.append(
+            (
+                "golden: duplicate section identity",
+                not val_probs and any("duplicates extra" in x for x in problems),
+                _first(val_probs or problems),
             )
         )
     finally:

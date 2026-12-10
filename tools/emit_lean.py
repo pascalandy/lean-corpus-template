@@ -242,6 +242,7 @@ def emit_corpus(corpus: dict[str, Any], root: str | os.PathLike[str] | None = No
                 "definitions": len(doc["definitions"]),
                 "references": refs,
                 "faults": {k: [list(p) for p in v] for k, v in f.items()},
+                "duplicates": [list(k) for k in C.duplicate_sections(doc)],
                 "excluded": dict(sorted(excluded.items())),
             }
         )

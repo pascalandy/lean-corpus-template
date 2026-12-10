@@ -69,6 +69,19 @@ def test_corpus_index_positions_triples_faults_and_ident() -> None:
         "definition": [("body:2", "gamma")],
     }
 
+    assert C.duplicate_sections(doc) == []
+    dup_doc = {
+        "sections": [
+            {"ctx": "sch1", "label": "2"},
+            {"ctx": "body", "label": "1"},
+            {"ctx": "sch1", "label": "2"},
+            {"ctx": "body", "label": "1"},
+            {"ctx": "sch1", "label": "2"},
+            {"ctx": "body", "label": "2"},
+        ]
+    }
+    assert C.duplicate_sections(dup_doc) == [("body", "1"), ("sch1", "2")]
+
 
 def test_emit_lean_escaping_chunking_and_fault_boundaries(tmp_path: Path) -> None:
     assert EL.lean_str('a\\b"c\nd\re') == '"a\\\\b\\"c d e"'
@@ -330,6 +343,75 @@ def test_check_rules_strict_schema_ctx_definition_closure_and_exact_render(
 
     rules[0]["ctx"] = "body"
     assert CR.check(block, rules, corpus)[1] == []
+
+    # Duplicate (ctx, label) in one context: quote and override words must match the same duplicate section.
+    dup_corpus = copy.deepcopy(C.load(FIXTURE / "corpus.json"))
+    dup_corpus["documents"][0]["sections"].append(
+        {
+            "ctx": "body",
+            "label": "2",
+            "text": "2 Second duplicate section with distinct override phrase.",
+            "subdivisions": [],
+        }
+    )
+    assert CR.check(block, copy.deepcopy(CR.load_block(FIXTURE / "rules.py")[1]), dup_corpus)[1] == []
+    split_rules = copy.deepcopy(CR.load_block(FIXTURE / "rules.py")[1])
+    split_rules[2]["overrides"][0]["words"] = "distinct override phrase"
+    assert (
+        "F-2-2: override words for '2(1)' are not a verbatim substring of section 2"
+        in CR.check(block, split_rules, dup_corpus)[1]
+    )
+    # Two duplicate sections sharing the same quote: every override must come from one common section.
+    shared_quote_corpus = copy.deepcopy(C.load(FIXTURE / "corpus.json"))
+    shared_quote_corpus["documents"][0]["sections"][1]["text"] = (
+        "2 (1) A keeper shall retain every record. (2) Shared clause. First override only."
+    )
+    shared_quote_corpus["documents"][0]["sections"].append(
+        {
+            "ctx": "body",
+            "label": "2",
+            "text": "2 (1) A keeper shall retain every record. (2) Shared clause. Second override only. Third override too.",
+            "subdivisions": [],
+        }
+    )
+    split_overrides_rules = copy.deepcopy(CR.load_block(FIXTURE / "rules.py")[1])
+    split_overrides_rules[2]["quote"] = "Shared clause."
+    split_overrides_rules[2]["overrides"] = [
+        {"kind": "exception", "target": "2(1)", "words": "First override only."},
+        {"kind": "subjectTo", "target": "3", "words": "Second override only."},
+    ]
+    assert CR.check(block, split_overrides_rules, shared_quote_corpus)[1] == [
+        "F-2-2: override words for '3' are not a verbatim substring of section 2"
+    ]
+    same_dup_overrides_rules = copy.deepcopy(split_overrides_rules)
+    same_dup_overrides_rules[2]["overrides"] = [
+        {"kind": "exception", "target": "2(1)", "words": "Second override only."},
+        {"kind": "subjectTo", "target": "3", "words": "Third override too."},
+    ]
+    assert CR.check(block, same_dup_overrides_rules, shared_quote_corpus)[1] == []
+    first_bad_second_good_rules = copy.deepcopy(split_overrides_rules)
+    first_bad_second_good_rules[2]["overrides"] = [
+        {"kind": "exception", "target": "2(1)", "words": "missing override"},
+        {"kind": "subjectTo", "target": "3", "words": "Second override only."},
+    ]
+    assert CR.check(block, first_bad_second_good_rules, shared_quote_corpus)[1] == [
+        "F-2-2: override words for '2(1)' are not a verbatim substring of section 2"
+    ]
+    explicit_ctx_rules = copy.deepcopy(CR.load_block(FIXTURE / "rules.py")[1])
+    explicit_ctx_rules[1]["ctx"] = "body"
+    assert CR.check(block, explicit_ctx_rules, dup_corpus)[1] == []
+    explicit_ctx_bad_quote = copy.deepcopy(explicit_ctx_rules)
+    explicit_ctx_bad_quote[1]["quote"] = "missing with explicit ctx"
+    assert (
+        "F-2-1: quote is not a verbatim substring of section 2 (copy exact text from src-data/<corpus>/corpus.json)"
+        in CR.check(block, explicit_ctx_bad_quote, dup_corpus)[1]
+    )
+    missing_quote_rules = copy.deepcopy(CR.load_block(FIXTURE / "rules.py")[1])
+    missing_quote_rules[1]["quote"] = "nowhere in either duplicate"
+    assert (
+        "F-2-1: quote is not a verbatim substring of section 2 (copy exact text from src-data/<corpus>/corpus.json)"
+        in CR.check(block, missing_quote_rules, dup_corpus)[1]
+    )
 
     closure_rules = copy.deepcopy(rules)
     closure_rules.append(
@@ -720,6 +802,7 @@ def test_check_golden_permutation_invariance_and_all_failure_messages() -> None:
                 "definitions": ["record"],
                 "referenceCounts": {"internal": 3, "external": 0, "definition": 1},
                 "faults": {"internal": [["body:2", "888"], ["body:3", "999"]], "external": [], "definition": []},
+                "duplicates": [],
                 "excludedCounts": {"r1": 2, "r2": 1},
                 "sections": [
                     {
@@ -738,7 +821,32 @@ def test_check_golden_permutation_invariance_and_all_failure_messages() -> None:
         c = copy.deepcopy(base_corpus)
         c["documents"][0]["excluded"] = list(perm)
         n, probs = CG.check(golden, c)
-        assert probs == [] and n == 18
+        assert probs == [] and n == 20
+
+    dup_c = copy.deepcopy(base_corpus)
+    dup_c["documents"][0]["sections"].append(copy.deepcopy(dup_c["documents"][0]["sections"][0]))
+    dup_g = copy.deepcopy(golden)
+    dup_g["documents"]["F-1"]["sectionCount"] = 4
+    dup_g["documents"]["F-1"]["placeholderCount"] = 2
+    dup_g["documents"]["F-1"]["duplicates"] = [["body", "1"]]
+    dup_g["documents"]["F-1"]["sections"] = []
+    assert CG.check(dup_g, dup_c) == (17, [])
+    dup_g_ambig = copy.deepcopy(dup_g)
+    dup_g_ambig["documents"]["F-1"]["sections"] = [{"ctx": "body", "label": "1"}, {"ctx": "body", "label": "999"}]
+    assert CG.check(dup_g_ambig, dup_c) == (
+        19,
+        [
+            "F-1 section ('body', '1'): ambiguous (2 sections share this identity; check it via 'duplicates' instead)",
+            "F-1 section ('body', '999'): missing",
+        ],
+    )
+    dup_g_mismatch = copy.deepcopy(dup_g)
+    dup_g_mismatch["documents"]["F-1"]["duplicates"] = [["sch1", "9"]]
+    _, dup_probs = CG.check(dup_g_mismatch, dup_c)
+    assert dup_probs == [
+        "F-1 duplicates missing: expected [], got [('sch1', '9')]",
+        "F-1 duplicates extra: expected [], got [('body', '1')]",
+    ]
 
     bad_g = {
         "corpus": "fixture",
@@ -808,12 +916,15 @@ def test_check_contracts_invariants(tmp_path: Path) -> None:
         'mutate base="origin/main":\n'
         "    echo ok\n"
         "remove-examples:\n"
-        "\trm -r -f adapters/aX/ \\\n"
-        "\t    results/a.json\n"
+        "\tcp template/justfile justfile\n"
+        "\trm -r -f adapters/aX/\\\n"
+        "\t    results/a.json pyproject.toml\n"
+        "\tcp template/check.yml .github/workflows/check.yml\n"
+        "\trm template\n"
         "check: build\n"
     )
     assert CC.parse_just_recipes(jf) == {"build", "mutate", "remove-examples", "check"}
-    assert CC.parse_remove_examples_paths(jf) == ["adapters/aX", "results/a.json"]
+    assert CC.parse_remove_examples_paths(jf) == ["adapters/aX", "results/a.json", "pyproject.toml", "template"]
     assert CC.parse_remove_examples_paths("build:\n    lake build\n") == []
 
     assert CC._strip_urls("See https://example.com/tools/fake.py now") == "See  now"
@@ -903,6 +1014,35 @@ def test_check_contracts_invariants(tmp_path: Path) -> None:
     (tmp_path / "tests" / "unit" / "foo_test.py").write_text("", encoding="utf-8")
     (tmp_path / "README.md").write_text("See `tools/` and `tools/missing.py` and `just build`.\n", encoding="utf-8")
 
+    # Without template/, CI requires only corpus checks (not remove-examples or mutate).
+    derived_ci_probs = CC.check_ci_contracts(tmp_path)
+    assert derived_ci_probs == [
+        ".github/workflows/check.yml: missing 'just check' (CI must run the same 'just check' gate as local runs)",
+        ".github/workflows/check.yml: missing 'git status --porcelain -- Gen Rules results' (CI must catch untracked generated files, not only 'git diff')",
+    ]
+    assert CC.check_derived_template(tmp_path) == []
+
+    # With template/, template CI requires remove-examples + mutate and template/* starter files are validated.
+    (tmp_path / "template").mkdir()
+    missing_tpl_probs = CC.check_derived_template(tmp_path)
+    assert missing_tpl_probs == [
+        "template/justfile: missing derived-project starter file (restore template/justfile)",
+        "template/check.yml: missing derived-project starter file (restore template/check.yml)",
+        "template/AGENTS.md: missing derived-project starter file (restore template/AGENTS.md)",
+    ]
+    (tmp_path / "template" / "justfile").write_text(
+        "build:\n    lake build\nmutate:\n    echo bad\nremove-examples:\n    echo bad\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "template" / "check.yml").write_text(
+        "name: check\nsteps:\n  - run: just remove-examples\n  - run: just mutate\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "template" / "AGENTS.md").write_text(
+        "Run `just check` and `just unknown-derived`.\nSee tools/check_contracts.py and tests/e2e and pyproject.toml.\n",
+        encoding="utf-8",
+    )
+
     probs = CC.check_all(tmp_path)
     for exact_msg in (
         "README.md: shared path 'tools/missing.py' does not exist (create 'tools/missing.py' or fix the path in README.md)",
@@ -928,6 +1068,17 @@ def test_check_contracts_invariants(tmp_path: Path) -> None:
         ".github/workflows/check.yml: missing 'git status --porcelain -- Gen Rules results' (CI must catch untracked generated files, not only 'git diff')",
         ".github/workflows/check.yml: missing 'just remove-examples' (CI must invoke 'just remove-examples' rather than duplicating rm paths)",
         ".github/workflows/check.yml: missing 'just mutate' (CI must mutation-test changed Python tools with mutmut)",
+        "template/justfile: contains template-only recipe 'mutate' (remove it so derived projects run only corpus checks)",
+        "template/justfile: contains template-only recipe 'remove-examples' (remove it so derived projects run only corpus checks)",
+        "template/AGENTS.md: references unknown just recipe 'just check' (define 'check' in template/justfile or update template/AGENTS.md to an existing recipe)",
+        "template/AGENTS.md: references unknown just recipe 'just unknown-derived' (define 'unknown-derived' in template/justfile or update template/AGENTS.md to an existing recipe)",
+        "template/check.yml: missing 'just check' (derived CI must run 'just check')",
+        "template/check.yml: missing 'git status --porcelain -- Gen Rules results' (derived CI must catch untracked generated files)",
+        "template/check.yml: contains template-only command 'just remove-examples' (remove it from derived-project CI)",
+        "template/check.yml: contains template-only command 'just mutate' (remove it from derived-project CI)",
+        "template/AGENTS.md: references template-only path 'tools/check_contracts.py' (remove it from derived-project AGENTS.md)",
+        "template/AGENTS.md: references template-only path 'tests/e2e' (remove it from derived-project AGENTS.md)",
+        "template/AGENTS.md: references template-only path 'pyproject.toml' (remove it from derived-project AGENTS.md)",
     ):
         assert exact_msg in probs, (exact_msg, probs)
     assert not any("'tools/'" in p for p in probs)
@@ -937,3 +1088,16 @@ def test_check_contracts_invariants(tmp_path: Path) -> None:
     (tmp_path / "prompts" / "01-read-source.md").unlink()
     probs_missing_01 = CC.check_prompt_placeholders(tmp_path)
     assert any(p.startswith("prompts/03-adapter.md:") for p in probs_missing_01)
+
+    # Clean template/ passes check_derived_template even if README/METHOD/start.md mention template-only recipes.
+    (tmp_path / "README.md").write_text("Run `just remove-examples` and `just mutate`.\n", encoding="utf-8")
+    (tmp_path / "METHOD.md").write_text("Run `just remove-examples`.\n", encoding="utf-8")
+    (tmp_path / "AGENTS.md").write_text("Run `just mutate`.\n", encoding="utf-8")
+    (tmp_path / "prompts" / "start.md").write_text("Run `just remove-examples`.\n", encoding="utf-8")
+    (tmp_path / "template" / "justfile").write_text("check:\n    echo ok\n", encoding="utf-8")
+    (tmp_path / "template" / "check.yml").write_text(
+        "run: just check\ngit status --porcelain -- Gen Rules results\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "template" / "AGENTS.md").write_text("Run `just check`.\n", encoding="utf-8")
+    assert CC.check_derived_template(tmp_path) == []

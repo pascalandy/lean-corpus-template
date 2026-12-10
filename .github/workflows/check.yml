@@ -53,7 +53,7 @@ jobs:
           cd "$tmp"
           just remove-examples
           find . -type d -empty -delete
-          for d in adapters blocks Gen Rules results verifications; do test ! -e "$d"; done
+          for d in adapters blocks Gen Rules results verifications template tools/check_contracts.py tests/e2e tests/model pyproject.toml; do test ! -e "$d"; done
           git init -q && git add -A
           just check
 
