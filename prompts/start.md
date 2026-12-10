@@ -35,14 +35,14 @@ Corpus:
    show the block's record in verifications/<block-id>/README.md, then
    stop.
 
-Roles: run each step from 01 on, and each run of step 04, in its own
-new agent, given only that step's prompt. The roles in CHARTER.md then
-stay apart: the adapter author never sees golden.json or step 02's
-report. Judges (step 04 run 2 and step 06) come from another model
-family than the author when you can start one; otherwise label the run
-same-family (docs/judge.md) and say so at the next gate. When you cannot
-start a separate agent, stop at that step and tell the human which
-prompt to run in a fresh session.
+Roles: run each step from 01 on, and each run of step 04, in its own new
+agent, given only that step's prompt. The roles in CHARTER.md then stay
+apart: the adapter author reads golden.json only when prompt 03 says so,
+and never sees step 02's report. Judges (step 04 run 2 and step 06) come
+from another model family than the author when you can start one;
+otherwise label the run same-family (docs/judge.md) and say so at the
+next gate. When you cannot start a separate agent, stop at that step and
+tell the human which prompt to run in a fresh session.
 
 Commit after each step, except step 02: its golden.json goes in with
 the adapter of step 03. `just check` exits 0 before every commit.
