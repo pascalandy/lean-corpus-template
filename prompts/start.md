@@ -28,12 +28,18 @@ Corpus:
 4. Replace README.md with this project's own: what the corpus is, its
    source and licence, how to run it, and a pointer to NOTICE for the
    credits. Keep LICENSE and NOTICE.
-5. Steps 01 to 04, in order. Gate 2: show the judge's verdict from
-   adapters/<adapter-name>/VERIFICATION.md and the counts from
-   results/<corpus-id>.json, then stop.
-6. Steps 05 and 06 for the block CHARTER.md records as chosen. Gate 3:
-   show the block's record in verifications/<block-id>/README.md, then
-   stop.
+5. Steps 01 to 04, in order. On a NOT DONE verdict, run the loop at the
+   end of prompts/04-verify.md once: the new step 03 agent also reads
+   adapters/<adapter-name>/VERIFICATION.md. Gate 2: show the judge's
+   verdict from that file and the counts from results/<corpus-id>.json,
+   then stop.
+6. Step 05 for the block CHARTER.md records as chosen: fill the Block
+   line of prompts/05-rules-block.md from CHARTER.md. Step 05 asks for
+   step 06 readings in its section 6. Each time the step 05 agent hands
+   one back because it cannot start it, run prompts/06-judge-block.md in
+   a new agent, then start a new step 05 agent that continues at its
+   section 6 with the verdicts. Gate 3: show the block's record in
+   verifications/<block-id>/README.md, then stop.
 
 Roles: run each step from 01 on, and each run of step 04, in its own new
 agent, given only that step's prompt. The roles in CHARTER.md then stay

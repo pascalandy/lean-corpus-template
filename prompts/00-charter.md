@@ -35,18 +35,20 @@ it.
      sources/<corpus-id>/ with their checksums), <adapter-name> (the
      folder under adapters/), <corpus-id> (a lowercase slug of letters,
      digits and hyphens such as city-building-bylaw; the folder under
-     src-data/ and the file under results/), and the corpus "name", a
-     valid Lean module name such as CityBuildingBylaw. Later prompts read
-     these names here.
+     src-data/ and the file under results/), and the corpus "name", a Lean
+     module name of ASCII letters and digits that starts with an
+     uppercase letter, such as CityBuildingBylaw. Later prompts read these
+     names here.
    - Candidate blocks: three rules blocks for step 05. Each is small and
      self-contained (one regime, one part, one control family). Give each
      a <block-id> (a lowercase slug), and say what it covers and why it is
      a good first block.
-   - Completion predicate: a numbered list of facts a verifier can check
-     without asking you, for example "every document in scope is in
-     corpus.json", "just check exits 0 from a fresh clone", "golden.json
-     holds". Each item must be checkable by running a command or
-     reading a file.
+   - Completion predicate: a numbered list of facts about the structural
+     layer (steps 01 to 04) that the step 04 verifier can check without
+     asking you; rules blocks keep their own record in step 05. For
+     example "every document in scope is in corpus.json", "just check
+     exits 0 from a fresh clone", "golden.json holds". Each item must be
+     checkable by running a command or reading a file.
    - Roles: who writes the adapter, who writes the golden file, who
      verifies, who judges. The same agent may not hold two of these roles.
    - Gaps: empty for now; later steps add to it.
