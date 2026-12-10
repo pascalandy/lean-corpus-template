@@ -14,7 +14,7 @@ The human gives the corpus itself: links to the raw source, or files. Work
 out everything else from the source. If the human also gave a purpose, use
 it.
 
-1. Read README.md and METHOD.md.
+1. Read README.md, METHOD.md and schema/corpus.schema.json.
 2. Read the source in several places (the start, the middle, the end, any
    schedules or appendices) until you can say what it is, who publishes
    it, which version it is, its licence, how many documents and sections
@@ -33,12 +33,12 @@ it.
      exclusion; an exclusion without a reason is not allowed.
    - Names: the raw source (its URL and version, or its files under
      sources/<corpus-id>/ with their checksums), <adapter-name> (the
-     folder under adapters/), <corpus-id> (a lowercase slug of letters,
-     digits and hyphens such as city-building-bylaw; the folder under
-     src-data/ and the file under results/), and the corpus "name", a Lean
-     module name of ASCII letters and digits that starts with an
-     uppercase letter, such as CityBuildingBylaw. Later prompts read these
-     names here.
+     folder under adapters/), <corpus-id> (a lowercase slug matching
+     `^[a-z0-9][a-z0-9-]*$` in schema/corpus.schema.json, such as
+     city-building-bylaw; the folder under src-data/ and the file under
+     results/), and the corpus "name", a Lean module name matching
+     `^[A-Z][A-Za-z0-9]*$` in schema/corpus.schema.json, such as
+     CityBuildingBylaw. Later prompts read these names here.
    - Candidate blocks: three rules blocks for step 05. Each is small and
      self-contained (one regime, one part, one control family). Give each
      a <block-id> (a lowercase slug), and say what it covers and why it is

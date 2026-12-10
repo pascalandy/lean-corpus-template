@@ -52,6 +52,10 @@ lint-lean:
 lint-paths:
     git ls-files | awk -F/ '{ p = ""; for (i = 1; i <= NF; i++) { p = (i > 1 ? p "/" : "") $i; if (p in seen) continue; seen[p] = 1; k = tolower(p); if (k in first) { print "differ only by case: " first[k] "  " p; bad = 1 } else first[k] = p } } END { exit bad }'
 
+# Cross-file contracts: prompt/doc paths, justfile recipes, schema patterns, step guards
+lint-contracts:
+    uv run tools/check_contracts.py
+
 # Plant known defects in temporary copies and confirm each is caught
 seeded-faults:
     uv run tools/seeded_faults.py
@@ -69,4 +73,4 @@ remove-examples:
         src-data/canada-privacy-act src-data/nist-800-53r5
 
 # Everything, from the raw sources to the kernel
-check: lint-paths fetch parse generate check-rules build golden lint-lean seeded-faults
+check: lint-paths lint-contracts fetch parse generate check-rules build golden lint-lean seeded-faults
