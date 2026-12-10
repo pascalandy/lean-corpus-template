@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # /// script
 # requires-python = ">=3.11"
+# dependencies = ["jsonschema==4.23.0"]
 # ///
 """Seeded faults: plant known defects in temporary copies and confirm
 that each layer catches its class. A layer that silently stops
@@ -34,33 +35,35 @@ Seeds:
 Exit 0 when the baseline holds and every seed is caught.
 """
 
+from __future__ import annotations
+
 import copy
 import os
 import re
 import shutil
 import subprocess
-import sys
 import tempfile
+from collections.abc import Callable
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import check_golden as G  # noqa: E402
-import check_rules as R  # noqa: E402
-import corpus as C  # noqa: E402
-import emit_lean as E  # noqa: E402
+import check_golden as G
+import check_rules as R
+import corpus as C
+import emit_lean as E
 
 FIXTURE = os.path.join(C.ROOT, "tests", "fixture")
 
 
-def lean_fails(path):
-    r = subprocess.run(["lake", "env", "lean", path], cwd=C.ROOT, capture_output=True, text=True)
+def lean_fails(path: str) -> tuple[bool, list[str]]:
+    r = subprocess.run(["lake", "env", "lean", path], check=False, cwd=C.ROOT, capture_output=True, text=True)
     return r.returncode != 0, (r.stdout + r.stderr).strip().splitlines()[:1]
 
 
-def standalone(texts, path):
+def standalone(texts: list[str], path: str) -> None:
     """Join generated Lean files into one file `lake env lean` checks
     without building Gen/ or Rules/: Gen imports dropped, since the
     file itself defines what they would import."""
-    imports, body = [], []
+    imports: list[str] = []
+    body: list[str] = []
     for text in texts:
         for line in text.splitlines():
             if not line.startswith("import "):
@@ -71,7 +74,7 @@ def standalone(texts, path):
         f.write("\n".join(imports + body) + "\n")
 
 
-def seed_text(src, dst, pattern, repl):
+def seed_text(src: str, dst: str, pattern: str, repl: str | Callable[[re.Match[str]], str]) -> None:
     with open(src, encoding="utf-8") as f:
         text = f.read()
     new, n = re.subn(pattern, repl, text, count=1)
@@ -81,14 +84,15 @@ def seed_text(src, dst, pattern, repl):
         f.write(new)
 
 
-def main():
+def main() -> int:
     corpus_json = os.path.join(FIXTURE, "corpus.json")
     corpus = C.load(corpus_json)
     golden = C.load(os.path.join(FIXTURE, "golden.json"))
     block, rules = R.load_block(os.path.join(FIXTURE, "rules.py"))
     doc = corpus["documents"][0]
     tmp = tempfile.mkdtemp(prefix="seeded-faults-")
-    baseline, results = [], []
+    baseline: list[tuple[str, bool, list[str]]] = []
+    results: list[tuple[str, bool, list[str]]] = []
     try:
         index = C.index_of(corpus)
         doc_lean, rules_lean, clean = (os.path.join(tmp, n) for n in ("doc.lean", "rules.lean", "clean.lean"))
@@ -98,8 +102,13 @@ def main():
         with open(doc_lean, encoding="utf-8") as f, open(rules_lean, encoding="utf-8") as g:
             standalone([E.index_text(corpus, index), f.read(), g.read()], clean)
 
-        r = subprocess.run(["uv", "run", os.path.join(C.ROOT, "tools", "validate_corpus.py"), corpus_json],
-                           cwd=C.ROOT, capture_output=True, text=True)
+        r = subprocess.run(
+            ["uv", "run", os.path.join(C.ROOT, "tools", "validate_corpus.py"), corpus_json],
+            check=False,
+            cwd=C.ROOT,
+            capture_output=True,
+            text=True,
+        )
         baseline.append(("schema: fixture corpus.json validates", r.returncode == 0, r.stdout.splitlines()[-1:]))
         failed, detail = lean_fails(clean)
         baseline.append(("kernel: fixture data and rules check", not failed, detail))
@@ -114,19 +123,23 @@ def main():
 
         # 2. position changed: the generator claims the target sits elsewhere
         p = os.path.join(tmp, "seed2.lean")
-        seed_text(clean, p, r'(internalRefs := \[\("[^"]*", "[^"]*", )(\d+)\)',
-                  lambda m: f"{m.group(1)}{int(m.group(2)) + 1})")
+        seed_text(
+            clean,
+            p,
+            r'(internalRefs := \[\("[^"]*", "[^"]*", )(\d+)\)',
+            lambda m: f"{m.group(1)}{int(m.group(2)) + 1})",
+        )
         results.append(("kernel: wrong reference position", *lean_fails(p)))
 
         # 3. golden: a reference target broken in a copy of corpus.json
         broken = copy.deepcopy(corpus)
-        next(r for r in broken["documents"][0]["references"] if r["kind"] == "internal")["target"] = "2999"
+        next(ref for ref in broken["documents"][0]["references"] if ref["kind"] == "internal")["target"] = "2999"
         _, problems = G.check(golden, broken)
         results.append(("golden: broken reference in corpus.json", bool(problems), problems[:1]))
 
         # 4. checker: one word of a quote changed
         seeded = copy.deepcopy(rules)
-        rule = next(r for r in seeded if " shall " in r["quote"])
+        rule = next(rl for rl in seeded if " shall " in rl["quote"])
         rule["quote"] = rule["quote"].replace(" shall ", " may ", 1)
         _, failures = R.check(block, seeded, corpus)
         results.append(("checker: wrong quote", any("quote" in x for x in failures), failures[:1]))
@@ -144,10 +157,9 @@ def main():
 
         # 7. checker: an override edge with empty words
         seeded = copy.deepcopy(rules)
-        next(r for r in seeded if r["overrides"])["overrides"][0]["words"] = ""
+        next(rl for rl in seeded if rl["overrides"])["overrides"][0]["words"] = ""
         _, failures = R.check(block, seeded, corpus)
-        results.append(("checker: empty override words", any("override words" in x for x in failures),
-                        failures[:1]))
+        results.append(("checker: empty override words", any("override words" in x for x in failures), failures[:1]))
 
         # 8. golden: an exclusion under a reason the golden file does not list
         broken = copy.deepcopy(corpus)
@@ -163,8 +175,8 @@ def main():
         print(f"{'CAUGHT' if caught else 'MISSED'}  {name}  {detail[0][:140] if detail else ''}")
     caught = sum(1 for _, c, _ in results if c)
     print(f"seeded faults: {caught} of {len(results)} caught")
-    sys.exit(0 if caught == len(results) and all(ok for _, ok, _ in baseline) else 1)
+    return 0 if caught == len(results) and all(ok for _, ok, _ in baseline) else 1
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

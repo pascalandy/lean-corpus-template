@@ -149,11 +149,10 @@ def _extract_candidate_paths(text: str, *, include_bare_in_fence: bool = False) 
         raw = (m.group(1) or m.group(2) or "").strip()
         if not raw or "://" in raw or raw.startswith("#"):
             continue
-        for tok in re.split(r"[\s,;()]+", raw):
-            tok = tok.strip("'\"`.,:;")
+        for raw_tok in re.split(r"[\s,;()]+", raw):
+            tok = raw_tok.strip("'\"`.,:;").removeprefix("../")
             if not tok or "<" in tok or ">" in tok or "*" in tok:
                 continue
-            tok = tok.removeprefix("../")
             found.append(tok)
     if include_bare_in_fence:
         _, fence = _prompt_fence(cleaned)

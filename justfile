@@ -56,6 +56,12 @@ lint-paths:
 lint-contracts:
     uv run tools/check_contracts.py
 
+# Static checks on shared Python tools and JSON Schemas
+lint-tools:
+    uvx ruff check tools tests
+    uvx --with jsonschema==4.23.0 pyright tools
+    uvx check-jsonschema --check-metaschema schema/corpus.schema.json schema/golden.schema.json
+
 # Plant known defects in temporary copies and confirm each is caught
 seeded-faults:
     uv run tools/seeded_faults.py
@@ -73,4 +79,4 @@ remove-examples:
         src-data/canada-privacy-act src-data/nist-800-53r5
 
 # Everything, from the raw sources to the kernel
-check: lint-paths lint-contracts fetch parse generate check-rules build golden lint-lean seeded-faults
+check: lint-paths lint-contracts lint-tools fetch parse generate check-rules build golden lint-lean seeded-faults

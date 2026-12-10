@@ -3,3 +3,5 @@ src-data/
 # Lake build output
 .lake/
 __pycache__/
+.pytest_cache/
+mutants/

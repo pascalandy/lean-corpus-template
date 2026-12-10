@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 # /// script
 # requires-python = ">=3.11"
+# dependencies = ["jsonschema==4.23.0"]
 # ///
-"""Golden check: the adapter must reproduce the hand-written golden
-expectations exactly. A mismatch fails the run.
+"""Golden check: validate each golden.json against schema/golden.schema.json
+and confirm the adapter reproduces every hand-written golden expectation
+exactly. A schema violation or mismatch fails the run.
 
 Usage:
   uv run tools/check_golden.py adapters/<name>/golden.json
@@ -11,57 +13,55 @@ Usage:
 The golden file is written from the raw source, before generation,
 by someone who is not the adapter's author (METHOD.md, step 02). It
 names its corpus; the check reads src-data/<corpus>/corpus.json and
-recomputes the fault lists with tools/corpus.py. Every key below is
-optional except "corpus" and "documents"; a key that is present is
-compared exactly.
-
-{
-  "corpus": "<corpus id>",
-  "author": "<role and model family; not the adapter author>",
-  "method": "<how the expectations were derived>",
-  "documents": {
-    "<document id>": {
-      "sectionCount": 91,
-      "placeholderCount": 0,
-      "definitions": ["<every defined term; compared as a set>"],
-      "referenceCounts": {"internal": 2, "external": 71, "definition": 26},
-      "faults": {
-        "internal": [["<site>", "<target>"]],
-        "external": [],
-        "definition": []
-      },
-      "excludedCounts": {"<reason>": 59},
-      "sections": [
-        {"ctx": "body", "label": "8",
-         "subdivisions": ["ss:(1)", "ss:(2)", "p:(a)"],
-         "placeholder": false,
-         "textStartsWith": "8 (1) Personal information"}
-      ]
-    }
-  }
-}
-
-Fault lists compare as multisets (order ignored, repeats counted).
-excludedCounts compares every reason the golden file or corpus.json
-names; a reason the golden file omits expects 0.
+recomputes the fault lists with tools/corpus.py. Fault lists compare
+as multisets (order ignored, repeats counted). excludedCounts compares
+every reason the golden file or corpus.json names; a reason the golden
+file omits expects 0.
 """
+
+from __future__ import annotations
 
 import json
 import os
 import sys
 from collections import Counter
+from typing import Any
+
+import jsonschema
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import corpus as C  # noqa: E402
+import corpus as C
 
 
-def check(golden, corpus=None):
-    corpus = corpus or C.load(C.corpus_path(golden["corpus"]))
-    index = C.index_of(corpus)
-    docs = {d["id"]: d for d in corpus["documents"]}
-    problems, n = [], 0
+def _load_schema() -> dict[str, Any]:
+    with open(os.path.join(C.ROOT, "schema", "golden.schema.json"), encoding="utf-8") as f:
+        return json.load(f)
 
-    def cmp(where, want, got):
+
+def validate_golden_schema(golden: Any) -> list[str]:
+    schema = _load_schema()
+    validator = jsonschema.Draft202012Validator(
+        schema,
+        format_checker=jsonschema.Draft202012Validator.FORMAT_CHECKER,
+    )
+    return [
+        f"schema: {'/'.join(map(str, e.absolute_path))}: {e.message} "
+        "(fix golden.json to match schema/golden.schema.json)"
+        for e in validator.iter_errors(golden)
+    ]
+
+
+def check(golden: dict[str, Any], corpus: dict[str, Any] | None = None) -> tuple[int, list[str]]:
+    schema_errors = validate_golden_schema(golden)
+    if schema_errors:
+        return len(schema_errors), schema_errors
+    loaded: dict[str, Any] = C.load(C.corpus_path(golden["corpus"])) if corpus is None else corpus
+    index = C.index_of(loaded)
+    docs = {d["id"]: d for d in loaded["documents"]}
+    problems: list[str] = []
+    n = 0
+
+    def cmp(where: str, want: Any, got: Any) -> None:
         nonlocal n
         n += 1
         if want != got:
@@ -76,53 +76,57 @@ def check(golden, corpus=None):
         if "sectionCount" in exp:
             cmp(f"{did} sectionCount", exp["sectionCount"], len(doc["sections"]))
         if "placeholderCount" in exp:
-            cmp(f"{did} placeholderCount", exp["placeholderCount"],
-                sum(1 for s in doc["sections"] if s.get("placeholder")))
+            cmp(
+                f"{did} placeholderCount",
+                exp["placeholderCount"],
+                sum(1 for s in doc["sections"] if s.get("placeholder")),
+            )
         if "definitions" in exp:
-            want, got = set(exp["definitions"]), set(doc["definitions"])
-            cmp(f"{did} definitions missing", [], sorted(want - got))
-            cmp(f"{did} definitions extra", [], sorted(got - want))
+            want_defs, got_defs = set(exp["definitions"]), set(doc["definitions"])
+            cmp(f"{did} definitions missing", [], sorted(want_defs - got_defs))
+            cmp(f"{did} definitions extra", [], sorted(got_defs - want_defs))
         if "referenceCounts" in exp:
-            got = Counter(r["kind"] for r in doc["references"])
+            got_refs = Counter(r["kind"] for r in doc["references"])
             for k, v in exp["referenceCounts"].items():
-                cmp(f"{did} referenceCounts.{k}", v, got.get(k, 0))
+                cmp(f"{did} referenceCounts.{k}", v, got_refs.get(k, 0))
         if "faults" in exp:
             f = C.faults(doc, index)
             for k, rows in exp["faults"].items():
-                want = Counter(tuple(r) for r in rows)
-                got = Counter(f[k])
-                cmp(f"{did} faults.{k} missing", [], sorted((want - got).elements()))
-                cmp(f"{did} faults.{k} extra", [], sorted((got - want).elements()))
+                want_f = Counter(tuple(r) for r in rows)
+                got_f = Counter(f[k])
+                cmp(f"{did} faults.{k} missing", [], sorted((want_f - got_f).elements()))
+                cmp(f"{did} faults.{k} extra", [], sorted((got_f - want_f).elements()))
         if "excludedCounts" in exp:
-            want = exp["excludedCounts"]
-            got = Counter(x["reason"] for x in doc.get("excluded", []))
-            for k in sorted(want.keys() | got.keys()):
-                cmp(f"{did} excludedCounts.{k}", want.get(k, 0), got.get(k, 0))
+            want_ex = exp["excludedCounts"]
+            got_ex = Counter(x["reason"] for x in doc.get("excluded", []))
+            for k in sorted(want_ex.keys() | got_ex.keys()):
+                cmp(f"{did} excludedCounts.{k}", want_ex.get(k, 0), got_ex.get(k, 0))
         by_id = {(s["ctx"], s["label"]): s for s in doc["sections"]}
         for s in exp.get("sections", []):
             key = (s["ctx"], s["label"])
-            got = by_id.get(key)
-            if got is None:
+            got_sec = by_id.get(key)
+            if got_sec is None:
                 n += 1
                 problems.append(f"{did} section {key}: missing")
                 continue
             if "subdivisions" in s:
-                cmp(f"{did} {key} subdivisions", s["subdivisions"], got["subdivisions"])
+                cmp(f"{did} {key} subdivisions", s["subdivisions"], got_sec["subdivisions"])
             if "placeholder" in s:
-                cmp(f"{did} {key} placeholder", s["placeholder"], bool(got.get("placeholder")))
+                cmp(f"{did} {key} placeholder", s["placeholder"], bool(got_sec.get("placeholder")))
             if "textStartsWith" in s:
                 n += 1
-                if not got["text"].startswith(s["textStartsWith"]):
-                    problems.append(f"{did} {key} text starts {got['text'][:80]!r}")
+                if not got_sec["text"].startswith(s["textStartsWith"]):
+                    problems.append(f"{did} {key} text starts {got_sec['text'][:80]!r}")
     return n, problems
 
 
-def main():
-    if len(sys.argv) < 2:
+def main(argv: list[str] | None = None) -> int:
+    args = sys.argv[1:] if argv is None else argv
+    if not args:
         print("0 golden files: nothing to check")
-        return
+        return 0
     bad = 0
-    for path in sys.argv[1:]:
+    for path in args:
         with open(path, encoding="utf-8") as f:
             golden = json.load(f)
         n, problems = check(golden)
@@ -130,8 +134,8 @@ def main():
             print(" -", p)
         print(f"{path}: {n - len(problems)} of {n} expectations hold")
         bad += len(problems)
-    sys.exit(1 if bad else 0)
+    return 1 if bad else 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
