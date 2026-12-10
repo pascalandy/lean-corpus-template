@@ -10,10 +10,11 @@ Usage:
   uv run tools/validate_corpus.py src-data/<corpus-id>/corpus.json
 
 Extra checks: document ids are unique and map to distinct Lean module
-names (`Doc_<ident>`); (ctx, label) is unique inside each document
-(numbering may restart per context, never inside one); every reference
-site is "frontmatter", "<ctx>:" (context front matter) or the
-"<ctx>:<label>" of a section of its document. Exit 1 on any failure.
+names (`Doc_<ident>`); every reference site is "frontmatter", "<ctx>:"
+(context front matter) or the "<ctx>:<label>" of a section of its
+document. Duplicate (ctx, label) section identities are valid corpus
+data (real sources sometimes carry drafting duplicates) and are reported
+in `results/<corpus>.json` by `tools/emit_lean.py`. Exit 1 on any failure.
 """
 
 from __future__ import annotations
@@ -66,16 +67,8 @@ def validate(corpus: Any) -> list[str]:
             )
         else:
             seen_idents[mod] = did
-        seen_sec: set[tuple[str, str]] = set()
         sites: set[str] = {"frontmatter"}
         for s in d["sections"]:
-            key = (s["ctx"], s["label"])
-            if key in seen_sec:
-                problems.append(
-                    f"{did}: duplicate section identity {key} "
-                    "(use a distinct ctx or label in the adapter)"
-                )
-            seen_sec.add(key)
             sites.add(f"{s['ctx']}:{s['label']}")
         for r in d["references"]:
             site = r["site"]

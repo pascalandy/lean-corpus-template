@@ -251,10 +251,10 @@ def check(
     if doc is None:
         return loaded, [f"document {block['document']!r} not in corpus {block['corpus']!r}"]
 
-    by_ctx_label: dict[tuple[str, str], str] = {}
+    by_ctx_label: dict[tuple[str, str], list[str]] = {}
     by_label: dict[str, list[tuple[str, str]]] = {}
     for s in doc["sections"]:
-        by_ctx_label[(s["ctx"], s["label"])] = s["text"]
+        by_ctx_label.setdefault((s["ctx"], s["label"]), []).append(s["text"])
         by_label.setdefault(s["label"], []).append((s["ctx"], s["text"]))
 
     failures: list[str] = []
@@ -309,14 +309,14 @@ def check(
                 f"for provision {r['provision']!r} (rename id per docs/rule-shape.md)"
             )
 
-        text: str | None = None
+        texts: list[str] | None = None
         if "ctx" in r:
             ctx = r["ctx"]
             if not isinstance(ctx, str) or not ctx:
                 failures.append(f"{rid}: ctx must be a non-empty string")
             else:
-                text = by_ctx_label.get((ctx, r["section"]))
-                if text is None:
+                texts = by_ctx_label.get((ctx, r["section"]))
+                if not texts:
                     failures.append(
                         f"{rid}: section ({ctx!r}, {r['section']!r}) not in {block['document']}"
                     )
@@ -324,20 +324,26 @@ def check(
             matches = by_label.get(r["section"])
             if not matches:
                 failures.append(f"{rid}: section {r['section']!r} not in {block['document']}")
-            elif len(matches) > 1:
-                ctxs = [c for c, _ in matches]
-                failures.append(
-                    f"{rid}: section {r['section']!r} exists in multiple contexts {ctxs} "
-                    "(add 'ctx' to the rule to disambiguate)"
-                )
             else:
-                text = matches[0][1]
+                distinct_ctxs = list(dict.fromkeys(c for c, _ in matches))
+                if len(distinct_ctxs) > 1:
+                    failures.append(
+                        f"{rid}: section {r['section']!r} exists in multiple contexts {distinct_ctxs} "
+                        "(add 'ctx' to the rule to disambiguate)"
+                    )
+                else:
+                    texts = [t for _, t in matches]
 
-        if text is not None and isinstance(r["quote"], str) and r["quote"] and r["quote"] not in text:
-            failures.append(
-                f"{rid}: quote is not a verbatim substring of section {r['section']} "
-                "(copy exact text from src-data/<corpus>/corpus.json)"
-            )
+        override_texts = texts
+        if texts is not None and isinstance(r["quote"], str) and r["quote"]:
+            matching_texts = [t for t in texts if r["quote"] in t]
+            if matching_texts:
+                override_texts = matching_texts
+            else:
+                failures.append(
+                    f"{rid}: quote is not a verbatim substring of section {r['section']} "
+                    "(copy exact text from src-data/<corpus>/corpus.json)"
+                )
 
         overrides = r["overrides"]
         if not isinstance(overrides, list):
@@ -364,7 +370,7 @@ def check(
                 failures.append(f"{rid}: empty override target (name the overridden provision or outside text)")
             if not isinstance(o["words"], str) or not o["words"]:
                 failures.append(f"{rid}: empty override words for {o['target']!r}")
-            elif text is not None and o["words"] not in text:
+            elif override_texts is not None and not any(o["words"] in t for t in override_texts):
                 failures.append(
                     f"{rid}: override words for {o['target']!r} are not a verbatim substring of section {r['section']}"
                 )

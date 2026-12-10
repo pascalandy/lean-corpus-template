@@ -97,6 +97,12 @@ def test_validate_corpus_cli_accepts_fixture_frontmatter_and_sectionless_schedul
     assert VC.main([str(p)]) == 0
     assert capsys.readouterr().out == "fixture: valid (1 documents, 3 sections)\n"
 
+    dup_corpus = _copy_fixture_corpus()
+    dup_corpus["documents"][0]["sections"].append(copy.deepcopy(dup_corpus["documents"][0]["sections"][0]))
+    p_dup = _write_json(tmp_path / "dup.json", dup_corpus)
+    assert VC.main([str(p_dup)]) == 0
+    assert capsys.readouterr().out == "fixture: valid (1 documents, 4 sections)\n"
+
 
 def test_validate_corpus_cli_rejects_bad_usage_invalid_corpora_and_caps_at_50(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
@@ -127,9 +133,8 @@ def test_validate_corpus_cli_rejects_bad_usage_invalid_corpora_and_caps_at_50(
     assert lines == [
         " - colliding Lean module 'Doc_F_1' for document ids 'F-1' and 'F.1' (change one document id so alphanumeric characters differ)",
         " - duplicate document id 'F-1' (give each document a unique id in corpus.json)",
-        " - F-1: duplicate section identity ('body', '1') (use a distinct ctx or label in the adapter)",
         " - F-1: reference site 'body:999' is no section (use 'frontmatter', '<ctx>:', or '<ctx>:<label>' of an existing section)",
-        f"{p2}: 4 problems",
+        f"{p2}: 3 problems",
     ]
 
     many_bad = _copy_fixture_corpus()
@@ -245,6 +250,7 @@ def test_emit_lean_cli_writes_exact_gen_and_results_and_rejects_collisions(
                 "definitions": 1,
                 "references": {"internal": 1, "external": 2, "definition": 1},
                 "faults": {"internal": [], "external": [["body:3", "EXT-MISS"]], "definition": []},
+                "duplicates": [],
                 "excluded": {"table": 2},
             }
         ],
@@ -253,10 +259,15 @@ def test_emit_lean_cli_writes_exact_gen_and_results_and_rejects_collisions(
     assert "Fixture §1" in summary_text
 
     alt_root = tmp_path / "alt"
-    docs_alt, nf_alt = EL.emit_corpus(_copy_fixture_corpus(), root=alt_root)
+    dup_c = _copy_fixture_corpus()
+    dup_c["documents"][0]["sections"].append(copy.deepcopy(dup_c["documents"][0]["sections"][1]))
+    docs_alt, nf_alt = EL.emit_corpus(dup_c, root=alt_root)
     assert nf_alt == 0 and len(docs_alt) == 1
+    assert docs_alt[0]["duplicates"] == [["body", "2"]]
     assert (alt_root / "Gen" / "Fixture" / "Doc_F_1.lean").exists()
-    assert (alt_root / "results" / "fixture.json").exists()
+    assert json.loads((alt_root / "results" / "fixture.json").read_text(encoding="utf-8"))["documents"][0]["duplicates"] == [
+        ["body", "2"]
+    ]
 
     coll = _copy_fixture_corpus()
     coll["documents"].append(copy.deepcopy(coll["documents"][0]))
@@ -284,7 +295,7 @@ def test_check_golden_cli_zero_inputs_valid_multi_file_and_schema_failures(
 
     monkeypatch.setattr(sys, "argv", ["check_golden.py", str(FIXTURE / "golden.json")])
     assert CG.main() == 0
-    assert capsys.readouterr().out == f"{FIXTURE / 'golden.json'}: 12 of 12 expectations hold\n"
+    assert capsys.readouterr().out == f"{FIXTURE / 'golden.json'}: 14 of 14 expectations hold\n"
 
     bad_g = _copy_fixture_golden()
     bad_g["documents"]["F-1"]["sectionCounts"] = 3
@@ -296,7 +307,7 @@ def test_check_golden_cli_zero_inputs_valid_multi_file_and_schema_failures(
     )
     assert g_lines[0].endswith("(fix golden.json to match schema/golden.schema.json)")
     assert f"{gp}: 0 of 1 expectations hold" in g_lines
-    assert f"{FIXTURE / 'golden.json'}: 12 of 12 expectations hold" in g_lines
+    assert f"{FIXTURE / 'golden.json'}: 14 of 14 expectations hold" in g_lines
 
 
 def test_check_rules_cli_zero_inputs_check_only_render_and_multi_block_failures(
@@ -532,7 +543,7 @@ def test_seeded_faults_standalone_seed_text_and_main(
     assert "sectionCounts" not in loaded_by_name["golden.json"]["documents"]["F-1"]
     assert loaded_rules_ref[1]["defLinks"] == ["F-1-REC"]
 
-    assert len(g_calls) == 4
+    assert len(g_calls) == 5
     assert g_calls[0][1] is not None
     assert g_calls[1][1] is not None
     assert g_calls[1][1]["documents"][0]["references"][0]["target"] == "2999"
@@ -541,6 +552,12 @@ def test_seeded_faults_standalone_seed_text_and_main(
     assert g_calls[2][1]["documents"][0]["excluded"] == [{"reason": "seeded", "what": "section"}]
     assert g_calls[3][0]["documents"]["F-1"]["sectionCounts"] == 3
     assert "excluded" not in g_calls[3][1]["documents"][0] if g_calls[3][1] is not None else False
+    assert g_calls[4][0]["documents"]["F-1"]["sectionCount"] == 4
+    assert loaded_by_name["golden.json"]["documents"]["F-1"]["sectionCount"] == 3
+    assert g_calls[4][1] is not None
+    assert len(g_calls[4][1]["documents"][0]["sections"]) == 4
+    assert g_calls[4][1]["documents"][0]["sections"][3]["label"] == "2"
+    assert len(loaded_by_name["corpus.json"]["documents"][0]["sections"]) == 3
 
     assert len(r_calls) == 6
     assert r_calls[1][1][1]["quote"] == "A keeper may retain every record."
@@ -568,7 +585,8 @@ def test_seeded_faults_standalone_seed_text_and_main(
     assert sf_lines[12].startswith("CAUGHT  checker: bad rule id format  BADID: rule id 'BADID'")
     assert sf_lines[13].startswith("CAUGHT  checker: missing defLink  F-2-1: uses defined term")
     assert sf_lines[14].startswith("CAUGHT  golden: unknown golden.json key  schema: documents/F-1:")
-    assert sf_lines[15] == "seeded faults: 11 of 11 caught"
+    assert sf_lines[15].startswith("CAUGHT  golden: duplicate section identity  F-1 duplicates extra:")
+    assert sf_lines[16] == "seeded faults: 12 of 12 caught"
 
     def broken_baseline_run(cmd: list[str], **kwargs: Any) -> subprocess.CompletedProcess[str]:
         if cmd[:3] == ["lake", "env", "lean"]:
@@ -596,7 +614,14 @@ def test_seeded_faults_standalone_seed_text_and_main(
     assert SF.main() == 1
     missed_out = capsys.readouterr().out
     assert "MISSED  kernel: broken internal reference  " in missed_out
-    assert "seeded faults: 8 of 11 caught" in missed_out
+    assert "seeded faults: 9 of 12 caught" in missed_out
+
+    monkeypatch.setattr(SF.subprocess, "run", fake_run)
+    monkeypatch.setattr(SF.V, "validate", lambda _c: ["unexpected validation failure"])
+    assert SF.main() == 1
+    val_fail_out = capsys.readouterr().out
+    assert "MISSED  golden: duplicate section identity  unexpected validation failure" in val_fail_out
+    assert "seeded faults: 11 of 12 caught" in val_fail_out
 
 
 def test_cli_subprocess_smoke() -> None:

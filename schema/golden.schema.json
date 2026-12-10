@@ -80,6 +80,10 @@
             "definition": { "$ref": "#/$defs/faultList" }
           }
         },
+        "duplicates": {
+          "description": "Expected duplicate section identities as [ctx, label] pairs (compared as a set).",
+          "$ref": "#/$defs/duplicateList"
+        },
         "excludedCounts": {
           "description": "Expected count of excluded items per reason string; omitted reasons expect 0.",
           "type": "object",
@@ -94,6 +98,16 @@
     },
     "faultList": {
       "description": "List of [site, target] fault pairs.",
+      "type": "array",
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": { "type": "string" }
+      }
+    },
+    "duplicateList": {
+      "description": "List of [ctx, label] duplicate section identities.",
       "type": "array",
       "items": {
         "type": "array",

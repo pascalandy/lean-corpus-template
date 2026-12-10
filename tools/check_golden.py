@@ -97,19 +97,34 @@ def check(golden: dict[str, Any], corpus: dict[str, Any] | None = None) -> tuple
                 got_f = Counter(f[k])
                 cmp(f"{did} faults.{k} missing", [], sorted((want_f - got_f).elements()))
                 cmp(f"{did} faults.{k} extra", [], sorted((got_f - want_f).elements()))
+        if "duplicates" in exp:
+            want_dups = {(r[0], r[1]) for r in exp["duplicates"]}
+            got_dups = set(C.duplicate_sections(doc))
+            cmp(f"{did} duplicates missing", [], sorted(want_dups - got_dups))
+            cmp(f"{did} duplicates extra", [], sorted(got_dups - want_dups))
         if "excludedCounts" in exp:
             want_ex = exp["excludedCounts"]
             got_ex = Counter(x["reason"] for x in doc.get("excluded", []))
             for k in sorted(want_ex.keys() | got_ex.keys()):
                 cmp(f"{did} excludedCounts.{k}", want_ex.get(k, 0), got_ex.get(k, 0))
-        by_id = {(s["ctx"], s["label"]): s for s in doc["sections"]}
+        by_id: dict[tuple[str, str], list[dict[str, Any]]] = {}
+        for sec in doc["sections"]:
+            by_id.setdefault((sec["ctx"], sec["label"]), []).append(sec)
         for s in exp.get("sections", []):
             key = (s["ctx"], s["label"])
-            got_sec = by_id.get(key)
-            if got_sec is None:
+            got_secs = by_id.get(key)
+            if not got_secs:
                 n += 1
                 problems.append(f"{did} section {key}: missing")
                 continue
+            if len(got_secs) > 1:
+                n += 1
+                problems.append(
+                    f"{did} section {key}: ambiguous ({len(got_secs)} sections share this identity; "
+                    "check it via 'duplicates' instead)"
+                )
+                continue
+            got_sec = got_secs[0]
             if "subdivisions" in s:
                 cmp(f"{did} {key} subdivisions", s["subdivisions"], got_sec["subdivisions"])
             if "placeholder" in s:

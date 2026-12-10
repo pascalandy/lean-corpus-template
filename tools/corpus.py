@@ -86,3 +86,16 @@ def faults(doc: dict[str, Any], index: list[str]) -> dict[str, list[tuple[str, s
         lst = lists[k]
         res[k] = [(s, tg) for s, tg, p in rows if not (p < len(lst) and lst[p] == tg)]
     return res
+
+
+def duplicate_sections(doc: dict[str, Any]) -> list[tuple[str, str]]:
+    """Section identities (ctx, label) that appear more than once in doc,
+    sorted and deduplicated. Executable check only (not proved in Lean)."""
+    seen: set[tuple[str, str]] = set()
+    dups: set[tuple[str, str]] = set()
+    for s in doc["sections"]:
+        key = (s["ctx"], s["label"])
+        if key in seen:
+            dups.add(key)
+        seen.add(key)
+    return sorted(dups)
