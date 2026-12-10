@@ -1,29 +1,35 @@
 # AGENTS.md
 
-How to change and run this repository. `README.md` says what it is; `METHOD.md` says how a corpus goes from source to Lean.
+Commands, enforced rules, and layout for this repository. Read `README.md` for scope and `METHOD.md` for the seven-step workflow.
 
-## Run
+## Commands
 
-- `just check` runs everything from the raw sources: fetch, parse, validate, generate, check rules, `lake build`, golden, lint, seeded faults. It must exit 0 before any commit
-- CI runs `just check`, then fails if `git status --porcelain -- Gen Rules results` prints anything: commit regenerated files, new ones included, with the change that caused them
-- Python runs with `uv run <script>` (each script carries its own inline header). Lean comes from `lean-toolchain` through elan
+- `just check`: run all local checks before every commit
+- `just mutate [base]`: run `mutmut` on changed `tools/*.py` files against `base` (default `origin/main`)
+- `uv run <script>`: run a Python tool directly (Lean comes from `lean-toolchain` through elan)
 
-## Rules
+## Rule Table
 
-- Never edit `Gen/`, `Rules/` or `results/` by hand. Change the adapter, the rules data or the tool, then regenerate
-- Never use `sorry` or `native_decide`. Proofs are `decide` only (`just lint-lean` enforces it)
-- Shared parts (`Corpus/`, `tools/`, `schema/`, `justfile`, `.github/`) must stay corpus-neutral. A change that only one corpus needs belongs in its adapter or its rules file
-- A change to an adapter's behaviour changes its `MODEL.md` in the same commit. A changed golden expectation needs a dated entry in the golden file's `rulings`
-- The author of an adapter or a rules block does not verify or judge it (`METHOD.md`, three guards). Second readings go to a separate agent, ideally from another model family, with only the packet `prompts/06-judge-block.md` names
-- A new verified finding becomes an entry in `docs/error-patterns.md`
-- Docs and prompts are in English
-- Keep it small: add machinery only when a real corpus needs it, and write a short proposal first for a new rule kind, field or check
+| Rule | Enforced by |
+|---|---|
+| Regenerate `Gen/`, `Rules/`, and `results/` instead of editing them by hand; commit regenerated files | `.github/workflows/check.yml` (`git status --porcelain -- Gen Rules results` after `just check`) |
+| Use `decide` only in Lean proofs; do not use `sorry` or `native_decide` | `just lint-lean` (in `just check` and CI) |
+| Keep shared paths (`Corpus/`, `tools/`, `schema/`, `justfile`, `.github/`, `prompts/`, `docs/`, `tests/`, `pyproject.toml`) corpus-neutral | `.github/workflows/check.yml` (`just remove-examples && just check`) and `just lint-contracts` |
+| Do not track two paths that differ only by letter case | `just lint-paths` (in `just check` and CI) |
+| Keep `corpus.json` and `golden.json` valid against `schema/corpus.schema.json` and `schema/golden.schema.json` | `just validate`, `just golden`, and `just lint-tools` (in `just check` and CI) |
+| Keep `blocks/*.py` valid (keys, rule ID shape, verbatim quotes, override words, definition closure, formulas) | `just check-rules` and `just seeded-faults` (in `just check` and CI) |
+| Keep prompts, docs, schemas, `justfile`, and CI aligned (valid recipes, existing shared paths, no local example paths in prompts, schema patterns, step guards) | `just lint-contracts` (in `just check` and CI) |
+| Keep Python tools and tests lint-clean and type-checked | `just lint-tools` (`ruff`, `pyright`, `check-jsonschema`, in `just check` and CI) |
+| Default new tests to end-to-end tests in `tests/e2e/`; place model and property tests in `tests/model/`; keep shared fixture data in `tests/fixture/`; omit weak unit tests | `just test` (in `just check` and CI) and `just mutate` / CI `mutate` job (`mutmut` fails on any surviving mutant in changed `tools/*.py` or `# pragma: no mutate` without `# <reason>`; gap: `mutmut` does not report kills per test like Stryker's `coveredBy`/`killedBy`) |
+| Update `adapters/<name>/MODEL.md` in the same commit as adapter behavior changes, and add a dated `rulings` entry when changing a golden expectation | Human / PR review (no automated check) |
+| Use an independent agent to verify an adapter or judge a rules block; send second-reading judges another model family and only the packet `prompts/06-judge-block.md` names | Human / workflow gate (`METHOD.md`, no automated check) |
+| Add each new verified error class to `docs/error-patterns.md` | Human / PR review (no automated check) |
+| Write docs and prompts in English, and write a short proposal before adding a rule kind, field, or check | Human / PR review (no automated check) |
 
-## Where things live
+## Layout
 
-- `CHARTER.md` at the root: the project's charter. Its Names section gives the names the prompts use. Each example keeps its own charter in its adapter folder, because the template holds two corpora
-- `adapters/<name>/`: `fetch.py`, `parse.py`, `MODEL.md`, `golden.json`, `verification-report.md`, `VERIFICATION.md`
-- `blocks/<block-id>.py`: one rules block; `verifications/<block-id>/`: its readings
-- `src-data/`: raw sources and `corpus.json` files, gitignored
-- `sources/<corpus-id>/`: the files of a corpus published nowhere, committed; its `fetch.py` copies them into `src-data/`
-- `tests/fixture/`: a tiny corpus, golden file and rules block that `tools/seeded_faults.py` plants its faults in; shared, never deleted
+- `CHARTER.md`: project charter at root; each bundled example keeps its charter in its adapter folder
+- `adapters/<name>/`: adapter scripts, `MODEL.md`, `golden.json`, and verification records
+- `blocks/<block-id>.py` and `verifications/<block-id>/`: rules data and second readings
+- `sources/<corpus-id>/`: committed raw files for unpublished corpora; `src-data/`: gitignored working sources and `corpus.json`
+- `tests/e2e/`, `tests/model/`, and `tests/fixture/`: shared end-to-end tests, model tests, and seeded-fault fixture
