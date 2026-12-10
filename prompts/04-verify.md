@@ -13,7 +13,7 @@ from the adapter's outputs alone.
 
 Read CHARTER.md (the completion predicate), METHOD.md,
 adapters/<adapter-name>/MODEL.md, and golden.json. Do not read the
-adapter's parse.py until step 3.
+adapter's parse.py until step 4.
 
 1. Recount. Write your own small parser in a scratch folder outside the
    repository. From the raw source, recount documents, sections,

@@ -2,7 +2,7 @@
 
 Use this for the second reading of a block (step 05 calls it), or to add one more judge to a finished block. Run it in a fresh session, ideally with a model from a different family than the one that drafted the block: a model judging its own family's output flags far less. Adapted from `docs/judge-prompt.md` and `docs/lawyer-agent.md` of lean-canadian-law; the full procedure is in [docs/judge.md](../docs/judge.md).
 
-Prepare a packet folder with exactly three files: the block's rules file, the full text of its provisions copied from `src-data/<corpus-id>/corpus.json`, and `docs/rule-shape.md`. For a re-judge after a fix cycle, add the first verdicts and the drafter's dispositions. Then copy the fence.
+Prepare a packet folder with exactly three files: the block's rules file, the full text of its provisions copied from `src-data/<corpus-id>/corpus.json`, and `docs/rule-shape.md`. For a re-judge after a fix cycle, add the first verdicts and the drafter's dispositions. Keep the packet folder outside the repository. The output path is `verifications/<block-id>/reading-<n>-<model>.json`, as in the examples. Then copy the fence.
 
 ```
 You are a judge: an independent second reader of one encoded rules block.

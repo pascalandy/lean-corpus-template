@@ -61,8 +61,10 @@ The drafting run must not do the second reading. Start a separate agent,
 preferably from another model family, with prompts/06-judge-block.md and
 only three inputs: the rules file, the full text of the block's provisions
 from corpus.json, and docs/rule-shape.md. It must not see your notes or
-reasoning. If you cannot start a separate run, save everything and tell
-the human: "Start a fresh session with prompts/06-judge-block.md".
+reasoning. If you cannot start a separate run, save everything and hand
+back to whoever started you, the human or an orchestrator: "Run
+prompts/06-judge-block.md in a fresh session, then continue step 05 at
+section 6 with its verdicts".
 
 For each finding: fix it, or dismiss it with a written reason. Re-render,
 then have the changed rules re-judged by a new separate run that receives
