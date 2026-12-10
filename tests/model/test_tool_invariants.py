@@ -361,6 +361,42 @@ def test_check_rules_strict_schema_ctx_definition_closure_and_exact_render(
         "F-2-2: override words for '2(1)' are not a verbatim substring of section 2"
         in CR.check(block, split_rules, dup_corpus)[1]
     )
+    # Two duplicate sections sharing the same quote: every override must come from one common section.
+    shared_quote_corpus = copy.deepcopy(C.load(FIXTURE / "corpus.json"))
+    shared_quote_corpus["documents"][0]["sections"][1]["text"] = (
+        "2 (1) A keeper shall retain every record. (2) Shared clause. First override only."
+    )
+    shared_quote_corpus["documents"][0]["sections"].append(
+        {
+            "ctx": "body",
+            "label": "2",
+            "text": "2 (1) A keeper shall retain every record. (2) Shared clause. Second override only. Third override too.",
+            "subdivisions": [],
+        }
+    )
+    split_overrides_rules = copy.deepcopy(CR.load_block(FIXTURE / "rules.py")[1])
+    split_overrides_rules[2]["quote"] = "Shared clause."
+    split_overrides_rules[2]["overrides"] = [
+        {"kind": "exception", "target": "2(1)", "words": "First override only."},
+        {"kind": "subjectTo", "target": "3", "words": "Second override only."},
+    ]
+    assert CR.check(block, split_overrides_rules, shared_quote_corpus)[1] == [
+        "F-2-2: override words for '3' are not a verbatim substring of section 2"
+    ]
+    same_dup_overrides_rules = copy.deepcopy(split_overrides_rules)
+    same_dup_overrides_rules[2]["overrides"] = [
+        {"kind": "exception", "target": "2(1)", "words": "Second override only."},
+        {"kind": "subjectTo", "target": "3", "words": "Third override too."},
+    ]
+    assert CR.check(block, same_dup_overrides_rules, shared_quote_corpus)[1] == []
+    first_bad_second_good_rules = copy.deepcopy(split_overrides_rules)
+    first_bad_second_good_rules[2]["overrides"] = [
+        {"kind": "exception", "target": "2(1)", "words": "missing override"},
+        {"kind": "subjectTo", "target": "3", "words": "Second override only."},
+    ]
+    assert CR.check(block, first_bad_second_good_rules, shared_quote_corpus)[1] == [
+        "F-2-2: override words for '2(1)' are not a verbatim substring of section 2"
+    ]
     explicit_ctx_rules = copy.deepcopy(CR.load_block(FIXTURE / "rules.py")[1])
     explicit_ctx_rules[1]["ctx"] = "body"
     assert CR.check(block, explicit_ctx_rules, dup_corpus)[1] == []

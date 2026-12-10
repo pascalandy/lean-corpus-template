@@ -370,10 +370,14 @@ def check(
                 failures.append(f"{rid}: empty override target (name the overridden provision or outside text)")
             if not isinstance(o["words"], str) or not o["words"]:
                 failures.append(f"{rid}: empty override words for {o['target']!r}")
-            elif override_texts is not None and not any(o["words"] in t for t in override_texts):
-                failures.append(
-                    f"{rid}: override words for {o['target']!r} are not a verbatim substring of section {r['section']}"
-                )
+            elif override_texts is not None:
+                matched_texts = [t for t in override_texts if o["words"] in t]
+                if matched_texts:
+                    override_texts = matched_texts
+                else:
+                    failures.append(
+                        f"{rid}: override words for {o['target']!r} are not a verbatim substring of section {r['section']}"
+                    )
 
         def_links = r.get("defLinks", [])
         if not isinstance(def_links, list):
