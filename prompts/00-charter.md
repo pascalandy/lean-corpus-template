@@ -33,12 +33,15 @@ it.
      exclusion; an exclusion without a reason is not allowed.
    - Names: the raw source (its URL and version, or its files under
      sources/<corpus-id>/ with their checksums), <adapter-name> (the
-     folder under adapters/), <corpus-id> (the folder under src-data/ and
-     the file under results/), and the corpus "name", a valid Lean module
-     name such as CityBuildingBylaw. Later prompts read these names here.
+     folder under adapters/), <corpus-id> (a lowercase slug of letters,
+     digits and hyphens such as city-building-bylaw; the folder under
+     src-data/ and the file under results/), and the corpus "name", a
+     valid Lean module name such as CityBuildingBylaw. Later prompts read
+     these names here.
    - Candidate blocks: three rules blocks for step 05. Each is small and
-     self-contained (one regime, one part, one control family). Say what
-     each covers and why it is a good first block.
+     self-contained (one regime, one part, one control family). Give each
+     a <block-id> (a lowercase slug), and say what it covers and why it is
+     a good first block.
    - Completion predicate: a numbered list of facts a verifier can check
      without asking you, for example "every document in scope is in
      corpus.json", "just check exits 0 from a fresh clone", "golden.json

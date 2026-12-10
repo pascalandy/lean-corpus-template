@@ -11,7 +11,8 @@ run any adapter code (adapters/*/parse.py), nor any generated output
 them.
 
 Read only:
-- the Names section of CHARTER.md: <adapter-name> and the raw source
+- the Names section of CHARTER.md: <adapter-name>, <corpus-id> and the
+  raw source
 - the raw source
 - adapters/<adapter-name>/MODEL.md: follow its rules exactly; they define
   what counts as a section, a reference, a definition and a fault

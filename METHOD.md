@@ -1,6 +1,6 @@
 # The method
 
-Seven steps take a corpus from its raw source to kernel-checked Lean. Each step has a prompt in `prompts/` for any coding agent that can run shell commands and edit files (Claude, Codex, or another). [`prompts/start.md`](prompts/start.md) runs them all from the corpus alone. To run one step by hand, copy its prompt: the names in angle brackets come from the Names section of `CHARTER.md`. You do not need to know Lean. The agent does not need to know this project: each prompt says what to read.
+Seven steps take a corpus from its raw source to kernel-checked Lean. Each step has a prompt in `prompts/` for any coding agent that can run shell commands and edit files (Claude, Codex, or another). [`prompts/start.md`](prompts/start.md) runs them all from the corpus alone. To run one step by hand, copy its prompt: the corpus and adapter names in angle brackets come from the Names section of `CHARTER.md`. You do not need to know Lean. The agent does not need to know this project: each prompt says what to read.
 
 The method is Richardson Dackam's, from [lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) and its provincial siblings, which follow Lexifina's [lean-us-law](https://github.com/lexifina/lean-us-law). This file generalises it from "law" and "Act" to "corpus" and "document".
 
