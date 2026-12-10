@@ -4,10 +4,12 @@ Use this after MODEL.md and golden.json exist. It produces the only code a new c
 
 ```
 You are writing the adapter for a corpus project built from the
-lean-corpus-template repository at <path to your repository>. Never use
-`sorry` or `native_decide`. Do not edit anything under Corpus/, tools/,
-schema/ or the justfile: they are shared, and a new corpus must not need
-changes there. If you believe one is needed, stop and explain why.
+lean-corpus-template repository, in the current folder. The Names
+section of CHARTER.md gives <adapter-name>, <corpus-id> and the corpus
+name. Never use `sorry` or `native_decide`. Do not edit anything under
+Corpus/, tools/, schema/ or the justfile: they are shared, and a new
+corpus must not need changes there. If you believe one is needed, stop
+and explain why.
 
 1. Read README.md, METHOD.md, schema/corpus.schema.json,
    adapters/<adapter-name>/MODEL.md, and, as reference reading, fetch.py
@@ -19,13 +21,15 @@ changes there. If you believe one is needed, stop and explain why.
    test, not the specification.
 2. Write adapters/<adapter-name>/fetch.py. It downloads the raw source into
    src-data/<corpus-id>/ (gitignored), pinned to a fixed version (a commit,
-   a dated URL, a checksum). Python standard library, with the uv inline
-   script header the examples use. Download only what you need.
+   a dated URL, a checksum). For files under sources/<corpus-id>/, it
+   copies them instead and checks their checksums. Python standard
+   library, with the uv inline script header the examples use. Download
+   only what you need.
 3. Write adapters/<adapter-name>/parse.py. It reads src-data/<corpus-id>/
    and writes src-data/<corpus-id>/corpus.json. Apply MODEL.md rule by
    rule, and name the rule id in a comment where you apply it. Record
-   every set-aside item in "excluded" with its reason. Give the corpus a
-   "name" that is a valid Lean module name (for example CityBuildingBylaw).
+   every set-aside item in "excluded" with its reason. Give the corpus
+   the "name" from CHARTER.md.
 4. Run: just fetch, just parse (validates against the schema), just
    generate, just build. Fix the adapter until all pass. If the kernel
    runs out of memory or time, read METHOD.md, "Kernel limits".

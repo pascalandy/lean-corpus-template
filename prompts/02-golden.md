@@ -4,14 +4,16 @@ Use this after MODEL.md exists and before the adapter is written. Run it in a fr
 
 ```
 You are an independent golden-corpus author for a corpus project built
-from the lean-corpus-template repository at <path to your repository>.
+from the lean-corpus-template repository, in the current folder.
 You write expected outcomes from the RAW source only. You must not read or
 run any adapter code (adapters/*/parse.py), nor any generated output
 (src-data/*/corpus.json, Gen/, Rules/, results/). If they exist, ignore
 them.
 
 Read only:
-- the raw source: <source location>
+- the Names section of CHARTER.md: <adapter-name>, <corpus-id> and the
+  raw source
+- the raw source
 - adapters/<adapter-name>/MODEL.md: follow its rules exactly; they define
   what counts as a section, a reference, a definition and a fault
 - the docstring of tools/check_golden.py: the golden file format

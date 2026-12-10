@@ -5,7 +5,7 @@
 # files; every generated document's reference theorems and every
 # rules block's theorems kernel-check; no sorry or native_decide;
 # every seeded fault is caught; and, while the examples exist, a copy
-# with them deleted (README step 2) still passes `just check`.
+# with them deleted (`just remove-examples`) still passes `just check`.
 
 name: check
 
@@ -38,19 +38,21 @@ jobs:
             printf 'Regenerated files differ from the commit:\n%s\n' "$changes"
             exit 1
           fi
-      - name: A copy with the examples deleted (README step 2) passes just check
-        # Runs only while the examples exist: in a repo made from the
-        # template, README step 2 has deleted them, and the rm line
-        # would delete the user's own blocks and generated files.
-        # The rm line is README step 2. Deleting the empty folders then
-        # leaves the tree a commit and a fresh clone would; git init and
-        # git add give lint-paths the tracked paths a user's repo has.
+      - name: A copy with the examples deleted (just remove-examples) passes just check
+        # Runs only while the examples exist: a repo made from the
+        # template has already deleted them, so the copy would test
+        # nothing new. Deleting the empty folders then leaves the tree a
+        # commit and a fresh clone would. The for loop fails when an
+        # example file survives remove-examples, which leaves its folder
+        # non-empty. git init and git add give lint-paths the tracked
+        # paths a user's repo has.
         if: hashFiles('adapters/canada-justice-xml/parse.py', 'adapters/nist-oscal/parse.py') != ''
         run: |
           tmp=$(mktemp -d)
           git archive HEAD | tar -x -C "$tmp"
           cd "$tmp"
-          rm -rf adapters/canada-justice-xml/ adapters/nist-oscal/ blocks/*.py Gen/* Rules/* results/* verifications/*
+          just remove-examples
           find . -type d -empty -delete
+          for d in adapters blocks Gen Rules results verifications; do test ! -e "$d"; done
           git init -q && git add -A
           just check

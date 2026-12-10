@@ -2,14 +2,15 @@
 
 Use this for each block of rules (one regime, one part, one control family). Adapted from `docs/contributor-prompt.md` of lean-canadian-law: a drafted first pass, a full independent second reading, golden cases, and a kernel-checked Lean file.
 
-Name the block in the first line, then copy the fence.
+Name the block in the first line, for example one of the candidate blocks in `CHARTER.md`, then copy the fence.
 
 ```
 Block: <block-id>, <what it covers, for example "sections 4 to 8 of
 document P-21" or "control AC-2 and its enhancements">
 
 You are encoding one rules block for a corpus project built from the
-lean-corpus-template repository at <path to your repository>. Work through
+lean-corpus-template repository, in the current folder. The Names
+section of CHARTER.md gives <corpus-id>. Work through
 the steps in order. Do not skip a step, do not weaken a check to make it
 pass, and never use `sorry` or `native_decide`. If a step cannot be done,
 stop and report where and why, in plain language.
