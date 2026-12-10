@@ -151,6 +151,9 @@ mutate base="origin/main":
     total = sum(counts.values())
     killed = counts["killed"]
     print(f"mutate: {killed} of {total} mutants killed ({dict(counts)})")
+    if total == 0:
+        print("ERROR: mutmut reported 0 mutants for changed files", file=sys.stderr)
+        sys.exit(1)
     for mod in sorted(by_mod):
         mc = by_mod[mod]
         print(f"  tools/{mod}.py: {mc['killed']}/{sum(mc.values())} killed ({dict(mc)})")

@@ -343,7 +343,7 @@ def test_check_rules_strict_schema_ctx_definition_closure_and_exact_render(
             "statement": "Defines document.",
             "conditions": [],
             "overrides": [],
-            "quote": "In this document",
+            "quote": "document",
         }
     )
     corpus["documents"][0]["definitions"].append("document")
@@ -405,6 +405,32 @@ def test_check_rules_strict_schema_ctx_definition_closure_and_exact_render(
     assert not any("'RECORD'" in x for x in closure_fails)
     assert not any("'body_only_param'" in x for x in closure_fails)
     assert not any(x.startswith("F-1-a-OK:") for x in closure_fails)
+
+    # Unicode word boundaries & case folding (S6) and definiendum-only attribution (S2 / Opus #1)
+    assert CR._term_in_text("act", "réact") is False
+    assert CR._term_in_text("État", "état") is True
+    assert CR._term_in_text("shíshálh", "SHÍSHÁLH") is True
+    assert CR._defined_term_in_quote(["record", "writing"], "RECORD means any information kept in writing") == "record"
+    assert (
+        CR._defined_term_in_quote(["record", "RECORD book"], "In this Policy, 'record book' means a ledger.")
+        == "RECORD book"
+    )
+    assert CR._defined_term_in_quote(["record"], "The purpose of this Act is to protect every record.") is None
+
+    definiens_corpus = copy.deepcopy(C.load(FIXTURE / "corpus.json"))
+    definiens_corpus["documents"][0]["definitions"].append("writing")
+    definiens_corpus["documents"][0]["sections"][1]["text"] = "writing is required for every record."
+    definiens_corpus["documents"][0]["references"].append(
+        {"kind": "definition", "site": "body:2", "target": "writing"}
+    )
+    definiens_rules = copy.deepcopy(rules)
+    definiens_rules[1]["quote"] = "writing is required for every record."
+    _, df_writing = CR.check(block, definiens_rules, definiens_corpus)
+    assert (
+        "F-2-1: quote cites unencoded definition 'writing' not named in statement "
+        "(name 'writing' as a gap in statement or add a definition rule and defLink per docs/rule-shape.md)"
+        in df_writing
+    )
 
     bad_types_rules = copy.deepcopy(rules)
     bad_types_rules.extend(
@@ -791,7 +817,8 @@ def test_check_contracts_invariants(tmp_path: Path) -> None:
     assert CC.parse_remove_examples_paths("build:\n    lake build\n") == []
 
     assert CC._strip_urls("See https://example.com/tools/fake.py now") == "See  now"
-    assert CC._prompt_fence("no fence here") == ("no fence here", "")
+    assert CC._prompt_fences("no fence here") == ("no fence here", [])
+    assert CC._prompt_fences("head\n```\nf1\n```\nmid\n```\nf2\n```\n```\nunclosed") == ("head\n", ["\nf1\n", "\nf2\n"])
     assert CC._numbered_steps("1. First\n   cont\n\n   after\nplain\n2. Second") == {
         1: "First\n   cont\n\n   after",
         2: "Second",
@@ -801,7 +828,10 @@ def test_check_contracts_invariants(tmp_path: Path) -> None:
         "Adapted from `tools/upstream.py` of lean-canadian-law and ` ` and `ftp://host/x` and [sec](#a).\n"
         "Use `'../README.md.', ';', (<x, y>, z*); X/fileX.`.\n"
         "```\n"
-        "See adapters/aX/fileX.\n"
+        "See adapters/aX/fileX: and https://example.com/a/b.\n"
+        "```\n"
+        "```\n"
+        "Second fence tools/second.py:\n"
         "```\n"
     )
     assert CC._extract_candidate_paths(sample_text) == ["README.md", "X/fileX"]
@@ -809,17 +839,29 @@ def test_check_contracts_invariants(tmp_path: Path) -> None:
         "README.md",
         "X/fileX",
         "adapters/aX/fileX",
+        "tools/second.py",
     ]
 
     assert CC.check_all(tmp_path) == ["justfile: missing from repository root (restore justfile)"]
 
     (tmp_path / "justfile").write_text(jf, encoding="utf-8")
+    assert CC.check_schema_sync(tmp_path) == []
     (tmp_path / "schema").mkdir()
     (tmp_path / "schema" / "corpus.schema.json").write_text(
         '{"properties":{"id":{"pattern":"^[a-z]+$"},"name":{"pattern":"^[A-Z]+$"}}}',
         encoding="utf-8",
     )
-    assert CC.check_schema_sync(tmp_path) == []
+    (tmp_path / "schema" / "golden.schema.json").write_text(
+        '{"properties":{"corpus":{"pattern":"^[a-z0-9]+$"}}}',
+        encoding="utf-8",
+    )
+    assert CC.check_schema_sync(tmp_path) == [
+        (
+            "schema/golden.schema.json: corpus pattern '^[a-z0-9]+$' differs from "
+            "schema/corpus.schema.json id pattern '^[a-z]+$' "
+            "(update schema/golden.schema.json properties.corpus.pattern to '^[a-z]+$')"
+        )
+    ]
 
     (tmp_path / "prompts").mkdir()
     (tmp_path / "prompts" / "00-charter.md").write_text("no schema ref", encoding="utf-8")
@@ -827,9 +869,15 @@ def test_check_contracts_invariants(tmp_path: Path) -> None:
         "```\nIntro\n1. Use <corpus-id>\n1. Repeat list\n```",
         encoding="utf-8",
     )
+    (tmp_path / "prompts" / "02-golden.md").write_text(
+        "```\nIntro <adapter-name> <corpus-id>\n1. Read golden.json\n```",
+        encoding="utf-8",
+    )
     (tmp_path / "prompts" / "03-adapter.md").write_text("```\nIntro\n1. Use <adapter-name>\n2. Done\n```", encoding="utf-8")
     (tmp_path / "prompts" / "04-verify.md").write_text(
-        "```\nIntro\n1. Use <adapter-name>. Do not read parse.py until step 9.\n2. Done\n```",
+        "```\nIntro\n1. Use <adapter-name>. Do not read parse.py until step 9.\n2. Done\n```\n"
+        "## Run 2\n"
+        "```\nRun 2 intro. Do not read golden.json until step 5.\n1. Check tools/missing_run2.py:\n```",
         encoding="utf-8",
     )
     (tmp_path / "prompts" / "05-rules-block.md").write_text(
@@ -837,21 +885,33 @@ def test_check_contracts_invariants(tmp_path: Path) -> None:
         encoding="utf-8",
     )
     (tmp_path / "prompts" / "06-judge-block.md").write_text(
-        "Short setup.\n```\nUse <packet folder> and <output path>\n```",
+        "Short setup.\n```\nUse <packet\nfolder> and <output path>\n```",
         encoding="utf-8",
     )
     (tmp_path / "prompts" / "start.md").write_text("empty start", encoding="utf-8")
     (tmp_path / ".github" / "workflows").mkdir(parents=True)
     (tmp_path / ".github" / "workflows" / "check.yml").write_text("name: check\n", encoding="utf-8")
     (tmp_path / "tools").mkdir()
+    (tmp_path / "tests" / "e2e").mkdir(parents=True)
+    (tmp_path / "tests" / "model").mkdir(parents=True)
+    (tmp_path / "tests" / "fixture").mkdir(parents=True)
+    (tmp_path / "tests" / "unit").mkdir(parents=True)
+    (tmp_path / "tests" / "e2e" / "test_ok.py").write_text("", encoding="utf-8")
+    (tmp_path / "tests" / "model" / "ok_test.py").write_text("", encoding="utf-8")
+    (tmp_path / "tests" / "fixture" / "rules.py").write_text("", encoding="utf-8")
+    (tmp_path / "tests" / "test_stray.py").write_text("", encoding="utf-8")
+    (tmp_path / "tests" / "unit" / "foo_test.py").write_text("", encoding="utf-8")
     (tmp_path / "README.md").write_text("See `tools/` and `tools/missing.py` and `just build`.\n", encoding="utf-8")
 
     probs = CC.check_all(tmp_path)
     for exact_msg in (
         "README.md: shared path 'tools/missing.py' does not exist (create 'tools/missing.py' or fix the path in README.md)",
+        "prompts/04-verify.md: shared path 'tools/missing_run2.py' does not exist (create 'tools/missing_run2.py' or fix the path in prompts/04-verify.md)",
         "prompts/05-rules-block.md: local example path 'adapters/aX/' is deleted by 'just remove-examples' (link the upstream URL in pascalandy/lean-corpus-template instead)",
         "prompts/00-charter.md: does not reference schema/corpus.schema.json (read schema/corpus.schema.json in step 1 so naming rules stay synced)",
         "prompts/00-charter.md: missing schema pattern '^[a-z]+$' for corpus 'id' (copy exact pattern '^[a-z]+$' from schema/corpus.schema.json)",
+        "schema/golden.schema.json: corpus pattern '^[a-z0-9]+$' differs from schema/corpus.schema.json id pattern '^[a-z]+$' (update schema/golden.schema.json properties.corpus.pattern to '^[a-z]+$')",
+        "prompts/02-golden.md: does not reference schema/golden.schema.json (add schema/golden.schema.json to the Read only list in prompts/02-golden.md)",
         "prompts/01-read-source.md: body uses <corpus-id> without listing it in the prompt intro (add <corpus-id> to the Names / Read only lines before step 1 in prompts/01-read-source.md)",
         "prompts/03-adapter.md: body uses <adapter-name> without listing it in the prompt intro (add <adapter-name> to the Names / Read only lines before step 1 in prompts/03-adapter.md)",
         "prompts/04-verify.md: body uses <adapter-name> without listing it in the prompt intro (add <adapter-name> to the Names / Read only lines before step 1 in prompts/04-verify.md)",
@@ -861,6 +921,9 @@ def test_check_contracts_invariants(tmp_path: Path) -> None:
         "prompts/06-judge-block.md: fence uses <output path> without explaining 'output path' in the setup header (document it above the code fence in prompts/06-judge-block.md)",
         "prompts/start.md: missing reference to prompts/00-charter.md (wire prompts/00-charter.md into prompts/start.md)",
         "prompts/04-verify.md: ordering guard says 'until step 9' for 'parse.py', but step 9 does not mention 'parse.py' (update the step number in prompts/04-verify.md to match the numbered step that reads 'parse.py')",
+        "prompts/04-verify.md: ordering guard says 'until step 5' for 'golden.json', but step 5 does not mention 'golden.json' (update the step number in prompts/04-verify.md to match the numbered step that reads 'golden.json')",
+        "tests/test_stray.py: test file outside tests/e2e/ or tests/model/ (move tests/test_stray.py into tests/e2e/ or tests/model/ per AGENTS.md)",
+        "tests/unit/foo_test.py: test file outside tests/e2e/ or tests/model/ (move tests/unit/foo_test.py into tests/e2e/ or tests/model/ per AGENTS.md)",
         ".github/workflows/check.yml: missing 'just check' (CI must run the same 'just check' gate as local runs)",
         ".github/workflows/check.yml: missing 'git status --porcelain -- Gen Rules results' (CI must catch untracked generated files, not only 'git diff')",
         ".github/workflows/check.yml: missing 'just remove-examples' (CI must invoke 'just remove-examples' rather than duplicating rm paths)",
@@ -868,3 +931,9 @@ def test_check_contracts_invariants(tmp_path: Path) -> None:
     ):
         assert exact_msg in probs, (exact_msg, probs)
     assert not any("'tools/'" in p for p in probs)
+    assert not any("test_ok.py" in p or "ok_test.py" in p or "rules.py" in p for p in probs)
+
+    # Deleting 01-read-source.md must continue checking later prompts (02..05) rather than breaking.
+    (tmp_path / "prompts" / "01-read-source.md").unlink()
+    probs_missing_01 = CC.check_prompt_placeholders(tmp_path)
+    assert any(p.startswith("prompts/03-adapter.md:") for p in probs_missing_01)

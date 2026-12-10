@@ -138,8 +138,17 @@ def rule_id_ok(rule_id: str, provision: str) -> bool:
     return re.fullmatch(r"[A-Za-z0-9]+-" + re.escape(flat) + r"(?:-[A-Za-z0-9]+)?", rule_id) is not None
 
 
+DEFINIENDUM_PREFIX_RE = re.compile(r"^(?:\s*in\s+this\s+[^,]+,)?[\s\"'‘’“”]*", re.IGNORECASE)
+
+
 def _term_in_text(term: str, text: str) -> bool:
-    return bool(re.search(r"(?a)(?<!\w)" + re.escape(term) + r"(?!\w)", text, re.IGNORECASE))
+    return bool(re.search(r"(?<!\w)" + re.escape(term) + r"(?!\w)", text, re.IGNORECASE))
+
+
+def _defined_term_in_quote(doc_defs: list[str], quote: str) -> str | None:
+    head = DEFINIENDUM_PREFIX_RE.sub("", quote)
+    matches = [t for t in doc_defs if re.match(re.escape(t) + r"(?!\w)", head, re.IGNORECASE)]
+    return max(matches, key=len) if matches else None
 
 
 def _check_definition_closure(
@@ -151,9 +160,9 @@ def _check_definition_closure(
     block_def_terms: dict[str, list[str]] = {}
     for r in valid_rules:
         if r["kind"] == "definition" and isinstance(r["quote"], str):
-            for t in doc_defs:
-                if _term_in_text(t, r["quote"]):
-                    block_def_terms.setdefault(t.lower(), []).append(r["id"])
+            defined = _defined_term_in_quote(doc_defs, r["quote"])
+            if defined is not None:
+                block_def_terms.setdefault(defined.lower(), []).append(r["id"])
 
     sec_def_refs: dict[tuple[str | None, str], set[str]] = {}
     for ref in doc["references"]:

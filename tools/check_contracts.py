@@ -61,7 +61,7 @@ RECIPE_RE = re.compile(r"^([A-Za-z0-9][A-Za-z0-9_-]*)(?:\s[^:]*)?:(?!=)")
 JUST_CMD_RE = re.compile(r"(?<![A-Za-z0-9_/-])just\s+([a-z][a-z0-9-]*(?:\s+[a-z][a-z0-9-]*)*)")
 NON_RECIPE_TOKENS = {"the", "a", "an", "to", "for", "with", "from", "in", "on", "of", "one", "that", "as", "by", "or", "and", "it", "not", "only", "once", "yet", "now", "when", "then", "also", "still", "runs", "fails", "exits"}
 PATH_TOKEN_RE = re.compile(r"`([^`\n]+)`|\]\(([^)\n]+)\)")
-BARE_PATH_RE = re.compile(r"(?<![A-Za-z0-9_./:-])([A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)+)(?![A-Za-z0-9_./:-])")
+BARE_PATH_RE = re.compile(r"(?<![A-Za-z0-9_./:-])([A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)+)(?![A-Za-z0-9_./-]|://)")
 UPSTREAM_CTX_RE = re.compile(r"\s+(?:and\s+`[^`\n]+`\s+)?(?:of|in)\s+\[?lean-[a-z-]+-law\b")
 UNTIL_STEP_RE = re.compile(
     r"Do not read[^.]*?\b([A-Za-z0-9_.-]+\.(?:py|json|md))\b[^.]*?\buntil step (\d+)\b",
@@ -151,11 +151,12 @@ def _extract_candidate_paths(text: str, *, include_bare_in_fence: bool = False) 
                 continue
             found.append(tok)
     if include_bare_in_fence:
-        _, fence = _prompt_fence(cleaned)
-        for m in BARE_PATH_RE.finditer(fence):
-            tok = m.group(1).strip(".,:;")
-            if tok not in found:
-                found.append(tok)
+        _, fences = _prompt_fences(cleaned)
+        for fence in fences:
+            for m in BARE_PATH_RE.finditer(fence):
+                tok = m.group(1).strip(".,:;")
+                if tok not in found:
+                    found.append(tok)
     return found
 
 
@@ -187,31 +188,47 @@ def check_shared_paths(root: Path, example_paths: list[str]) -> list[str]:
 def check_schema_sync(root: Path) -> list[str]:
     problems: list[str] = []
     schema_path = root / "schema" / "corpus.schema.json"
-    charter_path = root / "prompts" / "00-charter.md"
-    if not schema_path.exists() or not charter_path.exists():
+    if not schema_path.exists():
         return problems
     schema = json.loads(C.read_text(schema_path))
-    charter = C.read_text(charter_path)
-    if "schema/corpus.schema.json" not in charter:
-        problems.append(
-            "prompts/00-charter.md: does not reference schema/corpus.schema.json "
-            "(read schema/corpus.schema.json in step 1 so naming rules stay synced)"
-        )
-    for field in ("id", "name"):
-        pat = schema["properties"][field]["pattern"]
-        if pat not in charter:
+    charter_path = root / "prompts" / "00-charter.md"
+    if charter_path.exists():
+        charter = C.read_text(charter_path)
+        if "schema/corpus.schema.json" not in charter:
             problems.append(
-                f"prompts/00-charter.md: missing schema pattern {pat!r} for corpus '{field}' "
-                f"(copy exact pattern {pat!r} from schema/corpus.schema.json)"
+                "prompts/00-charter.md: does not reference schema/corpus.schema.json "
+                "(read schema/corpus.schema.json in step 1 so naming rules stay synced)"
+            )
+        for field in ("id", "name"):
+            pat = schema["properties"][field]["pattern"]
+            if pat not in charter:
+                problems.append(
+                    f"prompts/00-charter.md: missing schema pattern {pat!r} for corpus '{field}' "
+                    f"(copy exact pattern {pat!r} from schema/corpus.schema.json)"
+                )
+    golden_schema_path = root / "schema" / "golden.schema.json"
+    if golden_schema_path.exists():
+        golden_schema = json.loads(C.read_text(golden_schema_path))
+        want_pat = schema["properties"]["id"]["pattern"]
+        got_pat = golden_schema["properties"]["corpus"]["pattern"]
+        if got_pat != want_pat:
+            problems.append(
+                f"schema/golden.schema.json: corpus pattern {got_pat!r} differs from "
+                f"schema/corpus.schema.json id pattern {want_pat!r} "
+                f"(update schema/golden.schema.json properties.corpus.pattern to {want_pat!r})"
+            )
+        golden_prompt_path = root / "prompts" / "02-golden.md"
+        if golden_prompt_path.exists() and "schema/golden.schema.json" not in C.read_text(golden_prompt_path):
+            problems.append(
+                "prompts/02-golden.md: does not reference schema/golden.schema.json "
+                "(add schema/golden.schema.json to the Read only list in prompts/02-golden.md)"
             )
     return problems
 
 
-def _prompt_fence(text: str) -> tuple[str, str]:
+def _prompt_fences(text: str) -> tuple[str, list[str]]:
     parts = text.split("```")
-    if len(parts) < 3:
-        return text, ""
-    return parts[0], parts[1]
+    return parts[0], parts[1 : len(parts) - 1 : 2]
 
 
 def check_prompt_placeholders(root: Path) -> list[str]:
@@ -230,29 +247,31 @@ def check_prompt_placeholders(root: Path) -> list[str]:
         p_path = root / "prompts" / p_name
         if not p_path.exists():
             continue
-        _, fence = _prompt_fence(C.read_text(p_path))
-        intro = fence.partition("\n1.")[0]
-        for ph in CHARTER_PLACEHOLDERS:
-            if ph in fence and ph not in charter_text:
+        _, fences = _prompt_fences(C.read_text(p_path))
+        for fence in fences:
+            intro = fence.partition("\n1.")[0]
+            for ph in CHARTER_PLACEHOLDERS:
+                if ph in fence and ph not in charter_text:
+                    problems.append(
+                        f"prompts/{p_name}: uses {ph} which prompts/00-charter.md never defines "
+                        f"(declare {ph} in prompts/00-charter.md)"
+                    )
+                if ph in ("<adapter-name>", "<corpus-id>") and ph in fence and ph not in intro:
+                    problems.append(
+                        f"prompts/{p_name}: body uses {ph} without listing it in the prompt intro "
+                        f"(add {ph} to the Names / Read only lines before step 1 in prompts/{p_name})"
+                    )
+            if "golden.json" in fence and "<corpus-id>" not in intro:
                 problems.append(
-                    f"prompts/{p_name}: uses {ph} which prompts/00-charter.md never defines "
-                    f"(declare {ph} in prompts/00-charter.md)"
+                    f"prompts/{p_name}: references golden.json without listing <corpus-id> in the prompt intro "
+                    f"(add <corpus-id> to the Names / Read only lines in prompts/{p_name} so golden.json sets 'corpus')"
                 )
-            if ph in ("<adapter-name>", "<corpus-id>") and ph in fence and ph not in intro:
-                problems.append(
-                    f"prompts/{p_name}: body uses {ph} without listing it in the prompt intro "
-                    f"(add {ph} to the Names / Read only lines before step 1 in prompts/{p_name})"
-                )
-        if "golden.json" in fence and "<corpus-id>" not in intro:
-            problems.append(
-                f"prompts/{p_name}: references golden.json without listing <corpus-id> in the prompt intro "
-                f"(add <corpus-id> to the Names / Read only lines in prompts/{p_name} so golden.json sets 'corpus')"
-            )
     judge_path = root / "prompts" / "06-judge-block.md"
     if judge_path.exists():
-        header, fence = _prompt_fence(C.read_text(judge_path))
+        header, fences = _prompt_fences(C.read_text(judge_path))
+        norm_fences = [" ".join(f.split()) for f in fences]
         for ph, needle in (("<packet folder>", "packet folder"), ("<output path>", "output path")):
-            if ph in fence and needle not in header.lower():
+            if any(ph in f for f in norm_fences) and needle not in header.lower():
                 problems.append(
                     f"prompts/06-judge-block.md: fence uses {ph} without explaining '{needle}' in the setup header "
                     "(document it above the code fence in prompts/06-judge-block.md)"
@@ -291,17 +310,37 @@ def check_step_order_guards(root: Path) -> list[str]:
         return problems
     for path in sorted(prompts_dir.glob("*.md")):
         rel = path.relative_to(root).as_posix()
-        _, fence = _prompt_fence(C.read_text(path))
-        steps = _numbered_steps(fence)
-        for m in UNTIL_STEP_RE.finditer(fence):
-            artifact, step_num = m.group(1), int(m.group(2))
-            step_body = steps.get(step_num)
-            if step_body is None or artifact not in step_body:
-                problems.append(
-                    f"{rel}: ordering guard says 'until step {step_num}' for '{artifact}', "
-                    f"but step {step_num} does not mention '{artifact}' "
-                    f"(update the step number in {rel} to match the numbered step that reads '{artifact}')"
-                )
+        _, fences = _prompt_fences(C.read_text(path))
+        for fence in fences:
+            steps = _numbered_steps(fence)
+            for m in UNTIL_STEP_RE.finditer(fence):
+                artifact, step_num = m.group(1), int(m.group(2))
+                step_body = steps.get(step_num)
+                if step_body is None or artifact not in step_body:
+                    problems.append(
+                        f"{rel}: ordering guard says 'until step {step_num}' for '{artifact}', "
+                        f"but step {step_num} does not mention '{artifact}' "
+                        f"(update the step number in {rel} to match the numbered step that reads '{artifact}')"
+                    )
+    return problems
+
+
+def check_test_layout(root: Path) -> list[str]:
+    problems: list[str] = []
+    tests_dir = root / "tests"
+    if not tests_dir.is_dir():
+        return problems
+    for path in sorted(tests_dir.rglob("*.py")):
+        name = path.name
+        if not (name.startswith("test_") or name.endswith("_test.py")):
+            continue
+        rel_tests = path.relative_to(tests_dir)
+        if len(rel_tests.parts) < 2 or rel_tests.parts[0] not in ("e2e", "model"):
+            rel = path.relative_to(root).as_posix()
+            problems.append(
+                f"{rel}: test file outside tests/e2e/ or tests/model/ "
+                f"(move {rel} into tests/e2e/ or tests/model/ per AGENTS.md)"
+            )
     return problems
 
 
@@ -335,6 +374,7 @@ def check_all(root: Path) -> list[str]:
     problems.extend(check_schema_sync(root))
     problems.extend(check_prompt_placeholders(root))
     problems.extend(check_step_order_guards(root))
+    problems.extend(check_test_layout(root))
     problems.extend(check_ci_contracts(root))
     return problems
 
