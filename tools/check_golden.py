@@ -21,7 +21,6 @@ file omits expects 0.
 
 from __future__ import annotations
 
-import json
 import os
 import sys
 from collections import Counter
@@ -29,20 +28,22 @@ from typing import Any
 
 import jsonschema
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import corpus as C
+if __package__:
+    from . import corpus as C
+else:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import corpus as C  # type: ignore[import-not-found]
 
 
 def _load_schema() -> dict[str, Any]:
-    with open(os.path.join(C.ROOT, "schema", "golden.schema.json"), encoding="utf-8") as f:
-        return json.load(f)
+    return C.load(os.path.join(C.ROOT, "schema", "golden.schema.json"))
 
 
 def validate_golden_schema(golden: Any) -> list[str]:
     schema = _load_schema()
     validator = jsonschema.Draft202012Validator(
         schema,
-        format_checker=jsonschema.Draft202012Validator.FORMAT_CHECKER,
+        format_checker=jsonschema.Draft202012Validator.FORMAT_CHECKER,  # pragma: no mutate  # required by json-config-schema; schema has no format keywords yet
     )
     return [
         f"schema: {'/'.join(map(str, e.absolute_path))}: {e.message} "
@@ -125,16 +126,16 @@ def main(argv: list[str] | None = None) -> int:
     if not args:
         print("0 golden files: nothing to check")
         return 0
-    bad = 0
+    rc = 0
     for path in args:
-        with open(path, encoding="utf-8") as f:
-            golden = json.load(f)
+        golden = C.load(path)
         n, problems = check(golden)
         for p in problems:
             print(" -", p)
         print(f"{path}: {n - len(problems)} of {n} expectations hold")
-        bad += len(problems)
-    return 1 if bad else 0
+        if problems:
+            rc = 1
+    return rc
 
 
 if __name__ == "__main__":

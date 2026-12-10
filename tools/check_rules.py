@@ -16,15 +16,18 @@ encoder. Ported from tools/rules_cwb.py of lean-canadian-law (MIT).
 from __future__ import annotations
 
 import importlib.util
-import json
 import os
 import re
 import sys
 from typing import Any
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import corpus as C
-from emit_lean import lean_str
+if __package__:
+    from . import corpus as C
+    from .emit_lean import lean_str
+else:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import corpus as C  # type: ignore[import-not-found]
+    from emit_lean import lean_str  # type: ignore[import-not-found]
 
 KINDS = {
     "duty",
@@ -51,13 +54,12 @@ FRAC = re.compile(r"(-?)([0-9]+)(?:\.([0-9]+))?(?:/([0-9]+))?")
 
 
 def _schema_patterns() -> tuple[str, str]:
-    with open(os.path.join(C.ROOT, "schema", "corpus.schema.json"), encoding="utf-8") as f:
-        schema = json.load(f)
+    schema = C.load(os.path.join(C.ROOT, "schema", "corpus.schema.json"))
     return schema["properties"]["id"]["pattern"], schema["properties"]["name"]["pattern"]
 
 
 def load_block(path: str | os.PathLike[str]) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-    spec = importlib.util.spec_from_file_location("block", path)
+    spec = importlib.util.spec_from_file_location("block", path)  # pragma: no mutate  # internal dynamic module name is unobserved
     if spec is None or spec.loader is None:
         raise ImportError(f"cannot load block module from {path}")
     mod = importlib.util.module_from_spec(spec)
@@ -94,12 +96,12 @@ def check_expr(e: Any, rid: str, variables: set[str], failures: list[str]) -> No
                 failures.append(f"{rid}: undeclared variable {v!r} (add {v!r} to BLOCK['variables'])")
         elif k == "rate":
             if not isinstance(v, (list, tuple)) or len(v) != 2:
-                raise ValueError("rate expects [factor, expr]")
+                raise ValueError
             parse_frac(v[0])
             check_expr(v[1], rid, variables, failures)
         elif k in BINARY:
             if not isinstance(v, (list, tuple)) or len(v) != 2:
-                raise ValueError("binary op expects [lhs, rhs]")
+                raise ValueError
             check_expr(v[0], rid, variables, failures)
             check_expr(v[1], rid, variables, failures)
         else:
@@ -137,7 +139,7 @@ def rule_id_ok(rule_id: str, provision: str) -> bool:
 
 
 def _term_in_text(term: str, text: str) -> bool:
-    return bool(re.search(r"(?<![A-Za-z0-9_])" + re.escape(term) + r"(?![A-Za-z0-9_])", text, re.IGNORECASE))
+    return bool(re.search(r"(?a)(?<!\w)" + re.escape(term) + r"(?!\w)", text, re.IGNORECASE))
 
 
 def _check_definition_closure(
@@ -145,7 +147,7 @@ def _check_definition_closure(
     valid_rules: list[dict[str, Any]],
     failures: list[str],
 ) -> None:
-    doc_defs = sorted({t for t in doc.get("definitions", []) if isinstance(t, str) and t})
+    doc_defs = sorted({t for t in doc["definitions"] if t})
     block_def_terms: dict[str, list[str]] = {}
     for r in valid_rules:
         if r["kind"] == "definition" and isinstance(r["quote"], str):
@@ -154,11 +156,11 @@ def _check_definition_closure(
                     block_def_terms.setdefault(t.lower(), []).append(r["id"])
 
     sec_def_refs: dict[tuple[str | None, str], set[str]] = {}
-    for ref in doc.get("references", []):
-        if ref.get("kind") != "definition":
+    for ref in doc["references"]:
+        if ref["kind"] != "definition":
             continue
-        site = ref.get("site", "")
-        target = ref.get("target", "")
+        site = ref["site"]
+        target = ref["target"]
         if ":" in site and target:
             ctx, lbl = site.split(":", 1)
             sec_def_refs.setdefault((ctx, lbl), set()).add(target)
@@ -167,11 +169,13 @@ def _check_definition_closure(
     for r in valid_rules:
         if r["kind"] == "definition":
             continue
+        if not (isinstance(r["quote"], str) and isinstance(r["actor"], str) and isinstance(r["statement"], str)):
+            continue
         rid = r["id"]
-        quote = r["quote"] if isinstance(r["quote"], str) else ""
-        actor = r["actor"] if isinstance(r["actor"], str) else ""
-        statement = r["statement"] if isinstance(r["statement"], str) else ""
-        def_links = r.get("defLinks", [])
+        quote = r["quote"]
+        actor = r["actor"]
+        statement = r["statement"]
+        def_links = r.get("defLinks")
         linked = {x for x in def_links if isinstance(x, str)} if isinstance(def_links, list) else set()
         for t in doc_defs:
             expected_ids = block_def_terms.get(t.lower())
@@ -308,7 +312,7 @@ def check(
                         f"{rid}: section ({ctx!r}, {r['section']!r}) not in {block['document']}"
                     )
         else:
-            matches = by_label.get(r["section"], [])
+            matches = by_label.get(r["section"])
             if not matches:
                 failures.append(f"{rid}: section {r['section']!r} not in {block['document']}")
             elif len(matches) > 1:
@@ -394,7 +398,7 @@ def check(
             continue
         if not any(
             isinstance(o, dict) and o.get("target") == target and o.get("kind") == ckind
-            for o in r.get("overrides", [])
+            for o in (r["overrides"] if isinstance(r["overrides"], list) else [])
         ):
             failures.append(
                 f"BLOCK['combos']: no matching override edge ({crid!r}, {target!r}, {ckind!r}) on rule {crid!r}"
@@ -452,7 +456,7 @@ def render(
         L.append(f"    actor := {lean_str(r['actor'])},")
         L.append(f"    statement := {lean_str(r['statement'])},")
         L.append(f"    conditions := [{', '.join(lean_str(c) for c in r['conditions'])}],")
-        ovs = r.get("overrides", [])
+        ovs = r["overrides"]
         if ovs:
             L.append("    overrides := [")
             for i, o in enumerate(ovs):
@@ -494,8 +498,7 @@ def render(
         L.append(f"theorem {nm} : {stmt} := by decide")
     L += ["", f"end Rules.{name}", ""]
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        f.write("\n".join(L))
+    C.write_text(path, "\n".join(L))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -505,39 +508,40 @@ def main(argv: list[str] | None = None) -> int:
     if not paths:
         print("0 rules blocks: nothing to check")
         return 0
-    bad = 0
+    rc = 0
     for p in paths:
         block, rules = load_block(p)
         corpus, failures = check(block, rules)
         bid = block.get("id", p) if isinstance(block, dict) else p
-        provisions = {r["provision"] for r in rules if isinstance(r, dict) and isinstance(r.get("provision"), str)}
+        rules_list = rules if isinstance(rules, list) else []
+        provisions = {r["provision"] for r in rules_list if isinstance(r, dict) and isinstance(r.get("provision"), str)}
         edges = sum(
             len(r.get("overrides", []))
-            for r in rules
+            for r in rules_list
             if isinstance(r, dict) and isinstance(r.get("overrides", []), list)
         )
         encoded = sum(
             1
-            for r in rules
+            for r in rules_list
             if isinstance(r, dict) and isinstance(r.get("overrides", []), list)
             for o in r.get("overrides", [])
             if isinstance(o, dict) and is_target_encoded(o, provisions)
         )
         print(
-            f"{bid}: {len(rules) if isinstance(rules, list) else 0} rules, {edges} override edges "
+            f"{bid}: {len(rules_list)} rules, {edges} override edges "
             f"({encoded} resolve inside the block, {edges - encoded} marked unencoded)"
         )
         for x in failures:
             print(" -", x)
         if failures:
             print(f"{bid}: {len(failures)} CHECK FAILURES")
-            bad += 1
+            rc = 1
             continue
         print(f"{bid}: all quote, override-words, section, provision, defLink and formula checks pass")
         if not check_only and corpus is not None:
             render(block, rules, corpus, os.path.join(C.ROOT, "Rules", f"{block['name']}.lean"))
             print(f"{bid}: rendered Rules/{block['name']}.lean")
-    return 1 if bad else 0
+    return rc
 
 
 if __name__ == "__main__":

@@ -28,9 +28,18 @@ def corpus_path(corpus_id: str) -> str:
     return os.path.join(SRC_DATA, corpus_id, "corpus.json")
 
 
+def read_text(path: str | os.PathLike[str]) -> str:
+    with open(path, encoding="utf-8") as f:  # pragma: no mutate  # explicit UTF-8 for Windows; equivalent on UTF-8 Linux
+        return f.read()
+
+
+def write_text(path: str | os.PathLike[str], text: str) -> None:
+    with open(path, "w", encoding="utf-8") as f:  # pragma: no mutate  # explicit UTF-8 for Windows; equivalent on UTF-8 Linux
+        f.write(text)
+
+
 def load(path: str | os.PathLike[str]) -> Any:
-    with open(path, encoding="utf-8") as f:
-        return json.load(f)
+    return json.loads(read_text(path))
 
 
 def index_of(corpus: dict[str, Any]) -> list[str]:

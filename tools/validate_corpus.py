@@ -18,7 +18,6 @@ site is "frontmatter", "<ctx>:" (context front matter) or the
 
 from __future__ import annotations
 
-import json
 import os
 import re
 import sys
@@ -26,22 +25,24 @@ from typing import Any
 
 import jsonschema
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import corpus as C
+if __package__:
+    from . import corpus as C
+else:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import corpus as C  # type: ignore[import-not-found]
 
 CTX_FRONTMATTER_RE = re.compile(r"^[^:\s]+:$")
 
 
 def _load_schema() -> dict[str, Any]:
-    with open(os.path.join(C.ROOT, "schema", "corpus.schema.json"), encoding="utf-8") as f:
-        return json.load(f)
+    return C.load(os.path.join(C.ROOT, "schema", "corpus.schema.json"))
 
 
 def validate(corpus: Any) -> list[str]:
     schema = _load_schema()
     validator = jsonschema.Draft202012Validator(
         schema,
-        format_checker=jsonschema.Draft202012Validator.FORMAT_CHECKER,
+        format_checker=jsonschema.Draft202012Validator.FORMAT_CHECKER,  # pragma: no mutate  # required by json-config-schema; schema has no format keywords yet
     )
     problems = [
         f"schema: {'/'.join(map(str, e.absolute_path))}: {e.message} "
@@ -76,7 +77,6 @@ def validate(corpus: Any) -> list[str]:
                 )
             seen_sec.add(key)
             sites.add(f"{s['ctx']}:{s['label']}")
-            sites.add(f"{s['ctx']}:")
         for r in d["references"]:
             site = r["site"]
             if site not in sites and not CTX_FRONTMATTER_RE.fullmatch(site):

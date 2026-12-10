@@ -11,11 +11,11 @@ ignore = ["E501", "RUF001"]
 [tool.pyright]
 pythonVersion = "3.11"
 include = ["tools"]
-extraPaths = ["tools"]
+extraPaths = ["."]
 typeCheckingMode = "standard"
 
 [tool.pytest.ini_options]
-pythonpath = ["tools"]
+pythonpath = ["."]
 testpaths = ["tests/e2e", "tests/model"]
 
 [tool.mutmut]
